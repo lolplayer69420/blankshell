@@ -1,0 +1,13 @@
+
+.title {
+  font-family: Rubik;
+  font-weight: 600;
+}
+
+
+.list {
+  min-height: 20em;
+  background-color: #393939;
+  margin-left: 10px;
+}
+

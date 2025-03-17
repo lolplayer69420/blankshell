@@ -1,0 +1,1963 @@
+[2024-10-15 22:31:09.454] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 22:31:09.455] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 22:31:09.455] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 22:31:09.472] [info] Hyprland IPC starting
+[2024-10-15 22:31:09.473] [info] Loading persistent workspaces from Hyprland workspace rules
+[2024-10-15 22:31:09.473] [warning] module hyprland/workspaces: Disabling module "hyprland/workspaces", Error parsing JSON: * Line 1, Column 1
+  Syntax error: value, object or array expected.
+
+[2024-10-15 22:31:09.531] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 22:31:09.531] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+
+** (waybar:66127): WARNING **: 22:31:21.651: Status Notifier Host with bus name ':1.128' and object path '/StatusNotifierHost/0' is already registered
+
+** (waybar:66127): WARNING **: 22:34:48.033: Status Notifier Host with bus name ':1.128' and object path '/StatusNotifierHost/0' is already registered
+[2024-10-15 22:34:50.380] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 22:34:50.381] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 22:34:50.381] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 22:34:50.450] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 22:34:50.450] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:04:59.288] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:04:59.289] [error] Error parsing JSON: * Line 84, Column 7
+  Missing ',' or '}' in object declaration
+
+[2024-10-15 23:06:13.613] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:06:13.614] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:06:13.614] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:06:13.680] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:06:13.680] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:06:30.317] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:06:30.318] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:06:30.318] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:06:30.387] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:06:30.387] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:06:45.701] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:06:45.702] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:06:45.702] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:06:45.772] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:06:45.772] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+
+** (waybar:73014): WARNING **: 23:08:36.708: Status Notifier Host with bus name ':1.155' and object path '/StatusNotifierHost/0' is already registered
+
+** (waybar:73014): WARNING **: 23:08:55.229: Status Notifier Host with bus name ':1.155' and object path '/StatusNotifierHost/0' is already registered
+[2024-10-15 23:10:31.454] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:10:31.454] [error] Error parsing JSON: * Line 1, Column 1
+  Syntax error: value, object or array expected.
+
+[2024-10-15 23:10:33.958] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:10:33.958] [error] Error parsing JSON: * Line 1, Column 1
+  Syntax error: value, object or array expected.
+
+[2024-10-15 23:11:17.966] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:11:17.967] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:11:17.967] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:11:18.034] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:11:18.034] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:11:57.392] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:11:57.392] [error] Error parsing JSON: * Line 89, Column 9
+  Missing ',' or '}' in object declaration
+
+[2024-10-15 23:12:03.196] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:12:03.196] [error] Error parsing JSON: * Line 89, Column 9
+  Missing ',' or '}' in object declaration
+
+[2024-10-15 23:12:04.691] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:12:04.692] [error] Error parsing JSON: * Line 89, Column 9
+  Missing ',' or '}' in object declaration
+
+[2024-10-15 23:13:25.934] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:13:25.935] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:13:25.935] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:13:26.001] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:13:26.001] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:19:29.047] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:19:29.048] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:19:29.048] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:19:29.117] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:19:29.117] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:19:37.543] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:19:37.543] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:19:37.543] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:19:37.611] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:19:37.611] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:20:03.088] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:20:03.089] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:20:03.089] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:20:03.158] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:20:03.158] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:20:23.407] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:20:23.408] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:20:23.408] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:20:23.479] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:20:23.479] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:24:27.511] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:24:27.512] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:24:27.512] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:24:27.580] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:24:27.580] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:25:01.966] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:25:01.967] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:25:01.967] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:25:02.035] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:25:02.035] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:25:50.142] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:25:50.143] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:25:50.143] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:25:50.211] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:25:50.211] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:26:11.096] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:26:11.097] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:26:11.097] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:26:11.165] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:26:11.165] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:26:39.440] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:26:39.441] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:26:39.441] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:26:39.512] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:26:39.512] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:26:49.382] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:26:49.383] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:26:49.383] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:26:49.452] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:26:49.452] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:27:05.373] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:27:05.374] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:27:05.374] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:27:05.443] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:27:05.443] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:27:15.135] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:27:15.136] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:27:15.136] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:27:15.206] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:27:15.206] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:28:25.626] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:28:25.627] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:28:25.627] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:28:25.697] [warning] Requested height: 30 is less than the minimum height: 54 required by the modules
+[2024-10-15 23:28:25.697] [info] Bar configured (width: 1920, height: 54) for output: HDMI-A-2
+[2024-10-15 23:28:48.359] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:28:48.360] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:28:48.360] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:28:48.427] [warning] Requested height: 30 is less than the minimum height: 70 required by the modules
+[2024-10-15 23:28:48.427] [info] Bar configured (width: 1920, height: 70) for output: HDMI-A-2
+[2024-10-15 23:29:17.935] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:29:17.936] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:29:17.936] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:29:18.005] [warning] Requested height: 30 is less than the minimum height: 70 required by the modules
+[2024-10-15 23:29:18.005] [info] Bar configured (width: 1920, height: 70) for output: HDMI-A-2
+[2024-10-15 23:29:37.351] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:29:37.352] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:29:37.352] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:29:37.423] [warning] Requested height: 30 is less than the minimum height: 58 required by the modules
+[2024-10-15 23:29:37.423] [info] Bar configured (width: 1920, height: 58) for output: HDMI-A-2
+[2024-10-15 23:30:12.368] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:30:12.369] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:30:12.369] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:30:12.439] [warning] Requested height: 30 is less than the minimum height: 60 required by the modules
+[2024-10-15 23:30:12.440] [info] Bar configured (width: 1920, height: 60) for output: HDMI-A-2
+[2024-10-15 23:30:28.199] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:30:28.200] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:30:28.200] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:30:28.269] [warning] Requested height: 30 is less than the minimum height: 60 required by the modules
+[2024-10-15 23:30:28.269] [info] Bar configured (width: 1920, height: 60) for output: HDMI-A-2
+[2024-10-15 23:32:30.043] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:32:30.043] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:32:30.043] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:32:30.112] [warning] Requested height: 30 is less than the minimum height: 80 required by the modules
+[2024-10-15 23:32:30.112] [info] Bar configured (width: 1920, height: 80) for output: HDMI-A-2
+[2024-10-15 23:32:46.079] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:32:46.080] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:32:46.080] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:32:46.150] [warning] Requested height: 30 is less than the minimum height: 60 required by the modules
+[2024-10-15 23:32:46.150] [info] Bar configured (width: 1920, height: 60) for output: HDMI-A-2
+[2024-10-15 23:34:23.768] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:34:23.769] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:34:23.769] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:34:23.839] [warning] Requested height: 30 is less than the minimum height: 60 required by the modules
+[2024-10-15 23:34:23.839] [info] Bar configured (width: 1920, height: 60) for output: HDMI-A-2
+[2024-10-15 23:34:42.344] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:34:42.345] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:34:42.345] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:34:42.412] [warning] Requested height: 30 is less than the minimum height: 60 required by the modules
+[2024-10-15 23:34:42.413] [info] Bar configured (width: 1920, height: 60) for output: HDMI-A-2
+[2024-10-15 23:35:06.543] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:35:06.544] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:35:06.544] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:35:06.558] [error] style.css:173:18'q' is not a valid unit.
+[2024-10-15 23:35:08.254] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:35:08.254] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:35:08.254] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:35:08.255] [error] style.css:173:18'q' is not a valid unit.
+[2024-10-15 23:38:25.903] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:38:25.904] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:38:25.904] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:38:25.969] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:38:25.969] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:38:57.801] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:38:57.801] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:38:57.801] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:38:57.872] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:38:57.872] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:39:06.367] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:39:06.368] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:39:06.368] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:39:06.434] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:39:06.434] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:39:15.280] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:39:15.281] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:39:15.281] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+
+(waybar:84462): Gtk-WARNING **: 23:39:15.281: Theme parsing error: style.css:168:19: Not using units is deprecated. Assuming 'px'.
+[2024-10-15 23:39:15.352] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:39:15.352] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:39:41.847] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:39:41.848] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:39:41.848] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:39:41.917] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:39:41.917] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:39:54.815] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:39:54.816] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:39:54.816] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:39:54.885] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:39:54.885] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:41:14.904] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:41:14.904] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:41:14.904] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:41:14.974] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:41:14.974] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:41:30.263] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:41:30.264] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:41:30.264] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:41:30.335] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:41:30.335] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:41:49.202] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:41:49.203] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:41:49.203] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:41:49.274] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:41:49.274] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:42:19.406] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:42:19.407] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:42:19.407] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:42:19.479] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:42:19.479] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-15 23:45:55.060] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-15 23:45:55.061] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-15 23:45:55.061] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-15 23:45:55.131] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-15 23:45:55.131] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-16 00:08:07.222] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-16 00:08:07.222] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-16 00:08:07.223] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-16 00:08:07.292] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-16 00:08:07.292] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-16 00:08:15.390] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-16 00:08:15.391] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-16 00:08:15.391] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-16 00:08:15.461] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-16 00:08:15.461] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-16 00:09:39.885] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-16 00:09:39.885] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-16 00:09:39.885] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-16 00:09:39.954] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-16 00:09:39.954] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-16 00:10:17.292] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-16 00:10:17.293] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-16 00:10:17.293] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-16 00:10:17.362] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-16 00:10:17.362] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+[2024-10-16 00:10:24.340] [info] Using configuration file /home/bangtan/.config/waybar/config
+[2024-10-16 00:10:24.340] [info] Unable to receive desktop appearance: GDBus.Error:org.freedesktop.DBus.Error.UnknownMethod: No existe la interfaz «org.freedesktop.portal.Settings» en el objeto en la ruta /org/freedesktop/portal/desktop
+[2024-10-16 00:10:24.341] [info] Using CSS file /home/bangtan/.config/waybar/style.css
+[2024-10-16 00:10:24.409] [warning] Requested height: 30 is less than the minimum height: 51 required by the modules
+[2024-10-16 00:10:24.409] [info] Bar configured (width: 1920, height: 51) for output: HDMI-A-2
+ 2024-10-16T07:33:19.862Z WARN  eww > Failed to connect to daemon: Failed to connect to daemon
+ 2024-10-16T07:33:19.862Z INFO  eww > Initializing eww server. (/run/user/1000/eww-server_ed512572052d67ef)
+Run `eww logs` to see any errors while editing your configuration.
+ 2024-10-16T07:33:19.862Z INFO  eww::server > Loading paths: config-dir: /home/bangtan/.config/eww, ipc-socket: /run/user/1000/eww-server_ed512572052d67ef, log-file: /home/bangtan/.cache/eww/eww_ed512572052d67ef.log
+
+┏━━━━━━━━━━━━━━━━━━━━━━━┓
+┃Initializing eww daemon┃
+┗━━━━━━━━━━━━━━━━━━━━━━━┛
+    
+
+(eww:128704): Gtk-WARNING **: 02:33:20.033: Theme parsing error: <data>:33:18: Not using units is deprecated. Assuming 'px'.
+
+(eww:128704): Gtk-WARNING **: 02:33:20.033: Theme parsing error: <data>:34:19: Not using units is deprecated. Assuming 'px'.
+
+(eww:128704): Gtk-WARNING **: 02:33:20.033: Theme parsing error: <data>:35:16: Not using units is deprecated. Assuming 'px'.
+
+(eww:128704): Gtk-WARNING **: 02:33:20.033: Theme parsing error: <data>:36:19: Not using units is deprecated. Assuming 'px'.
+
+(eww:128704): Gtk-WARNING **: 02:33:20.033: Theme parsing error: <data>:42:17: Not using units is deprecated. Assuming 'px'.
+
+(eww:128704): Gtk-WARNING **: 02:33:20.033: Theme parsing error: <data>:43:20: Not using units is deprecated. Assuming 'px'.
+
+(eww:128704): Gtk-WARNING **: 02:33:20.033: Theme parsing error: <data>:44:18: Not using units is deprecated. Assuming 'px'.
+
+(eww:128704): Gtk-WARNING **: 02:33:20.033: Theme parsing error: <data>:142:15: Not using units is deprecated. Assuming 'px'.
+
+(eww:128704): Gtk-WARNING **: 02:33:20.033: Theme parsing error: <data>:144:21: Not using units is deprecated. Assuming 'px'.
+
+(eww:128704): Gtk-WARNING **: 02:33:20.033: Theme parsing error: <data>:235:17: Not using units is deprecated. Assuming 'px'.
+
+(eww:128704): Gtk-WARNING **: 02:33:20.033: Theme parsing error: <data>:236:15: Not using units is deprecated. Assuming 'px'.
+
+(eww:128704): Gtk-WARNING **: 02:33:20.033: Theme parsing error: <data>:243:17: Not using units is deprecated. Assuming 'px'.
+ 2024-10-16T07:33:20.033Z INFO  eww::ipc_server > IPC server initialized
+ 2024-10-16T07:33:20.034Z INFO  eww::app        > Opening window powermenu as 'powermenu'
+[0m[1m[38;5;9merror[0m[1m: Failed to turn `10px` into a value of type i32[0m
+   [0m[34m┌─[0m ./power.yuck:93:19
+   [0m[34m│[0m
+[0m[34m93[0m [0m[34m│[0m            :width [0m[31m"10px"[0m
+   [0m[34m│[0m                   [0m[31m──────[0m [0m[31m`10px` is not of type `i32`[0m
+   [0m[34m│[0m
+   [0m[34m→[0m invalid digit found in string
+
+
+ 2024-10-16T07:33:20.035Z ERROR eww::error_handling_ctx > Error while updating UI after state change
+
+Caused by:
+    Couldn't parse alignment: 'top'. Possible values are fill baseline center start end 
+[0m[1m[38;5;11mwarning[0m[1m: Unknown attribute space-evenly:[0m
+   [0m[34m┌─[0m ./power.yuck:49:10
+   [0m[34m│[0m
+[0m[34m49[0m [0m[34m│[0m          [0m[33m:space-evenly:[0m true
+   [0m[34m│[0m          [0m[33m──────────────[0m [0m[33mgiven here[0m
+
+
+[0m[1m[38;5;11mwarning[0m[1m: Unknown attribute valing[0m
+   [0m[34m┌─[0m ./power.yuck:42:8
+   [0m[34m│[0m
+[0m[34m42[0m [0m[34m│[0m        [0m[33m:valing[0m "start"
+   [0m[34m│[0m        [0m[33m───────[0m [0m[33mgiven here[0m
+
+
+[0m[1m[38;5;11mwarning[0m[1m: Unknown attribute spacing[0m
+   [0m[34m┌─[0m ./power.yuck:16:10
+   [0m[34m│[0m
+[0m[34m16[0m [0m[34m│[0m          [0m[33m:spacing[0m 20
+   [0m[34m│[0m          [0m[33m────────[0m [0m[33mgiven here[0m
+
+
+Gdk-Message: 02:33:21.497: Error reading events from display: Tubería rota
+Gdk-Message: 02:33:21.499: Error reading events from display: Tubería rota
+MPlayer SVN-r38542 (C) 2000-2024 MPlayer Team
+226 audio & 468 video codecs
+do_connect: could not connect to socket
+connect: No such file or directory
+Failed to open LIRC support. You will not be able to use your remote control.
+
+Playing /usr/share/sounds/system_shutdown.mp3.
+libavformat version 61.1.100 (external)
+Audio only file format detected.
+Load subtitles in /usr/share/sounds/
+==========================================================================
+Opening audio decoder: [mpg123] MPEG 1.0/2.0/2.5 layers I, II, III
+AUDIO: 44100 Hz, 2 ch, s16le, 128.0 kbit/9.07% (ratio: 16000->176400)
+Selected audio codec: [mpg123] afm: mpg123 (MPEG 1.0/2.0/2.5 layers I, II, III)
+==========================================================================
+[AO OSS] audio_setup: Can't open audio device /dev/dsp: No such file or directory
+AO: [alsa] 44100Hz 2ch s16le (2 bytes per sample)
+Video: no video
+Starting playback...
+A:   0.1 (00.0) of 3.0 (03.0) ??,?% [JA:   0.1 (00.1) of 3.0 (03.0)  0.1% [JA:   0.2 (00.1) of 3.0 (03.0)  0.1% [JA:   0.2 (00.1) of 3.0 (03.0)  0.1% [JA:   0.2 (00.2) of 3.0 (03.0)  0.1% [JA:   0.3 (00.2) of 3.0 (03.0)  0.1% [JA:   0.3 (00.3) of 3.0 (03.0)  0.1% [JA:   0.4 (00.3) of 3.0 (03.0)  0.1% [JA:   0.4 (00.3) of 3.0 (03.0)  0.1% [JA:   0.4 (00.4) of 3.0 (03.0)  0.1% [JA:   0.5 (00.4) of 3.0 (03.0)  0.1% [JA:   0.5 (00.5) of 3.0 (03.0)  0.1% [JA:   0.6 (00.5) of 3.0 (03.0)  0.1% [JA:   0.6 (00.6) of 3.0 (03.0)  0.1% [JA:   0.7 (00.6) of 3.0 (03.0)  0.1% [JA:   0.7 (00.7) of 3.0 (03.0)  0.1% [JA:   0.7 (00.7) of 3.0 (03.0)  0.1% [JA:   0.8 (00.7) of 3.0 (03.0)  0.1% [JA:   0.8 (00.8) of 3.0 (03.0)  0.1% [JA:   0.9 (00.8) of 3.0 (03.0)  0.1% [JA:   0.9 (00.9) of 3.0 (03.0)  0.1% [JA:   0.9 (00.9) of 3.0 (03.0)  0.1% [JA:   1.0 (00.9) of 3.0 (03.0)  0.1% [JA:   1.0 (01.0) of 3.0 (03.0)  0.1% [JA:   1.1 (01.0) of 3.0 (03.0)  0.1% [JA:   1.1 (01.1) of 3.0 (03.0)  0.1% [JA:   1.2 (01.1) of 3.0 (03.0)  0.1% [JA:   1.2 (01.2) of 3.0 (03.0)  0.1% [JA:   1.2 (01.2) of 3.0 (03.0)  0.1% [JA:   1.3 (01.2) of 3.0 (03.0)  0.1% [JA:   1.3 (01.3) of 3.0 (03.0)  0.1% [JA:   1.4 (01.3) of 3.0 (03.0)  0.1% [JA:   1.4 (01.4) of 3.0 (03.0)  0.1% [JA:   1.5 (01.4) of 3.0 (03.0)  0.1% [JA:   1.5 (01.5) of 3.0 (03.0)  0.1% [J
+Audio device got stuck!
+A:   2.0 (01.9) of 3.0 (03.0)  0.1% [J
+Audio device got stuck!
+A:   2.0 (01.9) of 3.0 (03.0)  0.1% [J
+Audio device got stuck!
+A:   2.0 (01.9) of 3.0 (03.0)  0.1% [JNone
+None
+None
+None
+None
+None
+None
+None
+None
+None
+None
+None
+None
+None
+None
+None
+None
+
+None
+None
+** Message: 22:21:41.812: configModel.vala:289: Loading Config: "/home/bangtan/.config/swaync/config.json"
+** Message: 22:21:41.838: functions.vala:86: Loading CSS: "/etc/xdg/swaync/style.css"
+** Message: 22:21:41.839: functions.vala:100: Loading CSS: "/home/bangtan/.config/swaync/style.css"
+** Message: 22:21:41.843: factory.vala:44: Loading widget: inhibitors
+** Message: 22:21:41.843: factory.vala:44: Loading widget: title
+** Message: 22:21:41.843: factory.vala:44: Loading widget: dnd
+/home/bangtan/.widgets/bar/widget/bar.py:193: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name is not activatable
+Could not connect to CC service. Will wait for connection...
+** Message: 22:22:40.804: configModel.vala:289: Loading Config: "/home/bangtan/.config/swaync/config.json"
+** Message: 22:22:40.804: functions.vala:86: Loading CSS: "/etc/xdg/swaync/style.css"
+** Message: 22:22:40.804: functions.vala:100: Loading CSS: "/home/bangtan/.config/swaync/style.css"
+** Message: 22:22:40.808: factory.vala:44: Loading widget: inhibitors
+** Message: 22:22:40.808: factory.vala:44: Loading widget: title
+** Message: 22:22:40.808: factory.vala:44: Loading widget: dnd
+None
+/home/bangtan/.widgets/bar/widget/bar.py:196: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+None
+/home/bangtan/.widgets/bar/widget/bar.py:196: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+None
+/home/bangtan/.widgets/bar/widget/bar.py:196: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+None
+/home/bangtan/.widgets/bar/widget/bar.py:177: Warning: ../glib/gobject/gbinding.c:1301: The target object of type widget+bar+Volume has no property called 'icon-name'
+  speaker.bind_property("volume-icon", self, "icon-name", SYNC)
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 244, in __init__
+    end_widget=Right()
+               ^^^^^^^
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 208, in __init__
+    self.add(Volume(["pavucontrol"]))
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 177, in __init__
+    speaker.bind_property("volume-icon", self, "icon-name", SYNC)
+TypeError: Cannot create binding from <AstalWp.Endpoint object at 0x7bb8a44a91c0 (AstalWpEndpoint at 0x5a4a9a2ab980)>.volume-icon to <bar.Volume object at 0x7bb8a5907bc0 (widget+bar+Volume at 0x5a4a9a3d7790)>.icon-name
+
+The above exception was the direct cause of the following exception:
+
+SystemError: <built-in function __import__> returned a result with an exception set
+TypeError: AstalIO.Time.cancel() takes exactly 1 argument (2 given)
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/main.py", line 37, in do_activate
+    self.add_window(widget.bar.Bar(monitor))
+                    ^^^^^^^^^^^^^^^^^^^^^^^
+SystemError: <function Bar.__init__ at 0x7bb8a585bc40> returned NULL without setting an exception
+None
+/home/bangtan/.widgets/bar/widget/bar.py:195: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+None
+/home/bangtan/.widgets/bar/widget/bar.py:195: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+None
+/home/bangtan/.widgets/bar/widget/bar.py:195: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+None
+/home/bangtan/.widgets/bar/widget/bar.py:195: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+Hello
+Hello
+None
+
+
+/home/bangtan/.widgets/bar/widget/bar.py:195: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+None
+/home/bangtan/.widgets/bar/widget/bar.py:195: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+None
+/home/bangtan/.widgets/bar/widget/bar.py:196: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+None
+/home/bangtan/.widgets/bar/widget/bar.py:197: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    self.notification_count.set_label(data["count"])
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    Astal.widget_set_class_names(new_label, ["count"])
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Must be string, not int
+Traceback (most recent call last):
+  File "/home/bangtan/.widgets/bar/widget/bar.py", line 166, in sync
+    Astal.widget_set_class_names(new_label, ["count"])
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: Must be string, not int
+None
+/home/bangtan/.widgets/bar/widget/bar.py:197: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+None
+/home/bangtan/.widgets/bar/widget/bar.py:197: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+None
+/home/bangtan/.widgets/bar/widget/bar.py:197: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+None
+
+** (main.py:62606): CRITICAL **: 00:24:33.606: application.vala:118: style.css:89:2Expected semicolon
+/home/bangtan/.widgets/bar/widget/bar.py:197: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+None
+/home/bangtan/.widgets/bar/widget/bar.py:197: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+None
+
+** (main.py:64186): CRITICAL **: 00:28:06.654: application.vala:118: style.css:6:0Missing semicolon at end of color definition
+/home/bangtan/.widgets/bar/widget/bar.py:197: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+None
+/home/bangtan/.widgets/bar/widget/bar.py:197: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+None
+/home/bangtan/.widgets/bar/widget/bar.py:197: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+None
+/home/bangtan/.widgets/bar/widget/bar.py:197: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+None
+/home/bangtan/.widgets/bar/widget/bar.py:199: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+None
+
+Gdk-Message: 03:51:48.850: Error reading events from display: Tubería rota
+/home/home/bangtan/.widgets/bar/widget/bar.py:196: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
+None
+/home/home/bangtan/.widgets/bar/widget/bar.py:196: Warning: ../glib/gobject/gbinding.c:466: Unable to convert a value of type NMDeviceEthernet to a value of type gchararray
+  wired.bind_property("device", self, "tooltip-text", SYNC)
