@@ -1,5 +1,4 @@
 """Notification popup."""
-# TODO: Probar los cambios
 from __future__ import annotations
 
 import sys
@@ -127,27 +126,6 @@ class PopupLayout(Gtk.Grid):
         self._notification.dismiss()
         self.destroy()
     
-    @classmethod
-    def new_for_list(cls, notification: Notifd.Notification) -> PopupLayout:
-        """Constructor for creating the widget for a notification list.
-
-        :param notification: Notifd.Notification - The notification object.
-        """
-        return cls(notification, False)
-
-    @classmethod
-    def new_for_popup(cls, notification: Notifd.Notification,
-                      window: Astal.Window,
-                      monitor_width: int) -> PopupLayout:
-        """Constructor for creating the widget for a popup.
-
-        :param notification: Notifd.Notification - The notification object.
-        :param window: Astal.Window - The window to which the widget will be
-        added.
-        :param monitor_width: int - The monitor width.
-        """
-        return cls(notification, True, window, monitor_width)
-
     def get_actions(self) -> Optional[Gtk.Grid]:
         if not self._notification.get_actions():
             return None
@@ -191,9 +169,8 @@ class Popup(Astal.Window):
             self._notification_contents.destroy()
 
         self._current_notification = notification
-        self._notification_contents = PopupLayout.new_for_popup(notification,
-                                                                self,
-                                                                self._monitor_width)
+        self._notification_contents = PopupLayout(notification, True, self,
+                                                  self._monitor_width)
         notification.connect("invoked", self._hide_window)
 
         if not self.get_visible():

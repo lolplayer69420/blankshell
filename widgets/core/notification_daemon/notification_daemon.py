@@ -19,32 +19,6 @@ from gi.repository import (
 from . import popup
 
 
-def search_notification(notification_id: int,
-                        array: list[Notifd.Notification]) -> Notifd.Notification:
-    """Search for a notification in a list of notifications sorted by their ids.
-
-    :param id: int - The notification id.
-    :param array: list[Notifd.Notification] - The notification list.
-    :return: Notifd.Notification - The notification object with the 
-    corresponding id, or None if no notification has such id.
-    """
-    high = len(array) - 1
-    low = 0
-
-    while low <= high:
-        print(low, high)
-        mid = (low + high) // 2
-        current_id = array[mid].get_id()
-
-        if current_id == notification_id:
-            return array[mid]
-        elif current_id < notification_id:
-            low = mid + 1
-        elif current_id > notification_id:
-            high = mid - 1
-
-    return None
-
 class Daemon(Astal.Application):
     """Main Daemon class."""
     def __init__(self, instance_name: str) -> None:

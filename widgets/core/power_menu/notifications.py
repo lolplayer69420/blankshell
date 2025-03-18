@@ -58,7 +58,7 @@ class NotificationList(Gtk.Grid):
     def _refresh_notification_list(self, _, id: int, replaced: bool) -> None:
         """Refresh the notification list."""
         notification = self._notifd_singleton.get_notification(id)
-        notification_contents = popup.PopupLayout.new_for_list(notification)
+        notification_contents = popup.PopupLayout(notification, False)
         self._notifications_grid.pack_start(notification_contents, False, False,
                                             0)
 
