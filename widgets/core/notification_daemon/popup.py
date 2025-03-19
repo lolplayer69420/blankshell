@@ -48,7 +48,7 @@ class PopupLayout(Gtk.Grid):
                                        lambda *_: window._hide_window())
         else:
             self._notification.connect("invoked", lambda *_: self.destroy())
-            self._close_button.connect("clicked", self._dismiss_notification)
+            self._close_button.connect("clicked", self.dismiss_notification)
 
         self._create_layout(notification, is_a_popup)
 
@@ -122,7 +122,7 @@ class PopupLayout(Gtk.Grid):
                                 Gtk.PositionType.BOTTOM, 1, 4)
             Astal.widget_set_css(action_buttons, "margin: 0 0.4em 0.4em")
 
-    def _dismiss_notification(self, *_) -> None:
+    def dismiss_notification(self, *_) -> None:
         self._notification.dismiss()
         self.destroy()
     

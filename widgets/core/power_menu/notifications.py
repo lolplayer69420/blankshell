@@ -24,6 +24,7 @@ class NotificationList(Gtk.Grid):
         self._last_row = 0
         self._notifd_singleton = Notifd.Notifd.get_default()
         notification_list = self._notifd_singleton.get_notifications()
+        self._notification_popup_list = []
 
         title = Gtk.Label("Notifications", halign=Gtk.Align.START)
         dnd_switch = Gtk.Switch(halign=Gtk.Align.END)
@@ -31,11 +32,21 @@ class NotificationList(Gtk.Grid):
         self._notifd_singleton.bind_property("dont-disturb", dnd_switch, "state",
                                              GObject.BindingFlags.SYNC_CREATE)
 
+        clear_button = Gtk.Button(label="Clear All")
+
+        clear_button.connect(
+            "clicked",
+            lambda *_: list(map(lambda n: n.dismiss_notification(),
+                            self._notification_popup_list))
+        )
+
         Astal.widget_set_class_names(title, ["title"])
         Astal.widget_set_class_names(dnd_switch, ["dnd_switch"])
 
         self.attach(title, 0, 0, 6, 1)
-        self.attach_next_to(dnd_switch, title, Gtk.PositionType.RIGHT,
+        self.attach_next_to(clear_button, title, Gtk.PositionType.RIGHT,
+                            2, 1)
+        self.attach_next_to(dnd_switch, clear_button, Gtk.PositionType.RIGHT,
                             2, 1)
 
         scrolled_window = Gtk.ScrolledWindow(hexpand=True)
@@ -57,8 +68,12 @@ class NotificationList(Gtk.Grid):
 
     def _refresh_notification_list(self, _, id: int, replaced: bool) -> None:
         """Refresh the notification list."""
+        # TODO: Encontrar una forma de arreglar esto
         notification = self._notifd_singleton.get_notification(id)
         notification_contents = popup.PopupLayout(notification, False)
+
         self._notifications_grid.pack_start(notification_contents, False, False,
                                             0)
+
+        self._notification_popup_list.append(notification_contents)
 
