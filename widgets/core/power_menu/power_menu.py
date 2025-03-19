@@ -65,7 +65,6 @@ def suspend_system(_) -> None:
 
 
 def close_widget() -> None:
-    """Close the widget."""
     AstalIO.send_message("notification-daemon", "show-popup")
     exit(0)
 
