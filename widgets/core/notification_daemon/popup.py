@@ -75,15 +75,19 @@ class PopupLayout(Gtk.Grid):
                                max_width_chars=40, halign=Gtk.Align.START)
         urgency_label = Gtk.Label()
 
-        if is_a_popup:
-            if notification.get_urgency() == Notifd.Urgency.CRITICAL:
-                Astal.widget_set_class_names(urgency_label, ["critical-label"])
-                Astal.widget_set_css(urgency_label, "margin-left: 30em")
-                urgency_label.set_label("CRITICAL")
+        if notification.get_urgency() == Notifd.Urgency.CRITICAL:
+            Astal.widget_set_class_names(urgency_label, ["critical-label"])
+            Astal.widget_set_css(urgency_label, "margin-left: 30em")
+            urgency_label.set_label("CRITICAL")
+        else:
+            if not is_a_popup:
+                Astal.widget_set_css(self._close_button, "margin-left: 38.5em")
             else:
                 Astal.widget_set_css(self._close_button, "margin-left: 30em")
+            
+            self.set_halign(False)
 
-        top_grid = Gtk.Grid()
+        top_grid = Gtk.Grid(hexpand=True)
         
         top_grid.attach(title, 0, 0, 1, 4)
         top_grid.attach_next_to(self._close_button, title, Gtk.PositionType.RIGHT,
