@@ -81,12 +81,11 @@ class PopupLayout(Gtk.Grid):
             urgency_label.set_label("CRITICAL")
         else:
             if not is_a_popup:
-                Astal.widget_set_css(self._close_button, "margin-left: 38.5em")
+                Astal.widget_set_css(self._close_button, "margin-left: 12.7em")
+                Astal.widget_set_css(title, "margin-left: 5px")
             else:
                 Astal.widget_set_css(self._close_button, "margin-left: 30em")
             
-            self.set_halign(False)
-
         top_grid = Gtk.Grid(hexpand=True)
         
         top_grid.attach(title, 0, 0, 1, 4)

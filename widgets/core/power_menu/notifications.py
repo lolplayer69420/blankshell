@@ -28,9 +28,13 @@ class NotificationList(Gtk.Grid):
 
         title = Gtk.Label("Notifications", halign=Gtk.Align.START)
         dnd_switch = Gtk.Switch(halign=Gtk.Align.END)
-
-        self._notifd_singleton.bind_property("dont-disturb", dnd_switch, "state",
-                                             GObject.BindingFlags.SYNC_CREATE)
+        dnd_switch.set_state(self._notifd_singleton.get_dont_disturb())
+        dnd_switch.connect(
+            "state-set",
+            lambda *_: self._notifd_singleton.set_dont_disturb(
+                dnd_switch.get_active()
+            )
+        )
 
         clear_button = Gtk.Button(label="Clear All",
                                   halign=Gtk.Align.END)
@@ -42,7 +46,7 @@ class NotificationList(Gtk.Grid):
         )
 
         Astal.widget_set_class_names(title, ["title"])
-        Astal.widget_set_class_names(dnd_switch, ["dnd_switch"])
+        Astal.widget_set_class_names(dnd_switch, ["dnd-switch"])
         Astal.widget_set_class_names(clear_button, ["clear-all-button"])
 
         self.attach(title, 0, 0, 6, 1)
@@ -56,7 +60,7 @@ class NotificationList(Gtk.Grid):
 
         Astal.widget_set_class_names(scrolled_window, ["list"])
 
-        self._notifications_grid = Gtk.Box(spacing=8,
+        self._notifications_grid = Gtk.Box(spacing=4,
                                            orientation=Gtk.Orientation.VERTICAL)
 
         for notification in notification_list:

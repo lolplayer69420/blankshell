@@ -181,22 +181,6 @@ menu {
 }
 
 
-.close-button {
-  background-color: #262626;
-  color: #ee5396;
-  font-size: 14px;
-  padding: 6px;
-  font-weight: 600;
-  border-radius: 3px;
-}
-
-
-.close-button:hover, :active {
-  color: #161616;
-  background-color: #ee5396;
-}
-
-
 .logoff-button {
   font-family: Material Icons;
   background-color: #393939;
