@@ -70,23 +70,37 @@
 }
 
 
-.power_button {
-  font-family: Material Icons;
-  margin-right: 20px;
-  font-size: 17px;
-  color: @red;
-}
-
-
 .pulseaudio-button{
   margin-right: 35px;
 }
 
 
-.notification-button {
+.quick-menu-button {
+  background-color: #262626;
+  margin: 0.5em 15px 0.5em 0;
+  padding: 0 10px;
+  border-radius: 3px;
+  border-bottom: 1px solid #393939;
+}
+
+
+.quick-menu-button:hover {
+  background-color: #393939;
+}
+
+
+.power-icon {
+  font-family: Material Icons;
+  font-size: 17px;
+  color: @red;
+}
+
+
+.notification-icon {
   color: #ff6f00;
   margin-right: 32px;
-  font-family: Google Sans Display;
+  font-size: 17px;
+  font-family: Material Icons;
   font-weight: 600;
 }
 

@@ -64,7 +64,7 @@ def suspend_system(_) -> None:
     subprocess.run(["systemctl", "suspend"])
 
 
-def close_widget(_) -> None:
+def close_widget() -> None:
     """Close the widget."""
     AstalIO.send_message("notification-daemon", "show-popup")
     exit(0)
@@ -471,7 +471,7 @@ class Widget(Astal.Window):
 
     def _key_press_event_handler(self, _, event: Gdk.EventKey) -> None:
         if event.keyval == Gdk.KEY_Escape:
-            exit(0)
+            close_widget()
 
 
 def main() -> None:

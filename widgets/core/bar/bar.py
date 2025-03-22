@@ -20,7 +20,8 @@ from gi.repository import (
     AstalWp as Wp,
     AstalNetwork as Network,
     AstalTray as Tray,
-    AstalHyprland as Hyprland
+    AstalHyprland as Hyprland,
+    AstalNotifd as Notifd
 )
 
 SYNC = GObject.BindingFlags.SYNC_CREATE
@@ -124,17 +125,37 @@ class Center(Gtk.Box):
         self.add(Workspaces())
 
 
-class NotificationButton(Gtk.Button):
+class QuickMenuButton(Gtk.Button):
     """Notification button class."""
-    def __init__(self, icons: dict[str, str], command: list[str],
-                 event_command: list[str]) -> None:
+    def __init__(self) -> None:
         """Notification button contructor."""
         super().__init__()
-        pass
+        Astal.widget_set_class_names(self, ["quick-menu-button"])
+        self.connect("clicked", exec_command, POWER_MENU)
 
-    def sync(self) -> None:
+        self._notifd_singleton = Notifd.Notifd.get_default()
+        self._notifd_singleton.connect("notify", self.sync)
+        icon_box = Gtk.Box()
+
+        power_icon = Gtk.Label("")
+        self._notification_icon = Gtk.Label("")
+
+        Astal.widget_set_class_names(power_icon, ["power-icon"])
+        Astal.widget_set_class_names(self._notification_icon,
+                                     ["notification-icon"])
+
+        icon_box.pack_start(self._notification_icon, False, False, 0)
+        icon_box.pack_end(power_icon, False, False, 0)
+
+        self.set_property("child", icon_box)
+
+    def sync(self, *_) -> None:
         """Sync widget."""
-        pass
+        if self._notifd_singleton.get_notifications():
+            self._notification_icon.set_label("")
+
+        if self._notifd_singleton.get_dont_disturb():
+            self._notification_icon.set_label("")
 
 
 class Volume(Gtk.Box):
@@ -184,17 +205,8 @@ class Right(Gtk.Box):
         super().__init__(hexpand=True, halign=Gtk.Align.END)
         self.add(Volume(["pavucontrol"]))
         self.add(NetworkStatus())
-        notification_icons = {"normal": "",
-                              "dnd": "",} 
-        notification_button = NotificationButton(notification_icons,
-                                                 ["swaync-client", "-t"],
-                                                 ["swaync-client", "-s"])
-        self.add(notification_button)
-        Astal.widget_set_class_names(notification_button, ["notification-button"])
-        power_button = Gtk.Button(label="")
-        power_button.connect("clicked", exec_command, POWER_MENU)
-        self.add(power_button)
-        Astal.widget_set_class_names(power_button, ["power_button"])
+        quick_menu_button = QuickMenuButton()
+        self.add(quick_menu_button)
 
 
 class Widget(Astal.Window):
