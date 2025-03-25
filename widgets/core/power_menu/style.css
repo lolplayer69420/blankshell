@@ -73,22 +73,26 @@
 }
 
 .forward-button {
+  font-family: Material Icons;
   font-size: 20px;
 }
 
 
 .backward-button {
+  font-family: Material Icons;
   font-size: 20px;
 }
 
 
 .backward-button-disabled {
+  font-family: Material Icons;
   color: #393939;
   font-size: 20px;
 }
 
 
 .forward-button-disabled {
+  font-family: Material Icons;
   color: #393939;
   font-size: 20px;
 }

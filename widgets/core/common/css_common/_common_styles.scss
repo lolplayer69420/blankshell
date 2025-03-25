@@ -1,0 +1,38 @@
+$element-border-radius: 3px;
+$icon-font: Material Icons;
+$font: Rubik;
+
+
+@mixin button($name, $font-size, $foreground-color,
+              $dark-foreground-color, $background,
+              $highlight-background, $font, $additional-rules) {
+  #{$name}-button {
+    font-family: $font;
+    font-size: $font-size;
+    color: $foreground-color;
+    background: $background;
+    border-radius: $element-border-radius;
+    padding: 8px;
+
+    @each $selector, $declarator in $additional-rules {
+      #{$selector}: #{$declarator};
+    }
+
+    &:hover, &:active {
+      background: $highlight-background;
+      color: $dark-foreground-color;
+    }
+  }
+}
+
+
+@mixin box($name, $background-color, $additional-rules) {
+  #{$name}-box {
+    background: $background-color;
+
+    @each $selector, $declarator in $additional-rules {
+      #{$selector}: #{$declarator};
+    }
+  }
+}
+

@@ -1,3 +1,7 @@
+@use "../common_styles";
+@use "sass:string";
+@use "sass:map";
+
 $background-colors: (
   "0": #161616,
   "1": #262626,
@@ -16,5 +20,46 @@ $text: (
 $aquamarine-dark: #08bdba;
 $aquamarine-light: #3ddbd9;
 $blue-light: #78a9ff; 
-// TODO: Terminar esto
+$red: #ee5396;
+$blue: #33b1ff;
+$pink: #ff7eb6;
+$green: #42be65;
+$purple: #be95ff;
+$cyan: #82cfff;
 
+
+@mixin close-button($name, $icon-size, $additional-rules) {
+  $border-options: ("border-bottom": "1px solid" + string.quote(
+                        map-get($background-colors, "0")
+                   ));
+
+  @include common_styles.button(
+      $name,
+      $icon-size,
+      $red,
+      map-get($background-colors, "0"),
+      map-get($background-colors, "2"),
+      $red,
+      common_styles.$icon-font,
+      map.merge($border-options, $additional-rules)
+  )
+}
+
+
+@mixin box($name, $background-level, $additional-rules) {
+  @include common_styles.box(
+    $name,
+    map-get($background-colors, $background-colors),
+    $additional-rules
+  )
+}
+
+
+@mixin regular-button($name, $background-level, $highlight-background-color,
+                      $additional-rules) {
+  $border-options: ("border-bottom": "1px solid" + string.quote(
+                        map-get($background-colors, "0")
+                   ));
+
+  // TODO: Terminar esto
+}
