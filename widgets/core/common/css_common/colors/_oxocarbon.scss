@@ -37,7 +37,7 @@ $cyan: #82cfff;
       $name,
       $icon-size,
       $red,
-      map-get($background-colors, "0"),
+map-get($background-colors, "0"),
       map-get($background-colors, "2"),
       $red,
       common_styles.$icon-font,
@@ -55,11 +55,45 @@ $cyan: #82cfff;
 }
 
 
-@mixin regular-button($name, $background-level, $highlight-background-color,
-                      $additional-rules) {
+@mixin regular-button($name, $font-size, $background-level,
+                      $highlight-background-color, $additional-rules) {
   $border-options: ("border-bottom": "1px solid" + string.quote(
                         map-get($background-colors, "0")
                    ));
-
-  // TODO: Terminar esto
+  @include common_styles.button(
+    $name,
+    $font-size,
+    map-get($text, "normal"),
+    map-get($background-colors, "0"),
+    map-get($background-colors, $background-level),
+    $highlight-background-color,
+    map.merge($border-options, $additional-rules)
+  )
 }
+
+
+@mixin title($name, $additional-rules) {
+  #{$name}-title {
+    font-family: common_styles.$font;
+    font-weight: 500;
+    color: map-get($text, "normal")
+  }
+}
+
+
+@mixin slider($name, $width, $background-level, $additional-rules) {
+  @include common_styles.slider(
+    $name,
+    $width,
+    3px,
+    0px,
+    6px,
+    3px,
+    0px,
+    $red,
+    map-get($background-colors, $background-level),
+    map-get($text, "normal"),
+    $additional-rules
+  )
+}
+
