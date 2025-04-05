@@ -3,14 +3,14 @@ $icon-font: Material Icons;
 $font: Rubik;
 
 
-@mixin button($name, $font-size, $foreground-color,
+@mixin button($name, $font, $font-size, $foreground-color,
               $dark-foreground-color, $background,
-              $highlight-background, $font, $additional-rules) {
-  #{$name}-button {
+              $highlight-background, $additional-rules) {
+  #{$name} {
     font-family: $font;
-    font-size: $font-size;
-    color: $foreground-color;
-    background: $background;
+    font-size: #{$font-size};
+    color: #{$foreground-color};
+    background: #{$background};
     border-radius: $element-border-radius;
     padding: 8px;
 
@@ -19,51 +19,22 @@ $font: Rubik;
     }
 
     &:hover, &:active {
-      background: $highlight-background;
-      color: $dark-foreground-color;
+      background: #{$highlight-background};
+      color: #{$dark-foreground-color};
     }
   }
 }
 
 
-@mixin box($name, $background-color, $additional-rules) {
-  #{$name}-box {
-    background: $background-color;
+@mixin box($name, $background-color, $padding,
+           $additional-rules) {
+  #{$name} {
+    background: #{$background-color};
+    border-radius: $element-border-radius;
+    padding: #{$padding};
 
     @each $selector, $declarator in $additional-rules {
       #{$selector}: #{$declarator};
-    }
-  }
-}
-
-
-@mixin slider($name, $width, $height, $border-radius, $slider-width,
-              $slider-height, $slider-border-radius, $highlight-color,
-              $background-color, $slider-color, $additional-rules) {
-  #{$name}-slider {
-    @each $selector, $declarator in $additional-rules {
-      #{$selector}: #{$declarator};
-    }
-
-    trough {
-      min-width: $width;
-      min-height: $heigh;
-      background: $background-color;
-      border-radius: $border-radius;
-    }
-
-    highlight {
-      min-width: $highlight-width;
-      min-height: $highlight-height;
-      background: $highlight-color;
-      border-radius: $border-radius;
-    }
-
-    slider {
-      min-width: $slider-width;
-      min-height: $slider-height;
-      background: $slider-color;
-      border-radius: $slider-border-radius;
     }
   }
 }

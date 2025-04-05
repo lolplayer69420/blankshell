@@ -14,6 +14,7 @@ from math import modf, floor
 import subprocess
 from .. import app
 from . import notifications
+from . import music
 
 from gi.repository import (
     Astal,
@@ -70,234 +71,14 @@ def close_widget() -> None:
     exit(0)
 
 
-class MusicWidget(Gtk.Grid):
-    """Music widget."""
-    mpris_context = Mpris.get_default()
-    players = mpris_context.get_players()
-
-    class ElapsedTimeIndicator(Gtk.Grid):
-        """ Elapsed time indicator."""
-        def __init__(self, player) -> None:
-            """Elapsed time indicator constructor."""
-            super().__init__()
-
-            Astal.widget_set_class_names(self, ["ellapsed-time-indicator"])
-            self.slider = Astal.Slider(hexpand=False)
-            self.slider.set_size_request(300, 1)
-            self.total_time = Gtk.Label()
-            self.set_column_spacing(4)
-            Astal.widget_set_css(self, "margin-bottom: -22px")
-
-            self.set_player(player)
-
-            Astal.widget_set_class_names(self.slider, ["time-slider"])
-            Astal.widget_set_class_names(self.total_time, ["total-time"])
-            Astal.widget_set_css(self.total_time, "font-family: Rubik")
-            self.attach(self.slider, 0, 0, 1, 4)
-            self.attach_next_to(self.total_time, self.slider,
-                                Gtk.PositionType.RIGHT,
-                                1, 2)
-
-        def set_player(self, player) -> None:
-            """Set the current player"""
-            try:
-                self.player = player
-                self.player.connect("notify::length", self._refresh_total_time)
-                self.player.connect("notify::position", self._refresh_slider)
-                self.slider.connect("dragged", self._set_song_position)
-                self._refresh_total_time()
-                self._refresh_slider()
-            except AttributeError:
-                self.slider.set_value(0.0)
-                self.total_time.set_label("0:00")
-
-        def _set_song_position(self, *_) -> None:
-            """Set the song position."""
-            self.player.set_position(self.slider.get_value())
-
-        def _refresh_slider(self, *_) -> None:
-            """Refresh the slider."""
-            self.slider.set_value(self.player.get_position())
-
-        def _refresh_total_time(self, *_) -> None:
-            """Refresh the total time label and the maximum slider value."""
-            raw_value = self.player.get_length()
-            minutes = floor(raw_value / 60)
-            seconds = int(floor(raw_value % 60))
-
-            self.total_time.set_label(f"{int(minutes)}:{str(seconds).zfill(2)}")
-            self.slider.set_max(raw_value)
-
-    class PlayStopButton(Gtk.Button):
-        """Playback play/stop button."""
-        def __init__(self, player) -> None:
-            """Playback play/stop button constructor."""
-            super().__init__()
-
-            try:
-                self.player = player
-                self.connect("clicked", self.on_clicked)
-                self.player.connect("notify::playback-status",
-                                    self.set_button_label)
-                self.player.connect("notify::can-pause",
-                                    self.set_class)
-                self.set_button_label()
-                self.set_class()
-            except AttributeError:
-                self.set_label("")
-                self.set_class()
-
-        def set_class(self, *_) -> None:
-            """Set the button class."""
-            if self.player is not None and self.player.get_can_pause():
-                Astal.widget_set_class_names(self, ["play-stop-button"])
-            else:
-                Astal.widget_set_class_names(self, ["play-stop-button-disabled"])
-
-        def on_clicked(self, *_) -> None:
-            """Clicked signal handler"""
-            self.player.play_pause()
-
-        def set_button_label(self, *_) -> None:
-            """Set button label depending on the playback status"""
-            status = self.player.get_playback_status()
-
-            if status == Mpris.PlaybackStatus.PLAYING:
-                self.set_label("")
-            else:
-                self.set_label("")
-
-    def __init__(self) -> None:
-        """Music widget constructor."""
-        super().__init__()
-        self.mpris_context.connect("player-added", self.refresh_player_list)
-        self.mpris_context.connect("player-closed", self.refresh_player_list)
-
-        Astal.widget_set_class_names(self, ["music-widget"])
-
-        self.title = Gtk.Label()
-        self.cover = Gtk.Box()
-        self.artist = Gtk.Label()
-        title_and_artist = Gtk.Grid()
-        self.player = None
-        self.ellapsed_time_indicator = self.ElapsedTimeIndicator(self.player)
-
-        Astal.widget_set_class_names(self.cover, ["song-cover"])
-        Astal.widget_set_class_names(self.title, ["song-title"])
-        Astal.widget_set_class_names(self.artist, ["artist"])
-        self.attach(self.cover, 0, 0, 4, 4)
-        self.set_song_data(None)
-
-        title_and_artist.attach(self.title, 0, 0, 1, 1)
-        title_and_artist.attach_next_to(self.artist, self.title,
-                                        Gtk.PositionType.RIGHT, 1, 1)
-
-        Astal.widget_set_css(title_and_artist, "margin-top: 10px")
-
-        self.attach_next_to(title_and_artist, self.cover, Gtk.PositionType.RIGHT, 
-                            1, 1)
-
-        play_stop_button = self.PlayStopButton(
-            self.players[0] if self.players else None
-        )
-        playback_control_buttons = Gtk.Grid()
-        playback_control_buttons.set_column_spacing(4)
-
-        playback_control_buttons.attach(play_stop_button, 0, 0, 1, 1)
-        self.backward_button = Gtk.Button(label="")
-        self.backward_button.connect("clicked", lambda *_: self.player.previous())
-        self.forward_button = Gtk.Button(label="")
-        self.forward_button.connect("clicked", lambda *_: self.player.next())
-
-        playback_control_buttons.attach_next_to(self.backward_button,
-                                                play_stop_button,
-                                                Gtk.PositionType.LEFT, 1, 1)
-        playback_control_buttons.attach_next_to(self.forward_button,
-                                                play_stop_button,
-                                                Gtk.PositionType.RIGHT, 1, 1)
-
-        self.attach(playback_control_buttons, 4, 1, 3, 1)
-        self.attach(self.ellapsed_time_indicator, 4, 2, 1, 4)
-
-        self.refresh_player_list()
-        
-        Astal.widget_set_css(playback_control_buttons, "margin-left: 0.1em")
-
-    def refresh_player_list(self, *_) -> None:
-        """Refresh player list"""
-        self.players = self.mpris_context.get_players()
-
-        if not self.players:
-            self.title = Gtk.Label("Nothing's playing")
-            self.set_playback_button_classes()
-        else:
-            self.player = self.players[0]
-            self.ellapsed_time_indicator.set_player(self.player)
-            self.player.connect("notify", self.set_song_data)
-            self.player.connect("notify::can-go-next",
-                                self.set_playback_button_classes)
-            self.player.connect("notify::can-go-previous",
-                                self.set_playback_button_classes)
-            self.set_playback_button_classes()
-            self.set_song_data()
-
-    def set_playback_button_classes(self, *_) -> None:
-        """Set the playback button classes."""
-        if not self.players or self.player is None:
-            Astal.widget_set_class_names(self.forward_button,
-                                         ["forward-button-disabled"])
-            Astal.widget_set_class_names(self.backward_button,
-                                         ["backward-button-disabled"])
-            return None
-
-        if not self.player.get_can_go_previous():
-            Astal.widget_set_class_names(self.forward_button,
-                                         ["forward-button-disabled"])
-        else:
-            Astal.widget_set_class_names(self.forward_button,
-                                         ["forward-button"])
-
-        if not self.player.get_can_go_next():
-            Astal.widget_set_class_names(self.backward_button,
-                                         ["backward-button-disabled"])
-        else:
-            Astal.widget_set_class_names(self.backward_button,
-                                         ["backward-button"])
-
-    def set_song_data(self, *_) -> None:
-        """Set song data."""
-        try:
-            cover_image = self.player.get_cover_art()
-        except AttributeError:
-            pass
-
-        if self.player is None or cover_image is None:
-            self.title.set_label("Nothing's playing")
-            self.artist.set_label("")
-            Astal.widget_set_css(self.cover, 
-                                 "background-color: #262626")
-            Astal.widget_set_css(self, "border-radius: 3px")
-        else:
-            song_title = shorten(self.player.get_title(), 25,
-                                 placeholder="...")
-            song_artist = shorten(self.player.get_artist(), 25,
-                                  placeholder="...")
-            self.title.set_label(song_title)
-            self.artist.set_label(song_artist)
-            Astal.widget_set_css(
-                self.cover, f"""background-image: linear-gradient(90deg,
-                                transparent 0%,
-                                rgba(38, 38, 38, 1) 95%),
-                url('{cover_image}')"""
-            )
-
-
 class ShutdownMenuButton(Gtk.MenuButton):
     """Shutdown menu widget."""
     def __init__(self) -> None:
         super().__init__(label="", vexpand=True)
 
         menu = Gtk.Menu()
+        Astal.widget_set_class_names(menu, ["shutdown-button-menu"])
+
         items = [("Shutdown", shutdown_system), ("Reboot", reboot_system),
                  ("Suspend", suspend_system), ("Reboot to firmware setup",
                  reboot_to_firmware_setup)]
@@ -323,7 +104,7 @@ class Sliders(Gtk.Grid):
         Astal.widget_set_class_names(self, ["slider-box"])
 
         volume_icon = Astal.Icon()
-        Astal.widget_set_class_names(volume_icon, ["volume-icon"])
+        Astal.widget_set_class_names(volume_icon, ["icon"])
         current_speaker.bind_property("volume-icon", volume_icon, "icon", SYNC)
         
         def set_volume(slider: Astal.Slider) -> None:
@@ -332,7 +113,6 @@ class Sliders(Gtk.Grid):
         audio_slider_box.add(volume_icon)
 
         volume_level_slider = Astal.Slider(hexpand=True)
-        Astal.widget_set_class_names(volume_level_slider, ["volume-level-slider"])
         current_speaker.bind_property("volume", volume_level_slider, "value", SYNC)
         volume_level_slider.connect("dragged", set_volume)
 
@@ -414,12 +194,11 @@ class MiddleBox(Gtk.Grid):
         """Middle box constructor"""
         super().__init__()
 
-        Astal.widget_set_css(self, "margin-bottom: -50px")
-
+        Astal.widget_set_css(self, "margin-top: -4.5em")
         sliders = Sliders()
         self.attach(sliders, 0, 0, 1, 4)
 
-        music_widget = MusicWidget()
+        music_widget = music.MusicWidget()
         self.attach_next_to(music_widget, sliders, Gtk.PositionType.BOTTOM,
                             4, 8)
 
@@ -442,15 +221,15 @@ class Widget(Astal.Window):
     def __init__(self, monitor: Gdk.Monitor) -> None:
         super().__init__(
             anchor=Astal.WindowAnchor.RIGHT
-            | Astal.WindowAnchor.RIGHT
-            | Astal.WindowAnchor.TOP,
+                   | Astal.WindowAnchor.RIGHT
+                   | Astal.WindowAnchor.TOP,
             gdkmonitor=monitor,
             exclusivity=Astal.Exclusivity.EXCLUSIVE,
             keymode=Astal.Keymode.EXCLUSIVE
         )
 
         AstalIO.send_message("notification-daemon", "hide-popup")
-        Astal.widget_set_class_names(self, ["power_menu"])
+        Astal.widget_set_class_names(self, ["power-menu"])
 
         self._is_cursor_on_widget = False
         main_box = Astal.CenterBox(
@@ -459,7 +238,7 @@ class Widget(Astal.Window):
             end_widget=BottomBox()
         )
 
-        Astal.widget_set_class_names(main_box, ["main"])
+        Astal.widget_set_class_names(main_box, ["main-box"])
         main_box.set_vertical(True)
         main_box.set_spacing(90)
 
@@ -476,6 +255,17 @@ class Widget(Astal.Window):
 
 def main() -> None:
     """Widget entry point."""
+    widget_root = Path(__file__).parent.resolve()
+
+    dark_scss_theme_file_path = str(widget_root / "themes" /
+                                    os.environ["DARK_THEME"] 
+                                    / "style.scss")
+    light_scss_theme_file_path = str(widget_root / "themes" /
+                                     os.environ["LIGHT_THEME"]
+                                     / "style.scss")
+
     app.start_widget(Widget, "power-menu",
-                     str(Path(__file__).parent.resolve() / "style.css"), sys.argv)
+                     dark_scss_theme_file_path,
+                     light_scss_theme_file_path,
+                     sys.argv)
 

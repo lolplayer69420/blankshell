@@ -1,6 +1,5 @@
 """App core."""
 from typing import Type
-from os import environ
 import subprocess
 import gi
 
@@ -11,9 +10,6 @@ required_namespaces = [("Astal", "3.0"), ("AstalIO", "0.1"),
                        ("AstalTray", "0.1"), ("AstalMpris", "0.1"),
                        ("AstalHyprland", "0.1"), ("AstalNotifd", "0.1"),
                        ("Pango", "1.0")]
-
-DARK_THEME = environ["DARK_THEME"]
-LIGHT_THEME = environ["LIGHT_THEME"]
 
 for namespace in required_namespaces:
     gi.require_version(namespace[0], namespace[1])

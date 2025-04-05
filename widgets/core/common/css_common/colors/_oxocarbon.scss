@@ -29,27 +29,28 @@ $cyan: #82cfff;
 
 
 @mixin close-button($name, $icon-size, $additional-rules) {
-  $border-options: ("border-bottom": "1px solid" + string.quote(
-                        map-get($background-colors, "0")
-                   ));
+  $border-options: ("border-bottom": "1px solid" + 
+                        map.get($background-colors, "3"));
 
   @include common_styles.button(
       $name,
+      common_styles.$icon-font,
       $icon-size,
       $red,
-map-get($background-colors, "0"),
-      map-get($background-colors, "2"),
+      map.get($background-colors, "0"),
+      map.get($background-colors, "2"),
       $red,
-      common_styles.$icon-font,
       map.merge($border-options, $additional-rules)
   )
 }
 
 
-@mixin box($name, $background-level, $additional-rules) {
+@mixin box($name, $background-level, $padding,
+           $additional-rules) {
   @include common_styles.box(
     $name,
-    map-get($background-colors, $background-colors),
+    map.get($background-colors, $background-level),
+    $padding,
     $additional-rules
   )
 }
@@ -58,42 +59,45 @@ map-get($background-colors, "0"),
 @mixin regular-button($name, $font-size, $background-level,
                       $highlight-background-color, $additional-rules) {
   $border-options: ("border-bottom": "1px solid" + string.quote(
-                        map-get($background-colors, "0")
+                        map.get($background-colors, "0")
                    ));
   @include common_styles.button(
     $name,
+    $font,
     $font-size,
-    map-get($text, "normal"),
-    map-get($background-colors, "0"),
-    map-get($background-colors, $background-level),
+    map.get($text, "normal"),
+    map.get($background-colors, "0"),
+    map.get($background-colors, $background-level),
     $highlight-background-color,
     map.merge($border-options, $additional-rules)
   )
 }
 
 
-@mixin title($name, $additional-rules) {
-  #{$name}-title {
+@mixin title($name, $font-size, $additional-rules) {
+  #{$name} {
     font-family: common_styles.$font;
     font-weight: 500;
-    color: map-get($text, "normal")
+    font-size: #{$font-size};
+    color: map.get($text, "normal");
+
+    @each $property, $value in $additional-rules {
+      #{$property}: #{$value};
+    }
   }
 }
 
 
-@mixin slider($name, $width, $background-level, $additional-rules) {
-  @include common_styles.slider(
-    $name,
-    $width,
-    3px,
-    0px,
-    6px,
-    3px,
-    0px,
-    $red,
-    map-get($background-colors, $background-level),
-    map-get($text, "normal"),
-    $additional-rules
-  )
-}
+scale {
+  * {
+    min-height: 3px;
+  }
 
+  trough {
+    background-color: map.get($background-colors, "2");
+  }
+
+  highlight {
+    background-color: $red;
+  }
+}
