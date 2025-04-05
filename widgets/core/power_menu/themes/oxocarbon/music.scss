@@ -1,0 +1,68 @@
+@use "../../../common/css_common/colors/_oxocarbon";
+@use "../../../common/css_common/_common_styles";
+@use "sass:map";
+
+
+.music-controls {
+  padding: 10px;
+  background-color: map.get(oxocarbon.$background-colors, "1");
+  border-radius: common_styles.$element-border-radius;
+
+  .song-cover {
+    min-width: 100px;
+    min-height: 100px;
+    background-size: contain;
+    border-radius: common_styles.$element-border-radius;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .time-indicator {
+    .slider {
+      trough {
+        min-width: 30em;
+      }
+    }
+
+    .time-labels {
+      font-family: SpaceMono Nerd Font;
+    }
+  }
+
+  .playback-control-buttons {
+    font-family: common_styles.$icon-font;
+    font-size: 25px;
+    border-radius: common_styles.$element-border-radius;
+
+    &:hover {
+      background-color: map.get(oxocarbon.$background-colors, "2");
+    }
+
+    &:disabled {
+      color: map.get(oxocarbon.$text, "disabled");
+    }    
+  }
+
+  .player-select-buttons {
+    font-family: common_styles.$icon-font;
+    padding: 0px 10px;
+    font-size: 15px;
+    border-radius: common_styles.$element-border-radius;
+
+    &:hover {
+      background-color: map.get(oxocarbon.$background-colors, "2");
+    }
+  }
+
+  .title {
+    font-family: common_styles.$font;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .artist {
+    font-family: common_styles.$font;
+    color: map.get(oxocarbon.$text, "disabled")
+  }
+}
+

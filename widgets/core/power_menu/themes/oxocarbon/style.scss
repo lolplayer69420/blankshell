@@ -1,0 +1,57 @@
+@use "../../../common/css_common/colors/_oxocarbon";
+@use "../../../common/css_common/_common_styles";
+@use "notifications";
+@use "sass:map";
+@use "music";
+
+
+* {
+  all: unset;
+}
+
+
+.main-box {
+  background-color: map.get(oxocarbon.$background-colors, "0");
+  border-radius: common_styles.$element-border-radius;
+  margin: 10px 10px;
+  padding: 15px;
+
+  box-shadow: 
+    -0.3px 0px 5px 3px rgba(0, 0, 0, 0.3),
+    0.3em 0.3em 5px 3px rgba(0, 0, 0, 0.3);
+}
+
+
+.top-box {
+  background-color: map.get(oxocarbon.$background-colors, "1");
+  padding: 12px 6px;
+  border-radius: common_styles.$element-border-radius;
+  
+  @include oxocarbon.title(".username", 20px, ("margin": "0px 10em 0px 5px"));
+  @include oxocarbon.close-button(".shutdown-button", 20px, ());
+  @include common_styles.button(
+      ".logoff-button", 
+      common_styles.$icon-font, 
+      20px,
+      oxocarbon.$blue,
+      map.get(oxocarbon.$background-colors, "0"),
+      map.get(oxocarbon.$background-colors, "2"),
+      oxocarbon.$blue, 
+      ("margin": "0px 6px 0px 10px",
+       "border-bottom": "1px solid" + map.get(oxocarbon.$background-colors, "3"))
+  );
+}
+
+
+.slider-box {
+  background-color: map.get(oxocarbon.$background-colors, "1");
+  padding: 10px;
+  border-radius: common_styles.$element-border-radius;
+  margin-bottom: 10px;
+
+  icon {
+    margin-right: 16px;
+    font-size: 16px;
+  }
+}
+

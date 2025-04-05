@@ -1,0 +1,265 @@
+"""Music controls."""
+# TODO: Terminar de arreglar esto
+
+from gi.repository import (
+    AstalMpris as Mpris,
+    GObject,
+    Astal,
+    Gtk
+)
+
+from textwrap import shorten
+from pathlib import Path
+
+
+class PlayStopButton(Gtk.Button):
+    """Play-stop button."""
+    def __init__(self, player: Mpris.Player) -> None:
+        """Play-stop button.
+
+        :param player: Mpris.Player - The player object.
+        """
+        super().__init__()
+        Astal.widget_set_class_names(self, ["playback-control-buttons",
+                                            "pause-button"])
+
+        try:
+            self._player = player
+            self.connect("clicked", self._on_clicked)
+            self._player.bind_property("can-pause", self, "sensitive",
+                                       GObject.BindingFlags.SYNC_CREATE)
+            self._player.connect("notify::playback-status",
+                                 self._set_button_label)
+            self._set_button_label()
+        except AttributeError as err:
+            self.set_label('\ue034')
+            self.set_sensitive(False)
+
+    def _set_button_label(self, *_) -> None:
+        """Set the button label."""
+        status = self._player.get_playback_status()
+
+        if status == Mpris.PlaybackStatus.PLAYING:
+            self.set_label('\ue034')
+        else:
+            self.set_label('\ue037')
+
+    def _on_clicked(self, *_) -> None:
+        """clicked signal handler."""
+        self._player.play_pause()
+
+
+class TimeIndicator(Gtk.Box):
+    """Time Indicator."""
+    def __init__(self, player: Mpris.Player) -> None:
+        """Time Indicator.
+
+        :param player: Mpris.Player - The player object.
+        """
+        super().__init__()
+        Astal.widget_set_class_names(self, ["time-indicator"])
+        self._player = player
+        self._slider = Astal.Slider(hexpand=True)
+        self._elapsed_time = Gtk.Label()
+        self._total_time = Gtk.Label()
+
+        Astal.widget_set_class_names(self._slider, ["slider"])
+        Astal.widget_set_class_names(self._elapsed_time, ["time-labels"])
+        Astal.widget_set_class_names(self._total_time, ["time-labels"])
+        Astal.widget_set_css(self._elapsed_time, "margin-right: 10px")
+        Astal.widget_set_css(self._total_time, "margin-left: 10px")
+
+        self.pack_start(self._elapsed_time, False, False, 0)
+        self.pack_start(self._slider, False, False, 0)
+        self.pack_start(self._total_time, False, False, 0)
+
+        def _refresh_widget_wrapper(*_) -> None:
+            # :skull:
+            if self._player.get_playback_status() == Mpris.PlaybackStatus.PLAYING:
+                self._refresh_widget()
+
+        try:
+            self._player.connect("notify::position", _refresh_widget_wrapper)
+            self._refresh_widget()
+        except AttributeError:
+            self._total_time.set_label("00:00")
+            self._elapsed_time.set_label("00:00")
+            self._slider.set_value(0)
+            self._slider.set_sensitive(False)
+
+    def on_dragged(self, *_) -> None:
+        """Dragged handler."""
+        pass
+
+    def _refresh_widget(self, *_) -> None:
+        """Refresh the widget."""
+        total_song_length = self._player.get_length()
+        elapsed_song_time = self._player.get_position()
+        song_progress = elapsed_song_time / total_song_length
+
+        total_length_minutes = str(int(total_song_length // 60)).zfill(2)
+        total_length_seconds = str(int(total_song_length % 60)).zfill(2)
+        elapsed_time_minutes = str(int(elapsed_song_time // 60)).zfill(2)
+        elapsed_time_seconds = str(int(elapsed_song_time % 60)).zfill(2)
+
+        self._slider.set_value(song_progress)
+        self._total_time.set_label(
+            f"{total_length_minutes}:{total_length_seconds}"
+        )
+        self._elapsed_time.set_label(
+            f"{elapsed_time_minutes}:{elapsed_time_seconds}"
+        )
+
+
+class MusicWidget(Gtk.Grid):
+    """Music control widget."""
+    def __init__(self) -> None:
+        """Music control widget."""
+        super().__init__()
+        Astal.widget_set_class_names(self, ["music-controls"])
+
+        self._mpris_singleton = Mpris.Mpris.get_default()
+        self._players = self._mpris_singleton.get_players()
+
+        def _refresh_player_list(*_) -> None:
+            self._players = self._mpris_singleton.get_players()
+            self._players[0].connect("notify::cover-art", self._set_cover_art)
+            self._create_widget(self._players[0])
+
+        self._mpris_singleton.connect(
+            "notify::players",
+            _refresh_player_list
+        )
+
+        self._current_player = 0
+        self._cover_art = Gtk.Box(hexpand=False, halign=Gtk.Align.START)
+
+        if self._players:
+            self._players[0].connect("notify::cover-art", self._set_cover_art)
+            self._create_widget(self._players[0])
+        else:
+            self._create_widget(None)
+
+    def _set_cover_art(self, *_) -> None:
+        """Set the song cover art."""
+        print("_set_cover_art")
+        current_player = self._players[self._current_player]
+
+        Astal.widget_set_css(
+            self._cover_art,
+            f'background-image: url("{current_player.get_cover_art()}")'
+        )
+
+    def _set_previous_player(self, *_) -> None:
+        """Set the next player."""
+        self._current_player = (self._current_player + 1) % len(self._players)
+
+        self._players[self._current_player].connect(
+            "notify::cover-art",
+            self._set_cover_art
+        )
+
+        self._create_widget(self._players[self._current_player])
+
+    def _set_next_player(self, *_) -> None:
+        self._current_player -= 1
+
+        self._players[self._current_player].connect(
+            "notify::cover-art",
+            self._set_cover_art
+        )
+
+        self._create_widget(self._players[self._current_player])
+
+    def _create_widget(self, player: Mpris.Player) -> None:
+        for child in self.get_children():
+            child.destroy()
+
+        previous_player_button = Gtk.Button("\ue5cb")
+        next_player_button = Gtk.Button("\ue5cc")
+        previous_player_button.connect("clicked", self._set_previous_player)
+        next_player_button.connect("clicked", self._set_next_player)
+
+        player_selection_buttons = Gtk.Box(spacing=5)
+
+        Astal.widget_set_class_names(previous_player_button,
+                                     ["player-select-buttons"])
+        Astal.widget_set_class_names(next_player_button,
+                                     ["player-select-buttons"])
+        
+        player_selection_buttons.pack_start(previous_player_button, False,
+                                            False, 0)
+        player_selection_buttons.pack_start(next_player_button, False, False,
+                                            0)
+
+        time_indicator = TimeIndicator(player)
+        pause_button = PlayStopButton(player)
+        previous_button = Gtk.Button("\ue045")
+        next_button = Gtk.Button("\ue044")
+        artist_label = Gtk.Label(halign=Gtk.Align.START)
+        title_label = Gtk.Label(halign=Gtk.Align.START)
+
+        song_info = Gtk.Box(orientation=Gtk.Orientation.VERTICAL,
+                            halign=Gtk.Align.START,
+                            valign=Gtk.Align.START)
+        song_info.pack_start(title_label, False, False, 0)
+        song_info.pack_start(artist_label, False, False, 0)
+
+        Astal.widget_set_class_names(previous_button, ["playback-control-buttons"])
+        Astal.widget_set_class_names(next_button, ["playback-control-buttons"])
+        Astal.widget_set_class_names(artist_label, ["artist"])
+        Astal.widget_set_class_names(title_label, ["title"])
+        Astal.widget_set_class_names(self._cover_art, ["song-cover"])
+        Astal.widget_set_css(song_info, "margin-left: -30em")
+        Astal.widget_set_css(player_selection_buttons, "margin-left: -70px")
+
+        try:
+            Astal.widget_set_css(
+                self._cover_art, 
+                f'background-image: url("{player.get_art_url()}")'
+            )
+
+            player.bind_property("can-go-previous", previous_button, "sensitive",
+                                 GObject.BindingFlags.SYNC_CREATE)
+            player.bind_property("can-go-next", next_button, "sensitive",
+                                 GObject.BindingFlags.SYNC_CREATE)
+            player.bind_property(
+                "artist", artist_label, "label",
+                GObject.BindingFlags.SYNC_CREATE,
+                lambda _, text: shorten(text, 50, placeholder="...")
+            )
+            player.bind_property(
+                "title", title_label, "label",
+                GObject.BindingFlags.SYNC_CREATE,
+                lambda _, text: shorten(text, 50, placeholder="...")
+            )
+        except AttributeError:
+            default_music_img = str(Path(__file__).parent.parent.parent.resolve()
+                                    / "common" / "music.png")
+            previous_button.set_sensitive(False)
+            next_button.set_sensitive(False)
+
+            Astal.widget_set_css(
+                self._cover_art,
+                f'background-image: url("{str(default_music_img)}")'
+            )
+
+            title_label.set_label("Nothing's Playing!")
+
+        playback_control_buttons = Gtk.Box(spacing=3)
+        playback_control_buttons.pack_start(previous_button, False, False, 0)
+        playback_control_buttons.pack_start(pause_button, False, False, 0)
+        playback_control_buttons.pack_start(next_button, False, False, 0)
+        Astal.widget_set_css(playback_control_buttons, "margin-left: -3px")
+
+        self.attach(self._cover_art, 0, 0, 1, 1)
+        self.attach_next_to(time_indicator, self._cover_art,
+                            Gtk.PositionType.BOTTOM, 1, 1)
+        self.attach_next_to(playback_control_buttons, time_indicator,
+                            Gtk.PositionType.BOTTOM, 1, 1)
+        self.attach_next_to(player_selection_buttons, playback_control_buttons,
+                            Gtk.PositionType.RIGHT, 1, 1)
+        self.attach_next_to(song_info, self._cover_art, Gtk.PositionType.RIGHT,
+                            1, 1)
+        self.queue_draw()
+
