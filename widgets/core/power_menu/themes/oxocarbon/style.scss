@@ -9,6 +9,29 @@
   all: unset;
 }
 
+.shutdown-button-menu {
+  background-color: transparent;
+  margin-right: 5em;
+
+  .menu-contents {
+    background-color: map.get(oxocarbon.$background-colors, "0");
+    padding: 10px;
+    border-radius: common_styles.$element-border-radius;
+    box-shadow: 
+      -0.3px 0px 5px 3px rgba(0, 0, 0, 0.3),
+      0.3em 0.3em 5px 3px rgba(0, 0, 0, 0.3);
+
+    .menu-item {
+      padding: 5px;
+
+      &:hover {
+        background-color: map.get(oxocarbon.$background-colors, "1");
+        border-radius: common_styles.$element-border-radius;
+      }
+
+    }
+  }
+}
 
 .main-box {
   background-color: map.get(oxocarbon.$background-colors, "0");
@@ -28,7 +51,26 @@
   border-radius: common_styles.$element-border-radius;
   
   @include oxocarbon.title(".username", 20px, ("margin": "0px 10em 0px 5px"));
-  @include oxocarbon.close-button(".shutdown-button", 20px, ());
+
+  .shutdown-button {
+    background-color: map.get(oxocarbon.$background-colors, "2");
+    color: oxocarbon.$red;
+    font-family: common_styles.$icon-font;
+    font-size: 20px;
+    border-radius: common_styles.$element-border-radius;
+    border-bottom: 1px solid map.get(oxocarbon.$background-colors, "3");
+    padding: 0px 8px;
+
+    &:hover {
+      background-color: oxocarbon.$red;
+      color: map.get(oxocarbon.$background-colors, "0")
+    }
+
+    .shutdown-button-menu {
+      background-color: red;
+    }
+  }
+
   @include common_styles.button(
       ".logoff-button", 
       common_styles.$icon-font, 

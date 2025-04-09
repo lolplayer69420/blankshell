@@ -1,5 +1,4 @@
 """Music controls."""
-# TODO: Terminar de arreglar esto
 
 from gi.repository import (
     AstalMpris as Mpris,
@@ -58,6 +57,7 @@ class TimeIndicator(Gtk.Box):
         """
         super().__init__()
         Astal.widget_set_class_names(self, ["time-indicator"])
+        Astal.widget_set_css(self, "margin: 7px 0px")
         self._player = player
         self._slider = Astal.Slider(hexpand=True)
         self._elapsed_time = Gtk.Label()
@@ -142,7 +142,6 @@ class MusicWidget(Gtk.Grid):
 
     def _set_cover_art(self, *_) -> None:
         """Set the song cover art."""
-        print("_set_cover_art")
         current_player = self._players[self._current_player]
 
         Astal.widget_set_css(
@@ -150,35 +149,39 @@ class MusicWidget(Gtk.Grid):
             f'background-image: url("{current_player.get_cover_art()}")'
         )
 
+    def _set_player(self) -> None:
+        try:
+            self._players[self._current_player].connect(
+                "notify::cover-art",
+                self._set_cover_art
+            )
+        except IndexError:
+            return None
+
+        self.forall(lambda widget: widget.destroy())
+        self._cover_art = Gtk.Box(hexpand=False, halign=Gtk.Align.START)
+        self._create_widget(self._players[self._current_player])
+        self.show_all()
+
+
     def _set_previous_player(self, *_) -> None:
         """Set the next player."""
-        self._current_player = (self._current_player + 1) % len(self._players)
-
-        self._players[self._current_player].connect(
-            "notify::cover-art",
-            self._set_cover_art
-        )
-
-        self._create_widget(self._players[self._current_player])
+        self._current_player += 1
+        self._set_player()
 
     def _set_next_player(self, *_) -> None:
         self._current_player -= 1
-
-        self._players[self._current_player].connect(
-            "notify::cover-art",
-            self._set_cover_art
-        )
-
-        self._create_widget(self._players[self._current_player])
+        self._set_player()
 
     def _create_widget(self, player: Mpris.Player) -> None:
-        for child in self.get_children():
-            child.destroy()
-
         previous_player_button = Gtk.Button("\ue5cb")
         next_player_button = Gtk.Button("\ue5cc")
         previous_player_button.connect("clicked", self._set_previous_player)
         next_player_button.connect("clicked", self._set_next_player)
+
+        if len(self._players) == 1:
+            previous_player_button.set_sensitive(False)
+            next_player_button.set_sensitive(False)
 
         player_selection_buttons = Gtk.Box(spacing=5)
 
@@ -194,8 +197,12 @@ class MusicWidget(Gtk.Grid):
 
         time_indicator = TimeIndicator(player)
         pause_button = PlayStopButton(player)
+
         previous_button = Gtk.Button("\ue045")
         next_button = Gtk.Button("\ue044")
+        previous_button.connect("clicked", lambda *_: player.previous())
+        next_button.connect("clicked", lambda *_: player.next())
+
         artist_label = Gtk.Label(halign=Gtk.Align.START)
         title_label = Gtk.Label(halign=Gtk.Align.START)
 
@@ -210,7 +217,7 @@ class MusicWidget(Gtk.Grid):
         Astal.widget_set_class_names(artist_label, ["artist"])
         Astal.widget_set_class_names(title_label, ["title"])
         Astal.widget_set_class_names(self._cover_art, ["song-cover"])
-        Astal.widget_set_css(song_info, "margin-left: -30em")
+        Astal.widget_set_css(song_info, "margin-left: -31.5em")
         Astal.widget_set_css(player_selection_buttons, "margin-left: -70px")
 
         try:

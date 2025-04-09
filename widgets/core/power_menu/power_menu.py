@@ -74,23 +74,32 @@ def close_widget() -> None:
 class ShutdownMenuButton(Gtk.MenuButton):
     """Shutdown menu widget."""
     def __init__(self) -> None:
+        # TODO: Cambiar esto por algo mas estilizable
         super().__init__(label="", vexpand=True)
-
-        menu = Gtk.Menu()
+        Astal.widget_set_class_names(self, ["shutdown-button"])
+        menu = Gtk.Popover()
+        menu_contents = Gtk.ListBox()
         Astal.widget_set_class_names(menu, ["shutdown-button-menu"])
+        Astal.widget_set_class_names(menu_contents, ["menu-contents"])
 
         items = [("Shutdown", shutdown_system), ("Reboot", reboot_system),
                  ("Suspend", suspend_system), ("Reboot to firmware setup",
                  reboot_to_firmware_setup)]
 
-        for item in items:
-            menu_item = Gtk.MenuItem(item[0])
-            menu_item.connect("activate", item[1])
-            menu.append(menu_item)
+        for i in range(len(items)):
+            menu_item = Gtk.Button(items[i][0], halign=Gtk.Align.START,
+                                   hexpand=True)
+            menu_item.connect("clicked", items[i][1])
+            
+            row = Gtk.ListBoxRow()
+            row.add(menu_item)
+            Astal.widget_set_class_names(row, ["menu-item"])
+            menu_contents.insert(row, i)
 
-        menu.show_all()
-        self.set_popup(menu)
-        Astal.widget_set_class_names(self, ["shutdown-button"])
+        menu.add(menu_contents)
+        self.connect("clicked", lambda *_: menu.show_all())
+        menu.set_transitions_enabled(False)
+        self.set_popover(menu)
 
 
 class Sliders(Gtk.Grid):
@@ -137,6 +146,7 @@ class TopBox(Gtk.Grid):
         logoff_button = Gtk.Button(label="")
         logoff_button.connect("clicked", logoff)
         Astal.widget_set_class_names(logoff_button, ["logoff-button"])
+        Astal.widget_set_css(shutdown_menu_button, "margin-left: 32px")
         user_info = UserInfo()
 
         self.attach(user_info, 0, 0, 1, 1)
