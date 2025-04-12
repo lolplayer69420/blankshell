@@ -29,8 +29,8 @@ $cyan: #82cfff;
 
 
 @mixin close-button($name, $icon-size, $additional-rules) {
-  $border-options: ("border-bottom": "1px solid" + 
-                        map.get($background-colors, "3"));
+  $border-options: ("border-bottom": "0.4mm solid" + 
+                        map.get($background-colors, "0"));
 
   @include common_styles.button(
       $name,
@@ -58,12 +58,11 @@ $cyan: #82cfff;
 
 @mixin regular-button($name, $font-size, $background-level,
                       $highlight-background-color, $additional-rules) {
-  $border-options: ("border-bottom": "1px solid" + string.quote(
-                        map.get($background-colors, "0")
-                   ));
+  $border-options: ("border-bottom": "0.4mm solid" + 
+                        map.get($background-colors, "0"));
   @include common_styles.button(
     $name,
-    $font,
+    common_styles.$font,
     $font-size,
     map.get($text, "normal"),
     map.get($background-colors, "0"),

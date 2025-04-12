@@ -3,6 +3,13 @@ $icon-font: Material Icons;
 $font: Rubik;
 
 
+@mixin shadow() {
+  box-shadow: 
+    -0.3px 0px 5px 3px rgba(0, 0, 0, 0.3),
+    0.3em 0.3em 5px 3px rgba(0, 0, 0, 0.3);
+}
+
+
 @mixin button($name, $font, $font-size, $foreground-color,
               $dark-foreground-color, $background,
               $highlight-background, $additional-rules) {

@@ -74,7 +74,6 @@ def close_widget() -> None:
 class ShutdownMenuButton(Gtk.MenuButton):
     """Shutdown menu widget."""
     def __init__(self) -> None:
-        # TODO: Cambiar esto por algo mas estilizable
         super().__init__(label="", vexpand=True)
         Astal.widget_set_class_names(self, ["shutdown-button"])
         menu = Gtk.Popover()
@@ -265,17 +264,6 @@ class Widget(Astal.Window):
 
 def main() -> None:
     """Widget entry point."""
-    widget_root = Path(__file__).parent.resolve()
-
-    dark_scss_theme_file_path = str(widget_root / "themes" /
-                                    os.environ["DARK_THEME"] 
-                                    / "style.scss")
-    light_scss_theme_file_path = str(widget_root / "themes" /
-                                     os.environ["LIGHT_THEME"]
-                                     / "style.scss")
-
     app.start_widget(Widget, "power-menu",
-                     dark_scss_theme_file_path,
-                     light_scss_theme_file_path,
-                     sys.argv)
+                     Path(__file__).parent.resolve(), sys.argv)
 

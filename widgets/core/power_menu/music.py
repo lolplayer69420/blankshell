@@ -115,7 +115,7 @@ class MusicWidget(Gtk.Grid):
     """Music control widget."""
     def __init__(self) -> None:
         """Music control widget."""
-        super().__init__()
+        super().__init__(column_spacing=0)
         Astal.widget_set_class_names(self, ["music-controls"])
 
         self._mpris_singleton = Mpris.Mpris.get_default()
@@ -132,7 +132,8 @@ class MusicWidget(Gtk.Grid):
         )
 
         self._current_player = 0
-        self._cover_art = Gtk.Box(hexpand=False, halign=Gtk.Align.START)
+        self._cover_art = Gtk.Box(halign=Gtk.Align.START, 
+                                  orientation=Gtk.Orientation.VERTICAL)
 
         if self._players:
             self._players[0].connect("notify::cover-art", self._set_cover_art)
@@ -206,19 +207,23 @@ class MusicWidget(Gtk.Grid):
         artist_label = Gtk.Label(halign=Gtk.Align.START)
         title_label = Gtk.Label(halign=Gtk.Align.START)
 
-        song_info = Gtk.Box(orientation=Gtk.Orientation.VERTICAL,
-                            halign=Gtk.Align.START,
+        title_and_artist = Gtk.Box(orientation=Gtk.Orientation.VERTICAL,
+                                   halign=Gtk.Align.START,
+                                   valign=Gtk.Align.START)
+        title_and_artist.pack_start(title_label, False, False, 0)
+        title_and_artist.pack_start(artist_label, False, False, 0)
+
+        song_info = Gtk.Box(halign=Gtk.Align.START,
                             valign=Gtk.Align.START)
-        song_info.pack_start(title_label, False, False, 0)
-        song_info.pack_start(artist_label, False, False, 0)
+        song_info.pack_start(self._cover_art, False, False, 0)
+        song_info.pack_start(title_and_artist, False, False, 0)
 
         Astal.widget_set_class_names(previous_button, ["playback-control-buttons"])
         Astal.widget_set_class_names(next_button, ["playback-control-buttons"])
         Astal.widget_set_class_names(artist_label, ["artist"])
         Astal.widget_set_class_names(title_label, ["title"])
         Astal.widget_set_class_names(self._cover_art, ["song-cover"])
-        Astal.widget_set_css(song_info, "margin-left: -31.5em")
-        Astal.widget_set_css(player_selection_buttons, "margin-left: -70px")
+        Astal.widget_set_css(title_and_artist, "margin-left: 12px")
 
         try:
             Astal.widget_set_css(
@@ -259,14 +264,16 @@ class MusicWidget(Gtk.Grid):
         playback_control_buttons.pack_start(next_button, False, False, 0)
         Astal.widget_set_css(playback_control_buttons, "margin-left: -3px")
 
-        self.attach(self._cover_art, 0, 0, 1, 1)
-        self.attach_next_to(time_indicator, self._cover_art,
+        control_buttons = Gtk.Box(spacing=430)
+        control_buttons.pack_start(playback_control_buttons, False, False,
+                                   0)
+        control_buttons.pack_start(player_selection_buttons, False, False,
+                                   0)
+
+        self.attach(song_info, 0, 0, 1, 1)
+        self.attach_next_to(time_indicator, song_info,
                             Gtk.PositionType.BOTTOM, 1, 1)
-        self.attach_next_to(playback_control_buttons, time_indicator,
+        self.attach_next_to(control_buttons, time_indicator,
                             Gtk.PositionType.BOTTOM, 1, 1)
-        self.attach_next_to(player_selection_buttons, playback_control_buttons,
-                            Gtk.PositionType.RIGHT, 1, 1)
-        self.attach_next_to(song_info, self._cover_art, Gtk.PositionType.RIGHT,
-                            1, 1)
         self.queue_draw()
 

@@ -64,7 +64,7 @@ class PopupLayout(Gtk.Grid):
 
         if not image_url:
             image_url = str(Path(__file__).parent.parent.resolve() / "common"
-                / "warning.png")
+                            / "warning.png")
 
         title = Gtk.Label(label=notification.get_app_name().capitalize())
 
