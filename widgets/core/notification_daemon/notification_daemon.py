@@ -41,7 +41,7 @@ class Daemon(Astal.Application):
                                      connection: Gio.SocketConnection) -> None:
         split_msg = msg.split(sep=":")
 
-        match msg[0]:
+        match split_msg[0]:
             case "hide-popup":
                 self._hide_popup = True
 
@@ -74,14 +74,13 @@ class Daemon(Astal.Application):
             key=lambda notification: notification.get_id()
         )
 
-        if self._notifd_singleton.get_dont_disturb():
+        if self._notifd_singleton.get_dont_disturb() or self._hide_popup:
             return None
 
         notification = self._notifd_singleton.get_notification(id)
         
-        if not self._hide_popup:
-            for popup in self._popups:
-                popup.show_popup(notification)
+        for popup in self._popups:
+            popup.show_popup(notification)
 
     def apply_scss(self, path: str) -> str:
         try:

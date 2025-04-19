@@ -54,7 +54,9 @@ class PopupLayout(Gtk.Grid):
 
         if is_a_popup:
             margin = (monitor_width // 2) - 270
-            Astal.widget_set_css(self, f"margin-right: {margin}px")
+            Astal.widget_set_css(self, f"margin: 18px {margin}px")
+        else:
+            Astal.widget_set_css(self, "margin: 6px 6px")
 
     def _create_layout(self, notification: Notifd.Notification,
                        is_a_popup: bool) -> None:
@@ -66,7 +68,8 @@ class PopupLayout(Gtk.Grid):
             image_url = str(Path(__file__).parent.parent.resolve() / "common"
                             / "warning.png")
 
-        title = Gtk.Label(label=notification.get_app_name().capitalize())
+        title = Gtk.Label(label=notification.get_app_name().capitalize(),
+                          halign=Gtk.Align.START)
 
         image = Gtk.Box()
         summary_label = Gtk.Label(label=summary, halign=Gtk.Align.START)
@@ -79,20 +82,12 @@ class PopupLayout(Gtk.Grid):
             Astal.widget_set_class_names(urgency_label, ["critical-label"])
             Astal.widget_set_css(urgency_label, "margin-left: 30em")
             urgency_label.set_label("CRITICAL")
-        else:
-            if not is_a_popup:
-                Astal.widget_set_css(self._close_button, "margin-left: 12.7em")
-                Astal.widget_set_css(title, "margin-left: 5px")
-            else:
-                Astal.widget_set_css(self._close_button, "margin-left: 30em")
-            
-        top_grid = Gtk.Grid(hexpand=True)
         
-        top_grid.attach(title, 0, 0, 1, 4)
-        top_grid.attach_next_to(self._close_button, title, Gtk.PositionType.RIGHT,
-                                1, 1)
-        top_grid.attach_next_to(urgency_label, self._close_button,
-                                Gtk.PositionType.LEFT, 1, 4)
+        title_width = title.get_allocation().width
+        top_grid = Gtk.Box(hexpand=True, orientation=Gtk.Orientation.HORIZONTAL,
+                           spacing=400)
+        top_grid.pack_start(title, False, False, 0)
+        top_grid.pack_end(self._close_button, False, False, 0)
 
         content_grid = Gtk.Grid()
         text_grid = Gtk.Grid(halign=Gtk.Align.START)
@@ -143,6 +138,7 @@ class PopupLayout(Gtk.Grid):
         for action in self._notification.get_actions():
             button = Gtk.Button(label=action.label)
             button.connect("clicked", lambda *_: do_invocation(action.id))
+            Astal.widget_set_class_names(button, ["action-button"])
             box.pack_start(button, False, False, 0)
 
         return box

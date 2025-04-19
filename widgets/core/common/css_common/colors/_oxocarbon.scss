@@ -57,7 +57,8 @@ $cyan: #82cfff;
 
 
 @mixin regular-button($name, $font-size, $background-level,
-                      $highlight-background-color, $additional-rules) {
+                      $highlight-background-color, $highlight-color,
+                      $additional-rules) {
   $border-options: ("border-bottom": "0.4mm solid" + 
                         map.get($background-colors, "0"));
   @include common_styles.button(
@@ -65,7 +66,7 @@ $cyan: #82cfff;
     common_styles.$font,
     $font-size,
     map.get($text, "normal"),
-    map.get($background-colors, "0"),
+    $highlight-color,
     map.get($background-colors, $background-level),
     $highlight-background-color,
     map.merge($border-options, $additional-rules)

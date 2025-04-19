@@ -7,15 +7,17 @@
 }
 
 
-@include oxocarbon.regular-button(".text-button", 14px, "2",
+@include oxocarbon.regular-button(".action-button", 14px, "2",
                                   map.get(oxocarbon.$background-colors, "3"),
+                                  map.get(oxocarbon.$text, "normal"),
                                   ("padding": 8px));
+
+@include oxocarbon.title(".summary", 15px, ("margin-left": "5px"));
 
 
 .popup-layout {
   background-color: map.get(oxocarbon.$background-colors, "0");
   padding: 4px;
-  margin: 18px 6px;
   border-radius: common_styles.$element-border-radius;
 
   @include common_styles.shadow();

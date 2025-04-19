@@ -13,7 +13,7 @@ from time import sleep
 from math import modf, floor
 import subprocess
 from .. import app
-from . import notifications
+from. import notifications
 from . import music
 
 from gi.repository import (
@@ -134,7 +134,7 @@ class Sliders(Gtk.Grid):
         self.attach(audio_slider_box, 0, 0, 1, 4)
 
 
-class TopBox(Gtk.Grid):
+class TopBox(Gtk.Box):
     """Top box."""
     def __init__(self) -> None:
         """Top box constructor."""
@@ -145,14 +145,11 @@ class TopBox(Gtk.Grid):
         logoff_button = Gtk.Button(label="")
         logoff_button.connect("clicked", logoff)
         Astal.widget_set_class_names(logoff_button, ["logoff-button"])
-        Astal.widget_set_css(shutdown_menu_button, "margin-left: 32px")
         user_info = UserInfo()
 
-        self.attach(user_info, 0, 0, 1, 1)
-        self.attach_next_to(shutdown_menu_button, user_info,
-                            Gtk.PositionType.RIGHT, 1, 1)
-        self.attach_next_to(logoff_button, shutdown_menu_button,
-                            Gtk.PositionType.RIGHT, 1, 1)
+        self.pack_start(user_info, False, False, 0)
+        self.pack_end(logoff_button, False, False, 0)
+        self.pack_end(shutdown_menu_button, False, False, 0)
 
 
 class UserInfo(Gtk.Grid):
@@ -237,7 +234,6 @@ class Widget(Astal.Window):
             keymode=Astal.Keymode.EXCLUSIVE
         )
 
-        AstalIO.send_message("notification-daemon", "hide-popup")
         Astal.widget_set_class_names(self, ["power-menu"])
 
         self._is_cursor_on_widget = False
@@ -264,6 +260,7 @@ class Widget(Astal.Window):
 
 def main() -> None:
     """Widget entry point."""
+    AstalIO.send_message("notification-daemon", "hide-popup")
     app.start_widget(Widget, "power-menu",
                      Path(__file__).parent.resolve(), sys.argv)
 
