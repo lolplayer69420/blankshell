@@ -1,0 +1,62 @@
+@use "../../../common/css_common/colors/oxocarbon";
+@use "../../../common/css_common/common_styles";
+@use "sass:map";
+
+@include oxocarbon.regular-button(".text-button", 15px, "2",
+                                  map.get(oxocarbon.$background-colors, "3"),
+                                  map.get(oxocarbon.$text, "normal"), ());
+
+.power-popup {
+  padding: 5px;
+  background-color: map.get(oxocarbon.$background-colors, "0");
+  border-radius: common_styles.$element-border-radius;
+
+  @include common_styles.shadow();
+
+  .power-popup-header {
+    background-color: map.get(oxocarbon.$background-colors, "1");
+    padding: 8px;
+    border-radius: common_styles.$element-border-radius;
+    margin: 0px 0px 20px 0px;
+
+    @include oxocarbon.close_button(".power-popup-close-button", 16px, 
+                                    ("padding": "4px"));
+
+    @include oxocarbon.title(".title", 14px, ());
+  }
+
+  .icons {
+    font-family: common_styles.$icon-font;
+    padding: 10px;
+    border-radius: common_styles.$element-border-radius;
+  }
+
+  .power-buttons {
+    border-radius: common_styles.$element-border-radius;
+    padding: 10px;
+
+    &:hover {
+      background-color: map.get(oxocarbon.$background-colors, "1");
+    }
+  }
+
+  .shutdown-icon {
+    background-color: oxocarbon.$red;
+  }
+
+  .restart-icon {
+    background-color: oxocarbon.$green;
+  }
+
+  .suspend-icon {
+    background-color: oxocarbon.$blue;
+  }
+
+  .power-popup-footer {
+    margin: 20px 0px 0px 0px;
+    background-color: map.get(oxocarbon.$background-colors, "1");
+    padding: 4px;
+    border-radius: common_styles.$element-border-radius;
+  }
+}
+

@@ -1,0 +1,83 @@
+@use "../../../common/css_common/colors/_oxocarbon.scss";
+@use "../../../common/css_common/_common_styles.scss";
+@use "sass:map";
+
+
+* {
+  all: unset;
+}
+
+
+.bar {
+  background-color: map.get(oxocarbon.$background-colors, "0");
+  padding: 4px;
+
+  .time {
+    padding: 4px 4px;
+    margin-left: 2px;
+
+    .hour {
+      font-family: Rubik;
+      font-weight: 400;
+      font-size: 17px;
+    }
+
+    .date {
+      font-family: Rubik;
+      font-weight: 400;
+      font-size: 13px;
+      color: map.get(oxocarbon.$text, "disabled");
+    }
+  }
+
+  .workspaces {
+    padding: 8px;
+    font-size: 0px;
+      
+    .button {
+      margin: 12px 2px;
+      padding: 0px 32px;
+      background-color: map.get(oxocarbon.$background-colors, "1");
+      border-radius: 1px;
+    }
+
+    .focused {
+      font-size: 0;
+      background-color: oxocarbon.$red;
+      margin: 12px 2px;
+      padding: 0px 64px;
+      border-radius: 1px;
+    }
+  }
+
+  .network {
+    margin-right: 35px;
+  }
+
+  .pulseaudio-button {
+    margin-right: 35px;
+  }
+
+  .quick-menu-button {
+    background-color: map.get(oxocarbon.$background-colors, "1");
+    margin: 0.5em 0.5em 0.5em 0;
+    border-radius: common_styles.$element-border-radius;
+
+    .power-icon {
+      font-family: common_styles.$icon-font;
+      font-size: 17px;
+      color: oxocarbon.$red;
+    }
+
+    .notification-icon {
+      font-family: common_styles.$icon-font;
+      font-size: 17px;
+      color: oxocarbon.$pink;
+    }
+
+    &:hover {
+      background-color: map.get(oxocarbon.$background-colors, "2");
+    }
+  }
+}
+
