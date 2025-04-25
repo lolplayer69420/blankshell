@@ -258,13 +258,17 @@ class MusicWidget(Gtk.Grid):
 
             title_label.set_label("Nothing's Playing!")
 
-        playback_control_buttons = Gtk.Box(spacing=3)
+        Astal.widget_set_css(previous_button, "padding: 0px 8px")
+        Astal.widget_set_css(pause_button, "padding: 0px 8px")
+        Astal.widget_set_css(next_button, "padding: 0px 8px")
+
+        playback_control_buttons = Gtk.Box(spacing=6)
         playback_control_buttons.pack_start(previous_button, False, False, 0)
         playback_control_buttons.pack_start(pause_button, False, False, 0)
         playback_control_buttons.pack_start(next_button, False, False, 0)
         Astal.widget_set_css(playback_control_buttons, "margin-left: -3px")
 
-        control_buttons = Gtk.Box(spacing=430)
+        control_buttons = Gtk.Box(spacing=400)
         control_buttons.pack_start(playback_control_buttons, False, False,
                                    0)
         control_buttons.pack_start(player_selection_buttons, False, False,

@@ -13,8 +13,12 @@ from time import sleep
 from math import modf, floor
 import subprocess
 from .. import app
-from. import notifications
-from . import music
+
+from . import (
+    notifications,
+    music,
+    power_popup
+)
 
 from gi.repository import (
     Astal,
@@ -39,30 +43,9 @@ SYNC = GObject.BindingFlags.SYNC_CREATE
 profile_image_path = str(Path(environ["HOME"]) / ".profile_img")
 
 
-def shutdown_system(_) -> None:
-    """Shutdown the system."""
-    subprocess.run(["systemctl", "poweroff"])
-
-
-def reboot_system(_) -> None:
-    """Reboot the system."""
-    subprocess.run(["systemctl", "reboot"])
-
-
 def logoff(_) -> None:
     """Close the current session."""
     subprocess.run(["hyprctl", "dispatch", "exit"])
-
-
-def reboot_to_firmware_setup(_) -> None:
-    """Reboot the system to the firmware setup (only available
-    on UEFI systems as far as i know)"""
-    subprocess.run(["systemctl", "reboot", "--firmware-setup"])
-
-
-def suspend_system(_) -> None:
-    """Suspend the system."""
-    subprocess.run(["systemctl", "suspend"])
 
 
 def close_widget() -> None:
@@ -71,34 +54,16 @@ def close_widget() -> None:
     exit(0)
 
 
-class ShutdownMenuButton(Gtk.MenuButton):
+class ShutdownMenuButton(Gtk.ToggleButton):
     """Shutdown menu widget."""
     def __init__(self) -> None:
         super().__init__(label="", vexpand=True)
         Astal.widget_set_class_names(self, ["shutdown-button"])
-        menu = Gtk.Popover()
-        menu_contents = Gtk.ListBox()
-        Astal.widget_set_class_names(menu, ["shutdown-button-menu"])
-        Astal.widget_set_class_names(menu_contents, ["menu-contents"])
+        menu = power_popup.PowerPopup()
+        menu.set_visible(False)
 
-        items = [("Shutdown", shutdown_system), ("Reboot", reboot_system),
-                 ("Suspend", suspend_system), ("Reboot to firmware setup",
-                 reboot_to_firmware_setup)]
-
-        for i in range(len(items)):
-            menu_item = Gtk.Button(items[i][0], halign=Gtk.Align.START,
-                                   hexpand=True)
-            menu_item.connect("clicked", items[i][1])
-            
-            row = Gtk.ListBoxRow()
-            row.add(menu_item)
-            Astal.widget_set_class_names(row, ["menu-item"])
-            menu_contents.insert(row, i)
-
-        menu.add(menu_contents)
-        self.connect("clicked", lambda *_: menu.show_all())
-        menu.set_transitions_enabled(False)
-        self.set_popover(menu)
+        self.bind_property("active", menu, "visible",
+                           GObject.BindingFlags.BIDIRECTIONAL)
 
 
 class Sliders(Gtk.Grid):

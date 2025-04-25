@@ -3,6 +3,7 @@
 @use "notifications";
 @use "sass:map";
 @use "music";
+@use "power_popup";
 
 
 * {
@@ -58,15 +59,11 @@
     border-bottom: 0.4mm solid map.get(oxocarbon.$background-colors, "0");
     padding: 0px 8px;
 
-    &:hover {
+    &:hover, &:checked {
       background-color: oxocarbon.$red;
       color: map.get(oxocarbon.$background-colors, "0")
     }
-
-    .shutdown-button-menu {
-      background-color: red;
-    }
-  }
+}
 
   @include common_styles.button(
       ".logoff-button", 

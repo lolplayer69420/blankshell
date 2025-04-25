@@ -29,13 +29,15 @@
     }
   }
 
-  .playback-control-buttons {
+  .playback-control-buttons, .player-select-buttons {
     font-family: common_styles.$icon-font;
     font-size: 25px;
     border-radius: common_styles.$element-border-radius;
+    background-color: map.get(oxocarbon.$background-colors, "2");
+    border-bottom: 0.4mm solid map.get(oxocarbon.$background-colors, "0");
 
     &:hover {
-      background-color: map.get(oxocarbon.$background-colors, "2");
+      background-color: map.get(oxocarbon.$background-colors, "3");
     }
 
     &:disabled {
@@ -43,20 +45,6 @@
     }    
   }
 
-  .player-select-buttons {
-    font-family: common_styles.$icon-font;
-    padding: 0px 10px;
-    font-size: 15px;
-    border-radius: common_styles.$element-border-radius;
-
-    &:hover {
-      background-color: map.get(oxocarbon.$background-colors, "2");
-    }
-
-    &:disabled {
-      color: map.get(oxocarbon.$text, "disabled");
-    }
-  }
 
   .title {
     font-family: common_styles.$font;

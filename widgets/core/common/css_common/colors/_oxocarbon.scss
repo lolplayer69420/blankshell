@@ -60,7 +60,7 @@ $cyan: #82cfff;
                       $highlight-background-color, $highlight-color,
                       $additional-rules) {
   $border-options: ("border-bottom": "0.4mm solid" + 
-                        map.get($background-colors, "0"));
+                    map.get($background-colors, "0"));
   @include common_styles.button(
     $name,
     common_styles.$font,
