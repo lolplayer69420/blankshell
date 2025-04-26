@@ -246,8 +246,9 @@ class MusicWidget(Gtk.Grid):
                 lambda _, text: shorten(text, 50, placeholder="...")
             )
         except AttributeError:
-            default_music_img = str(Path(__file__).parent.parent.parent.resolve()
+            default_music_img = str(Path(__file__).parent.parent.resolve()
                                     / "common" / "music.png")
+            print(default_music_img)
             previous_button.set_sensitive(False)
             next_button.set_sensitive(False)
 

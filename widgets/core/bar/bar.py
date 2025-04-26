@@ -136,8 +136,8 @@ class QuickMenuButton(Gtk.Button):
         self._notifd_singleton.connect("notify", self.sync)
         icon_box = Gtk.Box(spacing=10)
 
-        power_icon = Gtk.Label("")
-        self._notification_icon = Gtk.Label("")
+        power_icon = Gtk.Label("\ue8ac")
+        self._notification_icon = Gtk.Label("\ue7f4")
 
         Astal.widget_set_class_names(power_icon, ["power-icon"])
         Astal.widget_set_class_names(self._notification_icon,
@@ -151,10 +151,12 @@ class QuickMenuButton(Gtk.Button):
     def sync(self, *_) -> None:
         """Sync widget."""
         if self._notifd_singleton.get_notifications():
-            self._notification_icon.set_label("")
+            self._notification_icon.set_label("\ue7f7")
+        else:
+            self._notification_icon.set_label("\ue7f4")
 
         if self._notifd_singleton.get_dont_disturb():
-            self._notification_icon.set_label("")
+            self._notification_icon.set_label("\ue7f6")
 
 
 class Volume(Gtk.Box):
