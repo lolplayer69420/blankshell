@@ -1,0 +1,146 @@
+"""App launcher."""
+
+import sys
+
+sys.path.append("..")
+
+from .. import app
+from pathlib import Path
+
+from gi.repository import (
+  Gtk,
+    Gdk,
+    GLib,
+    Astal,
+    AstalApps,
+    GdkPixbuf
+)
+
+
+class AppButton(Gtk.Button):
+    def __init__(self, app: AstalApps.Application) -> None:
+        super().__init__()
+
+        Astal.widget_set_class_names(self, ["app-button"])
+        
+        contents = Gtk.Box(spacing=10, orientation=Gtk.Orientation.HORIZONTAL)
+
+        icon = Gtk.Image()
+
+        try:
+            icon_pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale (
+                app.get_icon_name(),
+                48,
+                48, 
+                True
+            )
+
+            icon.set_from_pixbuf(icon_pixbuf)
+        except GLib.GError:
+            icon.set_from_icon_name(app.get_icon_name(), Gtk.IconSize.DIALOG)
+
+        name = Gtk.Label(app.get_name())
+
+        contents.pack_start(icon, False, False, 0)
+        contents.pack_start(name, False, False, 0)
+
+        self.set_property("child", contents)
+        self.connect("clicked", self._launch_application, app)
+
+    def _launch_application(self, _, app: AstalApps.Application) -> None:
+        """Launch the selected application."""
+        app.launch()
+        exit()
+
+
+class AppLauncherLayout(Gtk.Box):
+    """App launcher layout."""
+    def __init__(self) -> None:
+        super().__init__(spacing=5, orientation=Gtk.Orientation.HORIZONTAL)
+        Astal.widget_set_css(self, "min-width: 10cm")
+
+        Astal.widget_set_class_names(self, ["app-launcher"])
+
+        self._input_box = Gtk.Entry(
+            placeholder_text="Search for applications.",
+            halign=Gtk.Align.FILL,
+            valign=Gtk.Align.CENTER
+        )
+
+        Astal.widget_set_class_names(self._input_box, ["input-box"])
+
+        layout_box = Gtk.Box(
+            halign=Gtk.Align.FILL,
+            valign=Gtk.Align.FILL,
+            orientation=Gtk.Orientation.VERTICAL,
+            spacing=10
+        )
+
+        side_box = Gtk.Box(
+            valign=Gtk.Align.FILL, 
+            orientation=Gtk.Orientation.VERTICAL
+        )
+
+        title = Gtk.Label("Applications", angle=90)
+        Astal.widget_set_class_names(title, ["title"])
+
+        side_box.pack_end(title, False, False, 0)
+        Astal.widget_set_class_names(side_box, ["side-box"])
+
+        layout_box.pack_start(self._input_box, False, False, 0)
+        
+        scrolled_window = Gtk.ScrolledWindow(halign=Gtk.Align.START,
+                                             hexpand=True)
+
+        Astal.widget_set_css(scrolled_window, "min-width: 17cm")
+
+        self._app_finder = AstalApps.Apps()
+        self._app_list = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
+
+        for app in self._app_finder.get_list():
+            self._app_list.pack_start(AppButton(app), False, False, 0)
+
+        scrolled_window.add(self._app_list)
+
+        Astal.widget_set_class_names(scrolled_window, ["app-list"])
+
+        layout_box.pack_start(scrolled_window, False, False, 0)
+
+        self.pack_start(side_box, False, False, 0)
+        self.pack_end(layout_box, False, False, 0)
+
+        self._input_box.connect("notify::text", self._refresh_app_list)
+
+    def _refresh_app_list(self, *_) -> None:
+        self._app_list.foreach(lambda widget, *_: widget.destroy())
+
+        for app in self._app_finder.fuzzy_query(self._input_box.get_text()):
+            self._app_list.pack_start(AppButton(app), False, False, 0)
+
+        self._app_list.show_all()
+
+
+class Widget(Astal.Window):
+    def __init__(self, monitor: Gdk.Monitor) -> None:
+        super().__init__(
+            layer=Astal.Layer.OVERLAY,
+            gdkmonitor=monitor,
+            exclusivity=Astal.Exclusivity.EXCLUSIVE,
+            keymode=Astal.Keymode.EXCLUSIVE
+        )
+
+        self.add(AppLauncherLayout())
+
+        self.connect("key-press-event", self._key_press_event_handler)
+
+        self.show_all()
+
+    def _key_press_event_handler(self, _, event: Gdk.EventKey) -> None:
+        if event.keyval == Gdk.KEY_Escape:
+            exit()
+
+
+def main() -> None:
+    app.start_widget(Widget, "appmenu",
+                     Path(__file__).parent.resolve(), sys.argv)
+

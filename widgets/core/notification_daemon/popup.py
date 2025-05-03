@@ -139,7 +139,7 @@ class PopupLayout(Gtk.Grid):
             button = Gtk.Button(label=action.label)
             button.connect("clicked", lambda *_: do_invocation(action.id))
             Astal.widget_set_class_names(button, ["action-button"])
-            box.pack_start(button, False, False, 0)
+            box.pack_end(button, False, False, 0)
 
         return box
 
