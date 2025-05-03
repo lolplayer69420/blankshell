@@ -1,0 +1,60 @@
+@use "../../../common/css_common/_common_styles.scss";
+@use "../../../common/css_common/colors/_oxocarbon.scss";
+@use "../../../common/notification-popup/themes/oxocarbon/style.scss";
+@use "sass:map";
+
+
+.notification-list-header {
+  background-color: map.get(oxocarbon.$background-colors, "1");
+  padding: 8px;
+  border-radius: common_styles.$element-border-radius;
+
+  @include oxocarbon.title(".title", 15px, ());
+  @include oxocarbon.regular-button(".clear-all-button", 15px, "2",
+                                    oxocarbon.$blue, 
+                                    map.get(oxocarbon.$text, "normal"),
+                                    ("padding": "6px"));
+
+  .dnd-switch {
+    & {
+      background-color: oxocarbon.$green;
+      min-width: 2cm;
+      margin: 0.2em 0;
+      border-radius: common_styles.$element-border-radius;
+    }
+
+    * {
+      min-height: 4px;
+      color: transparent;
+      border-radius: common_styles.$element-border-radius;
+    }
+
+    slider {
+      min-width: 4px;
+      background-color: map.get(oxocarbon.$text, "normal");
+      border-bottom: 2px solid map.get(oxocarbon.$text, "disabled");
+    }
+
+    &:checked {
+      background-color: oxocarbon.$red;
+    }
+  }
+}
+
+
+.notification-list {
+  min-height: 330px;
+
+  .no-notifications-msg {
+    color: map.get(oxocarbon.$text, "disabled");
+  }
+
+  .no-notifications-icon {
+    font-family: common_styles.$icon-font;
+  }
+
+  .no-notifications-label {
+    font-family: common_styles.$font;
+  }
+}
+

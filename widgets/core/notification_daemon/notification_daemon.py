@@ -5,8 +5,13 @@ sys.path.append("..")
 
 from .. import app
 from pathlib import Path
+import subprocess
+from os import environ
 
 INSTANCE_NAME = "notification-daemon"
+THEMES_FOLDER = Path(__file__).parent.parent.resolve() / "common" / \
+                "notification-popup" / "themes"
+DEFAULT_THEME = environ["DEFAULT_THEME"]
 
 from gi.repository import (
     AstalNotifd as Notifd,
@@ -34,7 +39,9 @@ class Daemon(Astal.Application):
 
     def do_astal_application_request(self, msg: str,
                                      connection: Gio.SocketConnection) -> None:
-        match msg:
+        split_msg = msg.split(sep=":")
+
+        match split_msg[0]:
             case "hide-popup":
                 self._hide_popup = True
 
@@ -46,15 +53,20 @@ class Daemon(Astal.Application):
                 self._hide_popup = False
                 AstalIO.write_sock(connection, "ok")
             case "switch-theme":
-                AstalIO.write_sock(connection, "not implemented")
+                if len(split_msg) != 2 or not len(split_msg[1]):
+                    AstalIO.write_sock(
+                        f"usage: astal -i {INSTANCE_NAME} switch-theme:[theme]"
+                    )
+                    return None
+
+                theme_path = str(THEMES_FOLDER / split_msg[1] / "style.scss")
+                self.apply_scss(theme_path, True)
             case _:
-                AstalIO.write_sock(connecttion, f"invalid option: {msg}")
+                AstalIO.write_sock(connection, f"invalid option: {msg}")
 
     def do_activate(self) -> None:
         self.hold()
-        self.apply_css(str(Path(__file__).parent.parent.resolve() / "common"
-                           / "popup.css"),
-                       True)
+        self.apply_scss(THEMES_FOLDER / DEFAULT_THEME / "style.scss")
 
     def _show_window(self, _, id: int, replaced: bool) -> None:
         self._notification_list = self._notifd_singleton.get_notifications()
@@ -62,14 +74,22 @@ class Daemon(Astal.Application):
             key=lambda notification: notification.get_id()
         )
 
-        if self._notifd_singleton.get_dont_disturb():
+        if self._notifd_singleton.get_dont_disturb() or self._hide_popup:
             return None
 
         notification = self._notifd_singleton.get_notification(id)
         
-        if not self._hide_popup:
-            for popup in self._popups:
-                popup.show_popup(notification)
+        for popup in self._popups:
+            popup.show_popup(notification)
+
+    def apply_scss(self, path: str) -> str:
+        try:
+            css_path = f"/tmp/{INSTANCE_NAME}-style.css"
+            subprocess.check_call(["sass", path, css_path])
+            self.apply_css(css_path, True)
+        except subprocess.CalledProcessError:
+            print("Failed to compile SCSS file")
+            exit(1)
 
 
 def main() -> None:

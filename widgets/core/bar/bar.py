@@ -80,11 +80,11 @@ class Time(Gtk.Box):
                  date_format="%A, %d de %B del %Y") -> None:
         super().__init__(orientation=Gtk.Orientation.VERTICAL,
                          halign=Gtk.Align.CENTER)
+        Astal.widget_set_class_names(self, ["time"])
         self.hour_format = hour_format
         self.date_format = date_format
-        self.hour_label = Gtk.Label(visible=True,
-                                    halign=Gtk.Align.START)
-        self.date_label = Gtk.Label(visible=True)
+        self.hour_label = Gtk.Label(halign=Gtk.Align.START)
+        self.date_label = Gtk.Label()
         self.hour_interval = AstalIO.Time.interval(1000, self.sync_hour)
         self.add(self.hour_label)
         self.add(self.date_label)
@@ -95,7 +95,6 @@ class Time(Gtk.Box):
         self.connect("destroy", self.date_interval.cancel)
         self.sync_date()
         self.sync_hour()
-        Astal.widget_set_class_names(self, ["time"])
     
     def sync_hour(self) -> None:
         """Sync hour."""
@@ -135,27 +134,29 @@ class QuickMenuButton(Gtk.Button):
 
         self._notifd_singleton = Notifd.Notifd.get_default()
         self._notifd_singleton.connect("notify", self.sync)
-        icon_box = Gtk.Box()
+        icon_box = Gtk.Box(spacing=10)
 
-        power_icon = Gtk.Label("")
-        self._notification_icon = Gtk.Label("")
+        power_icon = Gtk.Label("\ue8ac")
+        self._notification_icon = Gtk.Label("\ue7f4")
 
         Astal.widget_set_class_names(power_icon, ["power-icon"])
         Astal.widget_set_class_names(self._notification_icon,
                                      ["notification-icon"])
 
-        icon_box.pack_start(self._notification_icon, False, False, 0)
-        icon_box.pack_end(power_icon, False, False, 0)
+        icon_box.pack_start(self._notification_icon, False, False, 10)
+        icon_box.pack_end(power_icon, False, False, 10)
 
         self.set_property("child", icon_box)
 
     def sync(self, *_) -> None:
         """Sync widget."""
         if self._notifd_singleton.get_notifications():
-            self._notification_icon.set_label("")
+            self._notification_icon.set_label("\ue7f7")
+        else:
+            self._notification_icon.set_label("\ue7f4")
 
         if self._notifd_singleton.get_dont_disturb():
-            self._notification_icon.set_label("")
+            self._notification_icon.set_label("\ue7f6")
 
 
 class Volume(Gtk.Box):
@@ -240,5 +241,5 @@ class Widget(Astal.Window):
 def main() -> None:
     """Widget entry point."""
     app.start_widget(Widget, "bar",
-                     str(Path(__file__).parent.resolve() / "style.css"), sys.argv)
+                     Path(__file__).parent.resolve(), sys.argv[1:])
 

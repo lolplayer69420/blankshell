@@ -1,0 +1,52 @@
+@use "../../../css_common/_common_styles.scss";
+@use "../../../css_common/colors/_oxocarbon.scss";
+@use "sass:map";
+
+* {
+  all: unset;
+}
+
+
+@include oxocarbon.regular-button(".action-button", 14px, "2",
+                                  map.get(oxocarbon.$background-colors, "3"),
+                                  map.get(oxocarbon.$text, "normal"),
+                                  ("padding": 8px));
+
+@include oxocarbon.title(".summary", 15px, ("margin-left": "5px"));
+
+
+.popup-layout {
+  background-color: map.get(oxocarbon.$background-colors, "0");
+  padding: 4px;
+  border-radius: common_styles.$element-border-radius;
+
+  @include common_styles.shadow();
+
+  .notification-image {
+    min-width: 80px;
+    min-height: 80px;
+    margin: 6px;
+    border-radius: common_styles.$element-border-radius;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+
+  .body {
+    margin: 6px;
+  }
+
+  @include oxocarbon.box(".actions", "1", 4px, ());
+}
+
+
+.popup-top {
+  background-color: map.get(oxocarbon.$background-colors, "1");
+  padding: 6px;
+  border-radius: common_styles.$element-border-radius;
+
+  @include oxocarbon.close_button(".close-button", 14px, 
+                                  ("padding": "4px"));
+  @include oxocarbon.title(".title", 14px, ());
+}
+
