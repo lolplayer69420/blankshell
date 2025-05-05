@@ -17,7 +17,7 @@
   .input-box {
     background-color: map.get(oxocarbon.$background-colors, "1");
     padding: 10px;
-    margin: 5px 5px 0px 7px;
+    margin: 10px 5px 0px 7px;
     border-radius: common_styles.$element-border-radius;
     font-family: common_styles.$font;
     font-size: 16px;
@@ -33,7 +33,7 @@
     .title {
       margin-bottom: 16px;
       font-size: 20px;
-      font-weight: 300;   
+      font-weight: 400;   
     }
   }
 

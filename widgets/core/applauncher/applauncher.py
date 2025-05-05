@@ -8,7 +8,7 @@ from .. import app
 from pathlib import Path
 
 from gi.repository import (
-  Gtk,
+    Gtk,
     Gdk,
     GLib,
     Astal,
@@ -26,18 +26,30 @@ class AppButton(Gtk.Button):
         contents = Gtk.Box(spacing=10, orientation=Gtk.Orientation.HORIZONTAL)
 
         icon = Gtk.Image()
+        icon_theme = Gtk.IconTheme()
+        icon_name = app.get_icon_name()
 
         try:
-            icon_pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale (
-                app.get_icon_name(),
-                48,
-                48, 
-                True
+            icon.set_from_pixbuf(
+                GdkPixbuf.Pixbuf.new_from_file_at_scale(
+                    icon_name,
+                    48,
+                    48,
+                    True
+                )
             )
-
-            icon.set_from_pixbuf(icon_pixbuf)
         except GLib.GError:
-            icon.set_from_icon_name(app.get_icon_name(), Gtk.IconSize.DIALOG)
+            icon_info = icon_theme.lookup_icon(icon_name, 48, 0)
+
+            if icon_info is not None:
+                icon.set_from_pixbuf(
+                    GdkPixbuf.Pixbuf.new_from_file_at_scale(
+                        icon_info.get_filename(),
+                        48,
+                        48,
+                        True
+                    )
+                )
 
         name = Gtk.Label(app.get_name())
 
