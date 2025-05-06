@@ -93,6 +93,11 @@ class AppLauncherLayout(Gtk.Box):
             orientation=Gtk.Orientation.VERTICAL
         )
 
+        self._list_start = 0
+        self._list_end = 10
+        self._current_position = 0
+        self._current_query = []
+
         title = Gtk.Label("Applications", angle=90)
         Astal.widget_set_class_names(title, ["title"])
 
@@ -109,9 +114,6 @@ class AppLauncherLayout(Gtk.Box):
         self._app_finder = AstalApps.Apps()
         self._app_list = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=10)
 
-        for app in self._app_finder.get_list():
-            self._app_list.pack_start(AppButton(app), False, False, 0)
-
         scrolled_window.add(self._app_list)
 
         Astal.widget_set_class_names(scrolled_window, ["app-list"])
@@ -121,15 +123,48 @@ class AppLauncherLayout(Gtk.Box):
         self.pack_start(side_box, False, False, 0)
         self.pack_end(layout_box, False, False, 0)
 
-        self._input_box.connect("notify::text", self._refresh_app_list)
+        self._input_box.connect("notify::text", self._refresh_app_list,
+                                False)
+        self._refresh_app_list(None, None, True)
 
-    def _refresh_app_list(self, *_) -> None:
+    def _refresh_app_list(self, _, __, load_all_apps: bool) -> None:
+        self._list_start = 0
+        self._list_end = 10
         self._app_list.foreach(lambda widget, *_: widget.destroy())
 
-        for app in self._app_finder.fuzzy_query(self._input_box.get_text()):
+        if not load_all_apps:
+            to_load = self._app_finder.fuzzy_query(
+                self._input_box.get_text()
+            )[self._list_start:self._list_end]
+            self._current_query = self._app_finder.fuzzy_query(
+                self._input_box.get_text()
+            )
+        else:
+            to_load = self._app_finder.get_list()[self._list_start:self._list_end]
+            self._current_query = self._app_finder.get_list()
+
+        for app in to_load:
             self._app_list.pack_start(AppButton(app), False, False, 0)
 
         self._app_list.show_all()
+
+    def redraw_list(self) -> None:
+        """Load buttons as the user scrolls."""
+        if self._current_position < self._list_end:
+            self._current_position += 1
+            return None
+
+        self._list_start = self._list_end
+        self._list_end += 10
+
+        for app in self._current_query:
+            self._app_list.pack_start(AppButton(app), False, False, 0)
+
+        self._app_list.show_all()
+
+    def key_up_handler(self) -> None:
+        "Key up handler."
+        self._current_position -= 1
 
 
 class Widget(Astal.Window):
@@ -141,7 +176,9 @@ class Widget(Astal.Window):
             keymode=Astal.Keymode.EXCLUSIVE
         )
 
-        self.add(AppLauncherLayout())
+        self._app_launcher_layout = AppLauncherLayout()
+
+        self.add(self._app_launcher_layout)
 
         self.connect("key-press-event", self._key_press_event_handler)
 
@@ -150,6 +187,12 @@ class Widget(Astal.Window):
     def _key_press_event_handler(self, _, event: Gdk.EventKey) -> None:
         if event.keyval == Gdk.KEY_Escape:
             exit()
+
+        if event.keyval == Gdk.KEY_Down:
+            self._app_launcher_layout.redraw_list()
+
+        if event.keyval == Gdk.KEY_Up:
+            self._app_launcher_layout.key_up_handler()
 
 
 def main() -> None:
