@@ -108,7 +108,10 @@ class Buttons(Gtk.Box):
 
 class PowerPopup(Astal.Window):
     def __init__(self) -> None:
-        super().__init__()
+        super().__init__(
+            exclusivity=Astal.Exclusivity.EXCLUSIVE,
+            keymode=Astal.Keymode.EXCLUSIVE
+        )
 
         buttons = Buttons()
 

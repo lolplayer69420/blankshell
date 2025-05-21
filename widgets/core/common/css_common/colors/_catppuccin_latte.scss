@@ -1,3 +1,4 @@
+@use "../common_styles";
 @use "sass:map";
 
 $base: #eff1f5;
@@ -36,4 +37,63 @@ $mauve: #8839ef;
 $pink: #ea76cb;
 $flamingo: #dd7878;
 $rosewater: #dc8a78;
+
+$bg-gradients: (
+  "white": linear-gradient($base 40%, map.get($overlays, 0) 88%),
+  "green": linear-gradient(180deg, $green 62%, $base 100%),
+  "red": linear-gradient(180deg, $maroon 20%, $red 60%),
+  "blue": linear-gradient(180deg, $sky, $blue)
+);
+
+
+@mixin regular-button($name, $color, $font, $fg-color) {
+  #{$name} {
+    background-image: $color;
+    color: $fg-color;
+    font-size: 16px;
+    margin: 0px 6px;
+    font-family: $font;
+    padding: 10px 6px;
+
+    &:hover {
+      box-shadow: inset 0px -2px 4px 1px rgba(239, 241, 245, 0.2);
+    }
+  }
+}
+
+
+@mixin close-button($name) {
+  @include regular-button($name, "red", common_styles.$icon-font, $text);
+}
+
+
+scale {
+  * {
+    min-height: 6px;
+    border-radius: 10px;
+  }
+
+  trough {
+    background-color: map.get($surfaces, 2);
+  }
+
+  highlight {
+    background-image: linear-gradient(90deg, $blue, $sky);
+  }
+
+  slider {
+    border-radius: 100%;
+    background-image: map.get($bg-gradients, "white");
+    min-height: 8px;
+    min-width: 18px;
+    margin: -0.7em 0px;
+    border: 0.2mm solid map.get($surfaces, 1);
+
+    &:hover, &:active {
+      box-shadow: inset 1px 1px 1px 10px rgba(64, 160, 43, 0.2);
+      border-color: $green;
+    }
+  }
+}
+
 

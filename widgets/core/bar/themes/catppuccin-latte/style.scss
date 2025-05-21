@@ -10,10 +10,7 @@
 
 
 .bar {
-  background-image: linear-gradient(
-      catppuccin_latte.$base 40%,
-      map.get(catppuccin_latte.$overlays, 0) 88%
-  );
+  background-image: map.get(catppuccin_latte.$bg-gradients, "white");
 
   padding: 4px;
 
@@ -81,6 +78,10 @@
       font-family: common_styles.$icon-font;
       color: catppuccin_latte.$base;
       font-size: 17px;
+    }
+
+    &:hover {
+      box-shadow: inset 0px -2px 4px 1px rgba(239, 241, 245, 0.2);
     }
   }
 }
