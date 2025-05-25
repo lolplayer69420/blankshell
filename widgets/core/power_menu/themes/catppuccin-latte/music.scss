@@ -1,0 +1,69 @@
+@use "../../../common/css_common/colors/catppuccin_latte";
+@use "../../../common/css_common/common_styles";
+@use "sass:map";
+
+
+.music-controls {
+  background-color: catppuccin_latte.$base;
+  border: 1px solid map.get(catppuccin_latte.$overlays, 1);
+  color: catppuccin_latte.$text;
+  border-radius: 6px;
+
+  .song-info {
+    padding: 10px;
+
+    .song-cover {
+      min-width: 100px;
+      min-height: 100px;
+      background-size: contain;
+      border-radius: common_styles.$element-border-radius;
+      background-position: center;
+      background-repeat: no-repeat;
+      border: 1px solid catppuccin_latte.$text;
+    }
+  }
+
+  .control-box {
+    background-image: map.get(catppuccin_latte.$bg-gradients, "white");    
+    border-top: 1px solid map.get(catppuccin_latte.$overlays, 1);
+    border-radius: 0px 0px 
+                    common_styles.$element-border-radius 
+                    common_styles.$element-border-radius;
+    padding: 0px 8px 4px 8px;
+  }
+
+  .playback-control-buttons, .player-select-buttons {
+    font-family: common_styles.$icon-font;
+    font-size: 25px;
+    border-radius: common_styles.$element-border-radius;
+    background-image: map.get(catppuccin_latte.$bg-gradients, "white");
+    border: 0.4mm solid rgba(76, 79, 105, 0.4);
+
+    &:hover {
+      box-shadow: inset 0px -2px 4px 2px rgba(239, 241, 245, 0.2);
+      border: 0.07em solid catppuccin_latte.$yellow;
+    }
+
+    &:active {
+      box-shadow: inset 0px -2px 4px 2px rgba(239, 241, 245, 0.2);
+      border: 0.07em solid catppuccin_latte.$green;
+    }
+
+    &:disabled {
+      color: map.get(catppuccin_latte.$surfaces, 1);
+    }
+  }
+  
+  .time-indicator {
+    .slider {
+      trough {
+        min-width: 30em;
+      }
+    }
+
+    .time-labels {
+      font-family: SpaceMono Nerd Font;
+    }
+  }
+}
+

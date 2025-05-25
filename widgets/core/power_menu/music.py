@@ -215,6 +215,8 @@ class MusicWidget(Gtk.Grid):
 
         song_info = Gtk.Box(halign=Gtk.Align.START,
                             valign=Gtk.Align.START)
+        Astal.widget_set_class_names(song_info, ["song-info"])
+
         song_info.pack_start(self._cover_art, False, False, 0)
         song_info.pack_start(title_and_artist, False, False, 0)
 
@@ -276,9 +278,16 @@ class MusicWidget(Gtk.Grid):
                                    0)
 
         self.attach(song_info, 0, 0, 1, 1)
-        self.attach_next_to(time_indicator, song_info,
-                            Gtk.PositionType.BOTTOM, 1, 1)
-        self.attach_next_to(control_buttons, time_indicator,
-                            Gtk.PositionType.BOTTOM, 1, 1)
+
+        controls = Gtk.Box(spacing=0, orientation=Gtk.Orientation.VERTICAL,
+                           hexpand=True)
+        Astal.widget_set_class_names(controls, ["control-box"])
+
+        controls.pack_start(time_indicator, False, False, 0)
+        controls.pack_end(control_buttons, False, False, 0)
+
+        self.attach_next_to(controls, song_info, Gtk.PositionType.BOTTOM,
+                            1, 1)
+
         self.queue_draw()
 

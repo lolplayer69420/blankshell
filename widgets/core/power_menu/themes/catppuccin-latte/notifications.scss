@@ -1,0 +1,34 @@
+@use "../../../common/css_common/colors/catppuccin_latte";
+@use "../../../common/css_common/common_styles";
+@use "../../../common/notification-popup/themes/catppuccin-latte/style.scss";
+@use "sass:map";
+
+
+* {
+  all: unset;
+}
+
+
+.notification-list {
+  border-radius: 6px;
+  border: 1px solid map.get(catppuccin_latte.$overlays, 1);
+  color: catppuccin_latte.$text;
+
+  .notification-list-header {
+    background-image: map.get(catppuccin_latte.$bg-gradients, "white");
+    min-width: 16cm;
+    .title {
+      margin-left: 6px;
+    }  
+    @include catppuccin_latte.regular-button(
+      ".clear-all-button", "white", common_styles.$font, 
+      catppuccin_latte.$text, 4px
+    );
+    
+    .clear-all-button {
+      margin: 2mm 0px; 
+      font-size: 14px;
+    }
+  }
+}
+

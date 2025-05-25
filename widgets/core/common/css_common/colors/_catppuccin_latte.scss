@@ -39,24 +39,33 @@ $flamingo: #dd7878;
 $rosewater: #dc8a78;
 
 $bg-gradients: (
-  "white": linear-gradient($base 40%, map.get($overlays, 0) 88%),
-  "green": linear-gradient(180deg, $green 62%, $base 100%),
+  "white": linear-gradient($base 40%, map.get($surfaces, 2) 88%),
+  "green": linear-gradient(180deg, #a6d189 20%, $green 88%),
   "red": linear-gradient(180deg, $maroon 20%, $red 60%),
   "blue": linear-gradient(180deg, $sky, $blue)
 );
 
 
-@mixin regular-button($name, $color, $font, $fg-color) {
+@mixin regular-button($name, $color, $font, $fg-color, $height) {
   #{$name} {
-    background-image: $color;
+    background-image: map.get($bg-gradients, $color);
     color: $fg-color;
     font-size: 16px;
     margin: 0px 6px;
     font-family: $font;
-    padding: 10px 6px;
+    padding: $height 6px;
+    border: 0.2mm solid map.get($overlays, 1);
+    border-radius: common_styles.$element-border-radius;
 
     &:hover {
       box-shadow: inset 0px -2px 4px 1px rgba(239, 241, 245, 0.2);
+      box-shadow: inset 0px -2px 4px 2px rgba(239, 241, 245, 0.2);
+      border: 0.07em solid $yellow;
+    }
+
+    &:active {
+      box-shadow: inset 0px -2px 4px 2px rgba(239, 241, 245, 0.2);
+      border: 0.07em solid $green;
     }
   }
 }

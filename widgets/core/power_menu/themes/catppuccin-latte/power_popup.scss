@@ -1,0 +1,73 @@
+@use "../../../common/css_common/colors/catppuccin_latte";
+@use "../../../common/css_common/common_styles";
+@use "sass:map";
+
+
+* {
+  all: unset;
+}
+
+
+@include catppuccin_latte.regular-button(
+  ".text-button", "white", common_styles.$font, catppuccin_latte.$text, 6px
+);
+
+
+.power-popup {
+  background-color: catppuccin_latte.$crust;
+  color: catppuccin_latte.$text;
+  border-radius: common_styles.$element-border-radius;
+  border: 1px solid map.get(catppuccin_latte.$overlays, 1);
+  @include common_styles.shadow();
+ 
+  .power-popup-header {
+    border-radius: common_styles.$element-border-radius 
+                   common_styles.$element-border-radius 0px 0px;
+    border-bottom: 1px solid map.get(catppuccin_latte.$overlays, 1);
+    background-image: map.get(catppuccin_latte.$bg-gradients, "white");
+    font-weight: 500;
+    padding: 10px;
+  }
+  
+  .power-buttons {
+    border-radius: common_styles.$element-border-radius;
+    padding: 10px;
+    background-image: map.get(catppuccin_latte.$bg-gradients, "white");
+    border: 1px solid map.get(catppuccin_latte.$overlays, 1);
+
+    &:hover {
+      box-shadow: inset 0px -2px 8px 8px rgba(239, 241, 245, 0.2);
+    }
+  }
+
+  .icons {
+    font-family: common_styles.$icon-font;
+    padding: 10px;
+    border-radius: 9px;
+  }
+
+  .shutdown-icon {
+    background-image: map.get(catppuccin_latte.$bg-gradients, "red");
+    color: catppuccin_latte.$base;
+  }
+
+  .restart-icon {
+    background-image: map.get(catppuccin_latte.$bg-gradients, "green");
+    color: catppuccin_latte.$base;
+  }
+
+  .suspend-icon {
+    background-image: map.get(catppuccin_latte.$bg-gradients, "blue");
+    color: catppuccin_latte.$base;
+  }
+
+  .power-popup-footer {
+    border-radius: 0px 0px 
+                    common_styles.$element-border-radius 
+                    common_styles.$element-border-radius;
+    background-image: map.get(catppuccin_latte.$bg-gradients, "white");
+    border-top: 1px solid map.get(catppuccin_latte.$overlays, 1);
+    padding: 8px;
+  }
+}
+

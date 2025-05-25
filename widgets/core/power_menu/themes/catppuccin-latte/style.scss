@@ -1,0 +1,99 @@
+@use "../../../common/css_common/colors/catppuccin_latte";
+@use "../../../common/css_common/common_styles";
+@use "notifications";
+@use "sass:map";
+@use "music";
+@use "power_popup";
+
+* {
+  all: unset;
+}
+
+
+.main-box {
+  background-color: catppuccin_latte.$crust;
+  border-radius: common_styles.$element-border-radius;
+  border: 1px solid map.get(catppuccin_latte.$overlays, 1);  
+
+  margin: 10px 10px;
+  padding: 15px;
+
+  @include common_styles.shadow();
+}
+
+
+.top-box {
+  background-image: map.get(catppuccin_latte.$bg-gradients, "white");
+
+  margin: -16px -15px -6px -15px;
+  padding: 12px 6px;
+  
+  border-radius: common_styles.$element-border-radius 
+                 common_styles.$element-border-radius 0px 0px;
+  border-bottom: 1px solid map.get(catppuccin_latte.$overlays, 1);
+
+  .username {
+    font-size: 20px;
+    color: catppuccin_latte.$text;
+    margin: 0px 10em 0px 5px;
+  }
+
+  .profile-picture {
+    min-width: 45px;
+    min-height: 45px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border: 0.4mm solid rgba(76, 79, 105, 0.4);
+    border-radius: 10%;
+    margin: 0px 6px;
+  }
+
+  .shutdown-button {
+    color: unset;
+    font-family: common_styles.$icon-font;
+    border: 0.4mm solid rgba(76, 79, 105, 0.4);
+    font-size: 20px;
+    color: catppuccin_latte.$base;
+    border-radius: common_styles.$element-border-radius;
+    background-image: linear-gradient(180deg, catppuccin_latte.$maroon 20%,
+                                      catppuccin_latte.$red 60%);
+    padding: 0px 10px;
+
+    &:hover {
+      box-shadow: inset 0px -2px 4px 1px rgba(239, 241, 245, 0.2);
+    }
+  }
+
+  .logoff-button {
+    color: unset;
+    font-family: common_styles.$icon-font;
+    border: 0.4mm solid rgba(76, 79, 105, 0.4);
+    font-size: 20px;
+    color: catppuccin_latte.$base;
+    border-radius: common_styles.$element-border-radius;
+    background-image: linear-gradient(180deg, catppuccin_latte.$sky 20%,
+                                      catppuccin_latte.$blue 60%);
+    padding: 0px 9px;
+    margin: 0px 6px;
+
+    &:hover {
+      box-shadow: inset 0px -2px 4px 1px rgba(239, 241, 245, 0.2);
+    }
+  }
+}
+
+
+.slider-box {
+  background-color: catppuccin_latte.$base;
+  color: catppuccin_latte.$text;
+  padding: 14px;
+  border: 1px solid map.get(catppuccin_latte.$overlays, 1);
+  border-radius: 6px;
+  margin-bottom: 10px;
+
+  .icon {
+    margin: 0px 12px 0px 0px;
+  }
+}
+

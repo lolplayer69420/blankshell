@@ -67,7 +67,8 @@ class NotificationList(Gtk.Grid):
         scrolled_window = Gtk.ScrolledWindow(hexpand=True)
         scrolled_window.set_min_content_height(90)
 
-        Astal.widget_set_class_names(scrolled_window, ["notification-list"])
+        Astal.widget_set_class_names(scrolled_window,
+                                     ["notification-list-contents"])
 
         self._notifications_grid = Gtk.Box(spacing=2,
                                            orientation=Gtk.Orientation.VERTICAL)
