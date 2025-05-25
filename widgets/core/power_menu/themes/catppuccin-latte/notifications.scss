@@ -16,19 +16,55 @@
 
   .notification-list-header {
     background-image: map.get(catppuccin_latte.$bg-gradients, "white");
-    min-width: 16cm;
+    border-bottom: 1px solid map.get(catppuccin_latte.$overlays, 1);
+    border-radius: 6px 6px 0px 0px;
+    min-width: 16.56cm;
+
     .title {
       margin-left: 6px;
     }  
+
     @include catppuccin_latte.regular-button(
       ".clear-all-button", "white", common_styles.$font, 
       catppuccin_latte.$text, 4px
     );
     
     .clear-all-button {
-      margin: 2mm 0px; 
+      margin: 2mm 0px 2mm 0.6cm; 
       font-size: 14px;
+    }
+
+    .dnd-switch {
+      margin: 2mm 0px;
+      border-radius: common_styles.$element-border-radius;     
+      border: 1px solid map.get(catppuccin_latte.$overlays, 1);
+
+      * {
+        min-height: 4px;
+        color: transparent;
+        border-radius: common_styles.$element-border-radius;
+      }
+
+      & {
+        background-image: map.get(catppuccin_latte.$bg-gradients, "blue");
+      }
+
+      slider {
+        background-image: map.get(catppuccin_latte.$bg-gradients, "white");
+        border: 1px solid map.get(catppuccin_latte.$overlays, 1);
+        margin: 0.7mm 1px;
+      }
+
+      &:checked {
+        background-image: map.get(catppuccin_latte.$bg-gradients, "red");
+      }
     }
   }
 }
 
+
+.notification-list-contents {
+  background-color: catppuccin_latte.$base;
+  border-radius: 0px 0px 6px 6px;
+  min-height: 7cm;
+}
