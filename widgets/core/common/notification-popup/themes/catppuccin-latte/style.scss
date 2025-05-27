@@ -1,3 +1,50 @@
 @use "../../../css_common/colors/catppuccin_latte";
 @use "../../../css_common/common_styles";
 @use "sass:map";
+
+
+* {
+  all: unset;
+}
+
+
+.action-button {
+  min-width: 75px;
+  min-height: 23px;
+}
+
+
+.popup-layout {
+  color: catppuccin_latte.$text;
+  background-color: catppuccin_latte.$crust;
+  border: catppuccin_latte.$border;
+  border-radius: 4px 4px 0px 0px;
+ 
+
+  .notification-image {
+    min-width: 80px;
+    min-height: 80px;
+    margin: 6px;
+    border-radius: common_styles.$element-border-radius;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+
+  .popup-top {
+    background-image: map.get(catppuccin_latte.$bg-gradients, "white");
+    border-bottom: catppuccin_latte.$border;
+    border-radius: 4px 4px 0px 0px;
+    padding: 6px;
+
+    @include catppuccin_latte.close-button(".close-button", 18px);
+  }
+
+  .actions {
+    @include catppuccin_latte.regular-button(
+      ".action-button", "white", common_styles.$font, catppuccin_latte.$text, 0px
+    );
+    padding: 6px;
+  } 
+}
+

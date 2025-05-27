@@ -45,16 +45,17 @@ $bg-gradients: (
   "blue": linear-gradient(180deg, $sky, $blue)
 );
 
+$border: 1px solid map.get($overlays, 1); 
 
 @mixin regular-button($name, $color, $font, $fg-color, $height) {
   #{$name} {
     background-image: map.get($bg-gradients, $color);
     color: $fg-color;
-    font-size: 16px;
+    font-size: 14px;
     margin: 0px 6px;
     font-family: $font;
     padding: $height 6px;
-    border: 0.2mm solid map.get($overlays, 1);
+    border: $border;
     border-radius: common_styles.$element-border-radius;
 
     &:hover {
@@ -71,8 +72,21 @@ $bg-gradients: (
 }
 
 
-@mixin close-button($name) {
-  @include regular-button($name, "red", common_styles.$icon-font, $text);
+@mixin close-button($name, $size) {
+  #{$name} {
+    background-image: map.get($bg-gradients, "red");
+    color: $base;
+    font-size: $size;
+    padding: 2px;
+    border-radius: common_styles.$element-border-radius;
+    border: $border;
+
+    &:hover {
+      box-shadow: inset 0px -2px 4px 1px rgba(239, 241, 245, 0.2);
+      box-shadow: inset 0px -2px 4px 2px rgba(239, 241, 245, 0.2);
+      border: 0.07em solid $yellow;
+    }
+  }
 }
 
 

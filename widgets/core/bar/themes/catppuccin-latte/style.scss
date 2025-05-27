@@ -11,7 +11,7 @@
 
 .bar {
   background-image: map.get(catppuccin_latte.$bg-gradients, "white");
-
+  border-bottom: catppuccin_latte.$border;
   padding: 4px;
 
   .time {
@@ -62,7 +62,7 @@
   }
 
   .quick-menu-button {
-    border: 0.4mm solid rgba(76, 79, 105, 0.4);
+    border: catppuccin_latte.$border;
     border-radius: common_styles.$element-border-radius;
     margin: 0.5em 0.5em 0.5em 0;
     background-image: linear-gradient(180deg, catppuccin_latte.$maroon 20%,

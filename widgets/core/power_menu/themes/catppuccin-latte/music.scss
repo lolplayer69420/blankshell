@@ -37,7 +37,7 @@
     font-size: 25px;
     border-radius: common_styles.$element-border-radius;
     background-image: map.get(catppuccin_latte.$bg-gradients, "white");
-    border: 0.4mm solid rgba(76, 79, 105, 0.4);
+    border: 1px solid map.get(catppuccin_latte.$overlays, 1);
 
     &:hover {
       box-shadow: inset 0px -2px 4px 2px rgba(239, 241, 245, 0.2);

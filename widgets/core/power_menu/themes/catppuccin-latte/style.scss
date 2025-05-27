@@ -2,8 +2,8 @@
 @use "../../../common/css_common/common_styles";
 @use "notifications";
 @use "sass:map";
-@use "music";
 @use "power_popup";
+@use "music";
 
 * {
   all: unset;
@@ -30,7 +30,7 @@
   
   border-radius: common_styles.$element-border-radius 
                  common_styles.$element-border-radius 0px 0px;
-  border-bottom: 1px solid map.get(catppuccin_latte.$overlays, 1);
+  border-bottom: catppuccin_latte.$border;
 
   .username {
     font-size: 20px;
@@ -52,7 +52,7 @@
   .shutdown-button {
     color: unset;
     font-family: common_styles.$icon-font;
-    border: 0.4mm solid rgba(76, 79, 105, 0.4);
+    border: catppuccin_latte.$border;
     font-size: 20px;
     color: catppuccin_latte.$base;
     border-radius: common_styles.$element-border-radius;
@@ -68,7 +68,7 @@
   .logoff-button {
     color: unset;
     font-family: common_styles.$icon-font;
-    border: 0.4mm solid rgba(76, 79, 105, 0.4);
+    border: catppuccin_latte.$border;
     font-size: 20px;
     color: catppuccin_latte.$base;
     border-radius: common_styles.$element-border-radius;
