@@ -18,6 +18,7 @@ for namespace in required_namespaces:
 
 from gi.repository import Astal, AstalIO, Gio
 DEFAULT_THEME = environ["DEFAULT_THEME"]
+CURRENT_THEME_FILE_PATH = "/tmp/current_theme"
 
 
 class _App(Astal.Application):
@@ -38,7 +39,10 @@ class _App(Astal.Application):
             case "switch-theme":
                 if len(split_msg) != 2 or not split_msg[1]:
                     AstalIO.write_sock(
-                        f"usage: astal -i {self._instance_name} switch-theme:[theme]"
+                        connection,
+                        f"usage: astal -i {self._instance_name}"
+                         " switch-theme:[theme]",
+                        None
                     )
                     return None
                 else:
@@ -46,10 +50,32 @@ class _App(Astal.Application):
                         str(self._root / "themes" / split_msg[1] / "style.scss")
                     )
 
+                    AstalIO.write_sock(
+                        connection, "done", None
+                    )
+
+            case _:
+                AstalIO.write_sock(
+                    connection,
+                    f"{self._instance_name}: unknown request: {split_msg[0]}"
+                )
+                return None
+
     def do_activate(self) -> None:
         """activate handler."""
         self.hold()
-        self.apply_scss(self._root / "themes" / DEFAULT_THEME / "style.scss")
+
+        if not Path(CURRENT_THEME_FILE_PATH).is_file():
+            self.apply_scss(
+                self._root / "themes" / DEFAULT_THEME / "style.scss"
+            )
+        else:
+            with open(CURRENT_THEME_FILE_PATH, "r",
+                      encoding="utf-8") as current_theme_file:
+                current_theme = current_theme_file.readline().strip("\n")
+                self.apply_scss(
+                    self._root / "themes" / current_theme / "style.scss"
+                )
 
         for monitor in self.get_monitors():
             self.add_window(self._widget_class(monitor))
@@ -62,11 +88,12 @@ class _App(Astal.Application):
         """
         try:
             css_file_path = f"/tmp/{self._instance_name}-style.css"
-            subprocess.check_call(["sass", path, css_file_path])
+            subprocess.check_output(["sass", path, css_file_path],
+                                    stderr=subprocess.STDOUT)
             self.apply_css(str(css_file_path), True) 
-        except subprocess.CalledProcessError:
-            print("Failed to convert SCSS file!")
-            exit(1)
+        except subprocess.CalledProcessError as err:
+            sass_error_msg = err.output.decode("utf-8")
+            raise RuntimeError(f"Failed to convert SCSS file: {sass_error_msg}")
 
 
 def start_widget(widget_class: Type[Astal.Window], instance_name: str,

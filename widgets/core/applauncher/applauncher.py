@@ -68,7 +68,7 @@ class AppButton(Gtk.Button):
 class AppLauncherLayout(Gtk.Box):
     """App launcher layout."""
     def __init__(self) -> None:
-        super().__init__(spacing=5, orientation=Gtk.Orientation.HORIZONTAL)
+        super().__init__(spacing=5, orientation=Gtk.Orientation.VERTICAL)
         Astal.widget_set_css(self, "min-width: 10cm")
 
         Astal.widget_set_class_names(self, ["app-launcher"])
@@ -81,31 +81,11 @@ class AppLauncherLayout(Gtk.Box):
 
         Astal.widget_set_class_names(self._input_box, ["input-box"])
 
-        layout_box = Gtk.Box(
-            halign=Gtk.Align.FILL,
-            valign=Gtk.Align.FILL,
-            orientation=Gtk.Orientation.VERTICAL,
-            spacing=10
-        )
-
-        side_box = Gtk.Box(
-            valign=Gtk.Align.FILL, 
-            orientation=Gtk.Orientation.VERTICAL
-        )
-
         self._list_start = 0
         self._list_end = 10
         self._current_position = 0
         self._current_query = []
 
-        title = Gtk.Label("Applications", angle=90)
-        Astal.widget_set_class_names(title, ["title"])
-
-        side_box.pack_end(title, False, False, 0)
-        Astal.widget_set_class_names(side_box, ["side-box"])
-
-        layout_box.pack_start(self._input_box, False, False, 0)
-        
         scrolled_window = Gtk.ScrolledWindow(halign=Gtk.Align.START,
                                              hexpand=True)
 
@@ -118,10 +98,8 @@ class AppLauncherLayout(Gtk.Box):
 
         Astal.widget_set_class_names(scrolled_window, ["app-list"])
 
-        layout_box.pack_start(scrolled_window, False, False, 0)
-
-        self.pack_start(side_box, False, False, 0)
-        self.pack_end(layout_box, False, False, 0)
+        self.pack_start(self._input_box, False, False, 0)
+        self.pack_end(scrolled_window, False, False, 0)
 
         self._input_box.connect("notify::text", self._refresh_app_list,
                                 False)
