@@ -73,9 +73,10 @@ class PopupLayout(Gtk.Grid):
 
         image = Gtk.Box()
         summary_label = Gtk.Label(label=summary, halign=Gtk.Align.START)
-        body_label = Gtk.Label(label=body, wrap=True,
+        body_label = Gtk.Label(label=body, wrap=True, use_markup=True,
                                wrap_mode=Pango.WrapMode.WORD,
-                               max_width_chars=40, halign=Gtk.Align.START)
+                               max_width_chars=40, halign=Gtk.Align.START,
+                               xalign=0)
         urgency_label = Gtk.Label()
 
         if notification.get_urgency() == Notifd.Urgency.CRITICAL:
