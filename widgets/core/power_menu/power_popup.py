@@ -7,6 +7,7 @@ sys.path.append("..")
 import platform
 
 from gi.repository import (
+    AstalNotifd as Notifd,
     Astal,
     Gtk
 )
@@ -17,13 +18,23 @@ import subprocess
 from enum import IntEnum
 
 
+def _clear_all_notifications() -> None:
+    """Clear all notifications before closing the session."""
+    notifd_singleton = Notifd.Notifd.get_default()
+
+    for notification in notifd_singleton.get_notifications():
+        notification.dismiss()
+
+
 def shutdown_system(_) -> None:
     """Shutdown the system."""
+    _clear_all_notifications()
     subprocess.run(["systemctl", "poweroff"])
 
 
 def reboot_system(_) -> None:
     """Reboot the system."""
+    _clear_all_notifications()
     subprocess.run(["systemctl", "reboot"])
 
 
