@@ -4,6 +4,7 @@ import sys
 sys.path.append("..")
 
 from .. import app
+from ..common import notification_popup
 from pathlib import Path
 import subprocess
 from os import environ
@@ -21,8 +22,6 @@ from gi.repository import (
     Gio
 )
 
-from . import popup
-
 
 class Daemon(Astal.Application):
     """Main Daemon class."""
@@ -30,7 +29,8 @@ class Daemon(Astal.Application):
         super().__init__(instance_name=INSTANCE_NAME)
         self._hide_popup = False
         self._notifd_singleton = Notifd.Notifd.get_default()
-        self._popups = [popup.Popup(monitor) for monitor in self.get_monitors()]
+        self._popups = [notification_popup.Popup(monitor)
+                        for monitor in self.get_monitors()]
         self._notifd_singleton.connect("notified", self._show_window)
         self._notification_list = self._notifd_singleton.get_notifications()
         self._notification_list.sort(

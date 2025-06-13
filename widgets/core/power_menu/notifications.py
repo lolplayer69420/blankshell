@@ -10,8 +10,7 @@ AstalNotifd as Notifd,
     Gtk
 )
 
-from ..notification_daemon import popup
-
+from ..common import notification_popup
 
 class NotificationList(Gtk.Grid):
     """Notification list widget."""
@@ -90,7 +89,7 @@ class NotificationList(Gtk.Grid):
                 pass
 
         notification = self._notifd_singleton.get_notification(id)
-        notification_contents = popup.PopupLayout(notification, False)
+        notification_contents = notification_popup.PopupLayout(notification, False)
 
         self._notifications_grid.pack_start(notification_contents, False, False,
                                             0)
