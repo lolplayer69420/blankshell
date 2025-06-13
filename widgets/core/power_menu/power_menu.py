@@ -17,7 +17,7 @@ from .. import app
 from . import (
     notifications,
     music,
-    power_popup
+    power_popup,
 )
 
 from gi.repository import (
@@ -125,15 +125,12 @@ class UserInfo(Gtk.Grid):
 
         Astal.widget_set_class_names(self, ["user-info"])
 
-        pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale(
-            filename=profile_image_path,
-            width=42,
-            height=42,
-            preserve_aspect_ratio=True
+        profile_picture = Gtk.Box()
+        Astal.widget_set_css(
+            profile_picture,
+            f'background-image: url("{environ['HOME'] + '/.profile_img'}")'
         )
 
-        profile_picture = Gtk.Image()
-        profile_picture.set_from_pixbuf(pixbuf)
         Astal.widget_set_class_names(profile_picture, ["profile-picture"])
         self.attach(profile_picture, 0, 0, 2, 2)
 

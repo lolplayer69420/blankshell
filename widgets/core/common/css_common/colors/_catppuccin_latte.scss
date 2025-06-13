@@ -1,0 +1,122 @@
+@use "../common_styles";
+@use "sass:map";
+
+$base: #eff1f5;
+$mantle: #e6e9ef;
+$crust: #dce0e8;
+
+$surfaces: (
+  0: #ccd0da,
+  1: #bcc0cc,
+  2: #acb0be
+);
+
+$overlays: (
+  0: #9ca0b0,
+  1: #8c8fa1,
+  2: #7c7f93
+);
+
+$subtext: (
+  0: #6c6f85,
+  1: #5c5f77
+);
+
+$text: #4c4f69;
+$lavender: #7287fd;
+$blue: #1e66f5;
+$sapphire: #209fb5;
+$sky: #04a5e5;
+$teal: #179299;
+$green: #40a02b;
+$yellow: #df8e1d;
+$peach: #fe640b;
+$maroon: #e64553;
+$red: #d20f39;
+$mauve: #8839ef;
+$pink: #ea76cb;
+$flamingo: #dd7878;
+$rosewater: #dc8a78;
+
+$bg-gradients: (
+  "white": linear-gradient($base 40%, map.get($surfaces, 2) 88%),
+  "green": linear-gradient(180deg, #a6d189 20%, $green 88%),
+  "red": linear-gradient(180deg, $maroon 20%, $red 60%),
+  "blue": linear-gradient(180deg, $sky, $blue)
+);
+
+$border: 1px solid map.get($overlays, 1); 
+
+@mixin regular-button($name, $color, $font, $fg-color, $height) {
+  #{$name} {
+    background-image: map.get($bg-gradients, $color);
+    color: $fg-color;
+    font-size: 14px;
+    margin: 0px 6px;
+    font-family: $font;
+    padding: $height 6px;
+    border: $border;
+    border-radius: common_styles.$element-border-radius;
+
+    &:hover {
+      box-shadow: inset 0px -2px 4px 1px rgba(239, 241, 245, 0.2);
+      box-shadow: inset 0px -2px 4px 2px rgba(239, 241, 245, 0.2);
+      border: 0.07em solid $yellow;
+    }
+
+    &:active {
+      box-shadow: inset 0px -2px 4px 2px rgba(239, 241, 245, 0.2);
+      border: 0.07em solid $green;
+    }
+  }
+}
+
+
+@mixin close-button($name, $size) {
+  #{$name} {
+    background-image: map.get($bg-gradients, "red");
+    color: $base;
+    font-size: $size;
+    padding: 2px;
+    border-radius: common_styles.$element-border-radius;
+    border: $border;
+
+    &:hover {
+      box-shadow: inset 0px -2px 4px 1px rgba(239, 241, 245, 0.2);
+      box-shadow: inset 0px -2px 4px 2px rgba(239, 241, 245, 0.2);
+      border: 0.07em solid $yellow;
+    }
+  }
+}
+
+
+scale {
+  * {
+    min-height: 6px;
+    border-radius: 10px;
+  }
+
+  trough {
+    background-color: map.get($surfaces, 2);
+  }
+
+  highlight {
+    background-image: linear-gradient(90deg, $blue, $sky);
+  }
+
+  slider {
+    border-radius: 100%;
+    background-image: map.get($bg-gradients, "white");
+    min-height: 8px;
+    min-width: 18px;
+    margin: -0.7em 0px;
+    border: 0.2mm solid map.get($surfaces, 1);
+
+    &:hover, &:active {
+      box-shadow: inset 1px 1px 1px 10px rgba(64, 160, 43, 0.2);
+      border-color: $green;
+    }
+  }
+}
+
+

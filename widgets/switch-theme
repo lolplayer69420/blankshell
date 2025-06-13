@@ -1,0 +1,19 @@
+#!/bin/bash
+
+instances=($(astal --list))
+
+if [ -z "$1" ]; then
+  echo "Usage: $0 [theme]"
+  exit 1
+fi
+
+for instance in "$instances"; do
+  echo $instance
+  astal -i "$instance" "switch-theme:$1"
+done
+
+echo "source = $1.conf" > "$HOME/.config/hypr/hyprland_theme.conf"
+swww img "$HOME/.config/hypr/$1-wp.jpg"
+
+echo "$1" >> "/tmp/current_theme"
+
