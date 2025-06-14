@@ -15,5 +15,5 @@ done
 echo "source = $1.conf" > "$HOME/.config/hypr/hyprland_theme.conf"
 swww img "$HOME/.config/hypr/$1-wp.jpg"
 
-echo "$1" >> "/tmp/current_theme"
+echo "$1" > "/tmp/current_theme"
 
