@@ -5,6 +5,7 @@ import sys
 sys.path.append("..")
 
 from .. import app
+from . import common
 from typing import Optional
 from pathlib import Path
 
@@ -37,29 +38,27 @@ class PopupLayout(Gtk.Grid):
         """
         super().__init__()
 
-        Astal.widget_set_class_names(self, ["popup-layout"])
-
-        self._window = window
         self._notification = notification
-        self._close_button = Gtk.Button(label="", halign=Gtk.Align.END)
+        self._window = window
 
-        if is_a_popup:
-            self._close_button.connect("clicked", 
-                                       lambda *_: window._hide_window())
-        else:
-            self._notification.connect("invoked", lambda *_: self.destroy())
-            self._close_button.connect("clicked", self.dismiss_notification)
+        Astal.widget_set_class_names(self, ["popup-layout"])
 
         self._create_layout(notification, is_a_popup)
 
-        if is_a_popup:
-            margin = (monitor_width // 2) - 270
-            Astal.widget_set_css(self, f"margin: 18px {margin}px")
-        else:
-            Astal.widget_set_css(self, "margin: 6px 6px")
+        Astal.widget_set_css(self, "margin: 6px 6px")
 
     def _create_layout(self, notification: Notifd.Notification,
                        is_a_popup: bool) -> None:
+        callback = None
+
+        if is_a_popup:
+            callback = lambda *_: self._window.set_visible(False)
+        else:
+            callback = self.dismiss_notification
+
+        top_bar = common.TopBar(notification.get_app_name().capitalize(),
+                                True, callback)
+
         summary = notification.get_summary()
         body = notification.get_body()
         image_url = notification.get_image()
@@ -67,9 +66,6 @@ class PopupLayout(Gtk.Grid):
         if not image_url:
             image_url = str(Path(__file__).parent.parent.resolve() / "common"
                             / "warning.png")
-
-        title = Gtk.Label(label=notification.get_app_name().capitalize(),
-                          halign=Gtk.Align.START)
 
         image = Gtk.Box()
         summary_label = Gtk.Label(label=summary, halign=Gtk.Align.START)
@@ -84,12 +80,6 @@ class PopupLayout(Gtk.Grid):
             Astal.widget_set_css(urgency_label, "margin-left: 30em")
             urgency_label.set_label("CRITICAL")
         
-        title_width = title.get_allocation().width
-        top_grid = Gtk.Box(hexpand=True, orientation=Gtk.Orientation.HORIZONTAL,
-                           spacing=400)
-        top_grid.pack_start(title, False, False, 0)
-        top_grid.pack_end(self._close_button, False, False, 0)
-
         content_grid = Gtk.Grid()
         text_grid = Gtk.Grid(halign=Gtk.Align.START)
         
@@ -104,16 +94,13 @@ class PopupLayout(Gtk.Grid):
 
         Astal.widget_set_css(text_grid, "margin: 12px 0 0 15px")
         Astal.widget_set_css(image, f"background-image: url('{image_url}')")
-        Astal.widget_set_class_names(top_grid, ["popup-top"])
         Astal.widget_set_class_names(content_grid, ["content"])
         Astal.widget_set_class_names(image, ["notification-image"])
         Astal.widget_set_class_names(summary_label, ["summary"])
         Astal.widget_set_class_names(body_label, ["body"])
-        Astal.widget_set_class_names(self._close_button, ["close-button"])
-        Astal.widget_set_class_names(title, ["title"])
 
-        self.attach(top_grid, 0, 0, 1, 8)
-        self.attach_next_to(content_grid, top_grid, Gtk.PositionType.BOTTOM,
+        self.attach(top_bar, 0, 0, 1, 8)
+        self.attach_next_to(content_grid, top_bar, Gtk.PositionType.BOTTOM,
                             2, 4)
 
         if action_buttons is not None:
@@ -154,12 +141,13 @@ class Popup(Astal.Window):
         :param notification: AstalNotifd.Notification - The notification object.
         :param monitor: Gdk.Monitor - The target monitor.
         """
-        super().__init__(anchor=Astal.WindowAnchor.RIGHT |
-                                Astal.WindowAnchor.RIGHT |
-                                Astal.WindowAnchor.TOP,
-                         exclusivity=Astal.Exclusivity.EXCLUSIVE,
-                         gdkmonitor=monitor,
-                         visible=False)
+        super().__init__(
+            anchor=Astal.WindowAnchor.TOP | Astal.WindowAnchor.RIGHT,
+            layer=Astal.Layer.OVERLAY,
+            exclusivity=Astal.Exclusivity.EXCLUSIVE,
+            gdkmonitor=monitor,
+            visible=False
+        )
 
         self._monitor_width = monitor.get_geometry().width
         self._notification_contents = None

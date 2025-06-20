@@ -101,3 +101,31 @@ scale {
     background-color: $red;
   }
 }
+
+
+.top-bar {
+  min-height: 16px;
+  background-color: map.get($background-colors, "1");
+  padding: 4px;
+  border-radius: common_styles.$element_border_radius;
+
+  .title {
+    font-family: common_styles.$font;
+    font-weight: 500;
+    font-size: 15px;
+    color: map.get($text, "normal");
+  }
+
+  .close-button {
+    background-color: map.get($background-colors, "2");
+    color: $red;
+    margin-left: 1.7cm;
+    padding: 2px;
+
+    &:hover, &:active {
+      background-color: $red;
+      color: map.get($background-colors, "2");
+    }
+  }
+}
+
