@@ -39,14 +39,3 @@
   @include oxocarbon.box(".actions", "1", 4px, ());
 }
 
-
-.popup-top {
-  background-color: map.get(oxocarbon.$background-colors, "1");
-  padding: 6px;
-  border-radius: common_styles.$element-border-radius;
-
-  @include oxocarbon.close_button(".close-button", 14px, 
-                                  ("padding": "4px"));
-  @include oxocarbon.title(".title", 14px, ());
-}
-

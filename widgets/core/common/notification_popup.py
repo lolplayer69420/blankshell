@@ -28,8 +28,7 @@ class PopupLayout(Gtk.Grid):
     """Notification popup layout."""
 
     def __init__(self, notification: Notifd.Notification, is_a_popup: bool,
-                 window: Optional[Astal.Window] = None,
-                 monitor_width: Optional[int] = None) -> None:
+                 window: Optional[Astal.Window] = None) -> None:
         """Notification popup layout.
 
         :param window: Astal.Window - The parent window.
@@ -57,7 +56,7 @@ class PopupLayout(Gtk.Grid):
             callback = self.dismiss_notification
 
         top_bar = common.TopBar(notification.get_app_name().capitalize(),
-                                True, callback)
+                                callback)
 
         summary = notification.get_summary()
         body = notification.get_body()
@@ -149,7 +148,6 @@ class Popup(Astal.Window):
             visible=False
         )
 
-        self._monitor_width = monitor.get_geometry().width
         self._notification_contents = None
 
     def show_popup(self, notification: Notifd.Notification) -> None:
@@ -157,8 +155,7 @@ class Popup(Astal.Window):
             self._notification_contents.destroy()
 
         self._current_notification = notification
-        self._notification_contents = PopupLayout(notification, True, self,
-                                                  self._monitor_width)
+        self._notification_contents = PopupLayout(notification, True, self)
         notification.connect("invoked", self._hide_window)
 
         if not self.get_visible():

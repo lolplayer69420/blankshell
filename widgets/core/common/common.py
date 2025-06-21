@@ -14,17 +14,16 @@ from gi.repository import (
 
 class TopBar(Gtk.Box):
     """Generic top bar."""
-    def __init__(self, title: str, show_close_button: bool, 
-                 close_button_callback: Callable) -> None:
-        super().__init__(self, orientation=Gtk.Orientation.HORIZONTAL,
-                         hexpand=True, spacing=400)
+    def __init__(self, title: str,
+                 close_button_callback: Optional[Callable]=None) -> None:
+        super().__init__(hexpand=True)
         Astal.widget_set_class_names(self, ["top-bar"])
 
-        title = Gtk.Label(label=title)
-        Astal.widget_set_class_names(title, ["title"])
-        self.pack_start(title, False, False, 0)
+        title_label = Gtk.Label(label=title)
+        Astal.widget_set_class_names(title_label, ["title"])
+        self.pack_start(title_label, False, False, 0)
 
-        if show_close_button:
+        if close_button_callback is not None:
             close_button = Gtk.Button(label='\ue5cd', halign=Gtk.Align.END)
             Astal.widget_set_class_names(close_button, ["close-button"])
             close_button.connect("clicked", close_button_callback)

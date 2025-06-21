@@ -13,7 +13,8 @@ from gi.repository import (
 )
 
 from pathlib import Path
-from  .. import app
+from .. import app
+from ..common import common
 import subprocess
 from enum import IntEnum
 
@@ -126,21 +127,16 @@ class PowerPopup(Astal.Window):
 
         buttons = Buttons()
 
-        header = Gtk.Box(spacing=50)
+        top_bar = common.TopBar("Turn off computer")
         footer = Gtk.Box(spacing=50)
-
-        title = Gtk.Label(f"Turn off computer")
-        Astal.widget_set_class_names(title, ["title"])
 
         cancel_button = Gtk.Button("Cancel", halign=Gtk.Align.END)
         cancel_button.connect("clicked", lambda *_: self.set_visible(False))
 
-        header.pack_start(title, False, False, 0)
-
         footer.pack_end(cancel_button, False, False, 0)
 
         layout = Astal.CenterBox(
-            start_widget=header,
+            start_widget=top_bar,
             center_widget=buttons,
             end_widget=footer,
             vertical=True
@@ -148,7 +144,6 @@ class PowerPopup(Astal.Window):
 
         Astal.widget_set_css(layout, "margin: 30px")
         Astal.widget_set_class_names(layout, ["power-popup"])
-        Astal.widget_set_class_names(header, ["power-popup-header"])
         Astal.widget_set_class_names(footer, ["power-popup-footer"])
 
         self.add(layout)

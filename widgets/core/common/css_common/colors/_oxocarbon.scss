@@ -9,13 +9,11 @@ $background-colors: (
   "3": #525252,
 );
 
-
 $text: (
   "normal": #ffffff,
   "darker": #dde1e6,
   "disabled": #525252
 );
-
 
 $aquamarine-dark: #08bdba;
 $aquamarine-light: #3ddbd9;
@@ -26,23 +24,6 @@ $pink: #ff7eb6;
 $green: #42be65;
 $purple: #be95ff;
 $cyan: #82cfff;
-
-
-@mixin close-button($name, $icon-size, $additional-rules) {
-  $border-options: ("border-bottom": "0.4mm solid" + 
-                        map.get($background-colors, "0"));
-
-  @include common_styles.button(
-      $name,
-      common_styles.$icon-font,
-      $icon-size,
-      $red,
-      map.get($background-colors, "0"),
-      map.get($background-colors, "2"),
-      $red,
-      map.merge($border-options, $additional-rules)
-  )
-}
 
 
 @mixin box($name, $background-level, $padding,

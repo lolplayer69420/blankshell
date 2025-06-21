@@ -13,18 +13,6 @@
 
   @include common_styles.shadow();
 
-  .power-popup-header {
-    background-color: map.get(oxocarbon.$background-colors, "1");
-    padding: 8px;
-    border-radius: common_styles.$element-border-radius;
-    margin: 0px 0px 20px 0px;
-
-    @include oxocarbon.close_button(".power-popup-close-button", 16px, 
-                                    ("padding": "4px"));
-
-    @include oxocarbon.title(".title", 14px, ());
-  }
-
   .icons {
     font-family: common_styles.$icon-font;
     padding: 10px;
