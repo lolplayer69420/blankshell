@@ -2,9 +2,6 @@
 @use "../../../common/css_common/common_styles";
 @use "sass:map";
 
-@include oxocarbon.regular-button(".text-button", 15px, "2",
-                                  map.get(oxocarbon.$background-colors, "3"),
-                                  map.get(oxocarbon.$text, "normal"), ());
 
 .power-popup {
   padding: 5px;

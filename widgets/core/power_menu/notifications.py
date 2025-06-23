@@ -58,7 +58,6 @@ class NotificationList(Gtk.Grid):
         
         Astal.widget_set_class_names(title, ["title"])
         Astal.widget_set_class_names(dnd_switch, ["dnd-switch"])
-        Astal.widget_set_class_names(clear_button, ["clear-all-button"])
         Astal.widget_set_class_names(header_box, ["notification-list-header"])
 
         self.attach(header_box, 0, 0, 1, 1)

@@ -9,6 +9,10 @@
   color: catppuccin_latte.$text;
   border-radius: 6px;
 
+  .text-button {
+    all: unset;
+  }
+
   .song-info {
     padding: 10px;
 

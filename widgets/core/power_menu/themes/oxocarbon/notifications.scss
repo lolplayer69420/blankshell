@@ -9,11 +9,12 @@
   padding: 8px;
   border-radius: common_styles.$element-border-radius;
 
-  @include oxocarbon.title(".title", 15px, ());
-  @include oxocarbon.regular-button(".clear-all-button", 15px, "2",
-                                    oxocarbon.$blue, 
-                                    map.get(oxocarbon.$text, "normal"),
-                                    ("padding": "6px"));
+  .title {
+    font-family: common_styles.$font;;
+    font-weight: 500;
+    color: map.get(oxocarbon.$text, "normal");
+    font-size: 16px;
+  }
 
   .dnd-switch {
     & {

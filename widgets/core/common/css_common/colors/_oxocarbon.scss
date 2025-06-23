@@ -26,45 +26,19 @@ $purple: #be95ff;
 $cyan: #82cfff;
 
 
-@mixin box($name, $background-level, $padding,
-           $additional-rules) {
-  @include common_styles.box(
-    $name,
-    map.get($background-colors, $background-level),
-    $padding,
-    $additional-rules
-  )
-}
+.text-button {
+  background-color: map.get($background-colors, "2");
+  border-radius: common_styles.$element_border_radius;
+  border-bottom: 0.4mm solid map.get($background-colors, "0");
+  color: map.get($text, "normal");
+  padding: 6px 6px;
 
+  &:hover, &:active {
+    background-color: map.get($background-colors, "3");
+  }
 
-@mixin regular-button($name, $font-size, $background-level,
-                      $highlight-background-color, $highlight-color,
-                      $additional-rules) {
-  $border-options: ("border-bottom": "0.4mm solid" + 
-                    map.get($background-colors, "0"));
-  @include common_styles.button(
-    $name,
-    common_styles.$font,
-    $font-size,
-    map.get($text, "normal"),
-    $highlight-color,
-    map.get($background-colors, $background-level),
-    $highlight-background-color,
-    map.merge($border-options, $additional-rules)
-  )
-}
-
-
-@mixin title($name, $font-size, $additional-rules) {
-  #{$name} {
-    font-family: common_styles.$font;
-    font-weight: 500;
-    font-size: #{$font-size};
-    color: map.get($text, "normal");
-
-    @each $property, $value in $additional-rules {
-      #{$property}: #{$value};
-    }
+  &:disabled {
+    color: map.get($text, "disabled");
   }
 }
 

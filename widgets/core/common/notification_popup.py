@@ -67,7 +67,8 @@ class PopupLayout(Gtk.Grid):
                             / "warning.png")
 
         image = Gtk.Box()
-        summary_label = Gtk.Label(label=summary, halign=Gtk.Align.START)
+        summary_label = Gtk.Label(label=summary, halign=Gtk.Align.START,
+                                  xalign=0)
         body_label = Gtk.Label(label=body, wrap=True, use_markup=True,
                                wrap_mode=Pango.WrapMode.WORD,
                                max_width_chars=40, halign=Gtk.Align.START,
@@ -116,7 +117,7 @@ class PopupLayout(Gtk.Grid):
             return None
 
         box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL,
-                      spacing=8)
+                      spacing=8, hexpand=True)
         Astal.widget_set_class_names(box, ["actions"])
 
         def do_invocation(id: int) -> None:
@@ -125,7 +126,6 @@ class PopupLayout(Gtk.Grid):
         for action in self._notification.get_actions():
             button = Gtk.Button(label=action.label)
             button.connect("clicked", lambda *_: do_invocation(action.id))
-            Astal.widget_set_class_names(button, ["action-button"])
             box.pack_end(button, False, False, 0)
 
         return box

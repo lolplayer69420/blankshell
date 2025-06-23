@@ -26,7 +26,13 @@
   padding: 12px 6px;
   border-radius: common_styles.$element-border-radius;
   
-  @include oxocarbon.title(".username", 20px, ("margin": "0px 6em 0px 5px"));
+  .username {
+    font-family: common_styles.$font;
+    font-weight: 500;
+    font-size: 20px;
+    color: map.get(oxocarbon.$text, "normal");
+    margin-left: 6px;
+  }
 
   .profile-picture {
     min-width: 45px;
@@ -52,17 +58,23 @@
     }
   }
 
-  @include common_styles.button(
-      ".logoff-button", 
-      common_styles.$icon-font, 
-      20px,
-      oxocarbon.$blue,
-      map.get(oxocarbon.$background-colors, "0"),
-      map.get(oxocarbon.$background-colors, "2"),
-      oxocarbon.$blue, 
-      ("margin": "0px 6px 0px 10px",
-       "border-bottom": "0.4mm solid" + map.get(oxocarbon.$background-colors, "0"))
-  );
+  .logoff-button {
+    background-color: map.get(oxocarbon.$background-colors, "2");
+    color: oxocarbon.$blue;
+    font-family: common_styles.$icon-font;
+    font-size: 20px;
+    margin: 0px 6px 0px 10px;
+    border-radius: common_styles.$element-border-radius;
+    border-bottom: 0.4mm solid map.get(oxocarbon.$background-colors, "0");
+    padding: 0px 8px;
+
+    &:hover, &:checked {
+      background-color: oxocarbon.$blue;
+      color: map.get(oxocarbon.$background-colors, "0")
+    }
+  }
+
+
 }
 
 

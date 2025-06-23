@@ -7,14 +7,6 @@
 }
 
 
-@include oxocarbon.regular-button(".action-button", 14px, "2",
-                                  map.get(oxocarbon.$background-colors, "3"),
-                                  map.get(oxocarbon.$text, "normal"),
-                                  ("padding": 8px));
-
-@include oxocarbon.title(".summary", 15px, ("margin-left": "5px"));
-
-
 .popup-layout {
   background-color: map.get(oxocarbon.$background-colors, "0");
   padding: 4px;
@@ -32,10 +24,22 @@
     background-repeat: no-repeat;
   }
 
+  .summary {
+    font-family: common_styles.$font;
+    font-weight: 500;
+    color: map.get(oxocarbon.$text, "normal");
+    font-size: 16px;
+    margin: 0px 6px;
+  }
+
   .body {
     margin: 6px;
   }
 
-  @include oxocarbon.box(".actions", "1", 4px, ());
+  .actions {
+    background-color: map.get(oxocarbon.$background-colors, "1");
+    border-radius: common_styles.$element-border-radius;
+    padding: 4px;
+  }
 }
 

@@ -8,11 +8,6 @@
 }
 
 
-@include catppuccin_latte.regular-button(
-  ".text-button", "white", common_styles.$font, catppuccin_latte.$text, 6px
-);
-
-
 .power-popup {
   background-color: catppuccin_latte.$crust;
   color: catppuccin_latte.$text;
