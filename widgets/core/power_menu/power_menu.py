@@ -67,7 +67,7 @@ class ShutdownMenuButton(Gtk.ToggleButton):
 
 
 class Sliders(Gtk.Grid):
-    """Here goes all the sliders."""
+    """Slider box."""
     def __init__(self) -> None:
         """Slider box constructor."""
         super().__init__()
@@ -184,9 +184,17 @@ class BottomBox(Gtk.Grid):
 
 
 class Widget(Astal.Window):
-    """Power menu main widget."""
-    # TODO: Terminar y probar esto
+    """Power menu main widget class.
+
+    :method __init__: None - The constructor for this class. Takes a Gdk.Monitor
+    object as its first parameter.
+    """
     def __init__(self, monitor: Gdk.Monitor) -> None:
+        """Power menu main widget.
+
+        :param monitor: Gdk.Monitor - An object representing the monitor where the
+        widget will be shown.
+        """
         super().__init__(
             anchor=Astal.WindowAnchor.RIGHT
                    | Astal.WindowAnchor.RIGHT
@@ -216,6 +224,7 @@ class Widget(Astal.Window):
         self.show_all()
 
     def _key_press_event_handler(self, _, event: Gdk.EventKey) -> None:
+        """Keypress event handler."""
         if event.keyval == Gdk.KEY_Escape:
             close_widget()
 

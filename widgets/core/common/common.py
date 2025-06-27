@@ -13,9 +13,19 @@ from gi.repository import (
 
 
 class TopBar(Gtk.Box):
-    """Generic top bar."""
+    """Windows-like top bar class.
+
+    :method __init__: None - The constructor for this class. Takes a string
+    to use as title and a callable for the close button as parameters.
+    """
     def __init__(self, title: str,
-                 close_button_callback: Optional[Callable]=None) -> None:
+                 close_button_callback: Optional[Callable] = None) -> None:
+        """Windows-like top bar constructor.
+
+        :param title: str - The title of the bar.
+        :param close_button_callback: A callback that will be called by the
+        close button when clicked.
+        """
         super().__init__(hexpand=True)
         Astal.widget_set_class_names(self, ["top-bar"])
 

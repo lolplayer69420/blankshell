@@ -1,4 +1,5 @@
 """App core."""
+#TODO: Arreglar los docstrings de este archivo.
 from typing import Type
 from pathlib import Path
 import subprocess
@@ -22,9 +23,25 @@ CURRENT_THEME_FILE_PATH = "/tmp/current_theme"
 
 
 class _App(Astal.Application):
-    """Generic app class."""
+    """Generic astal widget class, this class will initialize a widget.
+
+    :method __init__: None - The constructor for this class.
+    :method do_astal_application_request: None - A request handler. This method
+    handles all the requests comming from the `astal -i` command or from other
+    widgets.
+    :method do_activate: None - This method handles the activate signal, once
+    that signal arrives it will show the widget on screen.
+    """
     def __init__(self, widget_class: Type[Astal.Window],
                  instance_name: str, widget_root: Path) -> None:
+        """Generic astal widget constructor.
+
+        :param widget_class: Type[Astal.Window] - A class inherited from 
+        Astal.Window that represents the widget to be shown.
+        :param instance_name: str - The instance name for this widget.
+        :param widget_root: pathlib.Path - An object representing the root path of
+        the widget.
+        """
         super().__init__(instance_name=instance_name)
         self._instance_name = instance_name
         self._widget_class = widget_class
@@ -32,7 +49,12 @@ class _App(Astal.Application):
 
     def do_astal_application_request(self, msg: str,
                                      connection: Gio.SocketConnection) -> None:
-        """astal_application_request handler."""
+        """Astal widget request handler.
+
+        :param msg: str - The received message.
+        :param connection: Gio.SocketConnection - A socket to respond to the
+        request.
+        """
         split_msg = msg.split(sep=":")
 
         match split_msg[0]:
@@ -97,12 +119,12 @@ class _App(Astal.Application):
 
 
 def start_widget(widget_class: Type[Astal.Window], instance_name: str,
-                 widget_root: Path, argv: list[str]) -> None:
+                 widget_root: Path, argv: list[str] ) -> None:
     """Start a widget.
 
     :param widget_class: Type[Astal.Window] - The widget.
     :param instance_name: str - The instance name.
-    :param css_file_path: str - The CSS file path.
+    :param widget_root: pathlib.Path - An object representing the widget root path.
     """
     app = _App(widget_class, instance_name, widget_root)
 
@@ -110,5 +132,6 @@ def start_widget(widget_class: Type[Astal.Window], instance_name: str,
         app.acquire_socket()
         app.run(None)
     except Exception as e:
+        #TODO: Lanzar la excepcion otra vez.
         print(AstalIO.send_message(instance_name, "".join(argv[1:])))
 

@@ -13,9 +13,12 @@ AstalNotifd as Notifd,
 from ..common import notification_popup
 
 class NotificationList(Gtk.Grid):
-    """Notification list widget."""
+    """Notification list widget class.
+
+    :method __init__: None - The constructor for this class.
+    """
     def __init__(self) -> None:
-        """Notification list widget."""
+        """Notification list widget constructor."""
         super().__init__()
 
         Astal.widget_set_class_names(self, ["notification-list"])
@@ -88,7 +91,7 @@ class NotificationList(Gtk.Grid):
                 pass
 
         notification = self._notifd_singleton.get_notification(id)
-        notification_contents = notification_popup.PopupLayout(notification, False)
+        notification_contents = notification_popup.PopupLayout(notification)
 
         self._notifications_grid.pack_start(notification_contents, False, False,
                                             0)

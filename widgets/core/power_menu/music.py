@@ -12,9 +12,13 @@ from pathlib import Path
 
 
 class PlayStopButton(Gtk.Button):
-    """Play-stop button."""
+    """Play-stop button class.
+
+    :method __init__: None - The constructor for this class, takes an
+    Mpris.Player object as first parameter.
+    """
     def __init__(self, player: Mpris.Player) -> None:
-        """Play-stop button.
+        """Play-stop button constructor.
 
         :param player: Mpris.Player - The player object.
         """
@@ -35,7 +39,7 @@ class PlayStopButton(Gtk.Button):
             self.set_sensitive(False)
 
     def _set_button_label(self, *_) -> None:
-        """Set the button label."""
+        """Set the button label depending of the playback status."""
         status = self._player.get_playback_status()
 
         if status == Mpris.PlaybackStatus.PLAYING:
@@ -49,9 +53,13 @@ class PlayStopButton(Gtk.Button):
 
 
 class TimeIndicator(Gtk.Box):
-    """Time Indicator."""
+    """Time Indicator class.
+
+    :method __init__: None - The constructor for this class. Takes an
+    Mpris.Player object as its first parameter.
+    """
     def __init__(self, player: Mpris.Player) -> None:
-        """Time Indicator.
+        """Time Indicator constructor.
 
         :param player: Mpris.Player - The player object.
         """
@@ -62,6 +70,17 @@ class TimeIndicator(Gtk.Box):
         self._slider = Astal.Slider(hexpand=True)
         self._elapsed_time = Gtk.Label()
         self._total_time = Gtk.Label()
+
+        def set_song_position(*_):
+            self._player.set_position(
+                self._slider.get_value() * self._player.get_length()
+            )
+            self._refresh_widget()
+
+        self._slider.connect(
+            "dragged",
+            set_song_position
+        )
 
         Astal.widget_set_class_names(self._slider, ["slider"])
         Astal.widget_set_class_names(self._elapsed_time, ["time-labels"])
@@ -87,10 +106,6 @@ class TimeIndicator(Gtk.Box):
             self._slider.set_value(0)
             self._slider.set_sensitive(False)
 
-    def on_dragged(self, *_) -> None:
-        """Dragged handler."""
-        pass
-
     def _refresh_widget(self, *_) -> None:
         """Refresh the widget."""
         total_song_length = self._player.get_length()
@@ -112,9 +127,12 @@ class TimeIndicator(Gtk.Box):
 
 
 class MusicWidget(Gtk.Grid):
-    """Music control widget."""
+    """Music control widget class.
+
+    :method __init__: None - The constructor for this class.
+    """
     def __init__(self) -> None:
-        """Music control widget."""
+        """Music control widget constructor."""
         super().__init__(column_spacing=0)
         Astal.widget_set_class_names(self, ["music-controls"])
 
@@ -151,6 +169,7 @@ class MusicWidget(Gtk.Grid):
         )
 
     def _set_player(self) -> None:
+        """Set the current player"""
         try:
             self._players[self._current_player].connect(
                 "notify::cover-art",
@@ -164,17 +183,21 @@ class MusicWidget(Gtk.Grid):
         self._create_widget(self._players[self._current_player])
         self.show_all()
 
-
     def _set_previous_player(self, *_) -> None:
+        """Set the previous player."""
+        self._current_player -= 1
+        self._set_player()
+
+    def _set_next_player(self, *_) -> None:
         """Set the next player."""
         self._current_player += 1
         self._set_player()
 
-    def _set_next_player(self, *_) -> None:
-        self._current_player -= 1
-        self._set_player()
-
     def _create_widget(self, player: Mpris.Player) -> None:
+        """Creates the widget.
+
+        :param player: Mpris.Player - The player object.
+        """
         previous_player_button = Gtk.Button("\ue5cb")
         next_player_button = Gtk.Button("\ue5cc")
         previous_player_button.connect("clicked", self._set_previous_player)

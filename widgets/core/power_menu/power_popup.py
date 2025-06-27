@@ -1,5 +1,4 @@
 """Power popup."""
-# TODO: Añadir todos los docstrings
 
 import sys
 sys.path.append("..")
@@ -45,6 +44,7 @@ def suspend_system(_) -> None:
 
 
 class Buttons(Gtk.Box):
+    """Button box."""
     def __init__(self) -> None:
         super().__init__(orientation=Gtk.Orientation.HORIZONTAL,
                          spacing=0)
@@ -119,7 +119,12 @@ class Buttons(Gtk.Box):
 
 
 class PowerPopup(Astal.Window):
+    """Power popup window class.
+
+    :method __init__: None - The constructor for this class.
+    """
     def __init__(self) -> None:
+        """Power popup window constructor."""
         super().__init__(
             exclusivity=Astal.Exclusivity.EXCLUSIVE,
             keymode=Astal.Keymode.EXCLUSIVE
