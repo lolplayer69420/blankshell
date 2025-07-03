@@ -38,7 +38,7 @@ class Daemon(Astal.Application):
         super().__init__(instance_name=INSTANCE_NAME)
         self._hide_popup = False
         self._notifd_singleton = Notifd.Notifd.get_default()
-        self._popups = [notification_popup.Popup(monitor)
+        self._popups = [notification_popup.NotificationList(monitor)
                         for monitor in self.get_monitors()]
         self._notifd_singleton.connect("notified", self._show_window)
         self._notification_list = self._notifd_singleton.get_notifications()
@@ -61,7 +61,7 @@ class Daemon(Astal.Application):
                 self._hide_popup = True
 
                 for popup in self._popups:
-                    popup._hide_window()
+                    popup.hide_window()
 
                 AstalIO.write_sock(connection, "ok")
             case "show-popup":

@@ -1,3 +1,5 @@
+#TODO: ubir.
+
 """Notification popup."""
 from __future__ import annotations
 
@@ -22,16 +24,17 @@ from gi.repository import (
 import subprocess
 
 NOTIFICATION_TIMEOUT = 7000
+MAX_NOTIFICATIONS_ON_SCREEN = 6
 
 
-class PopupLayout(Gtk.Grid):
+class Popup(Gtk.Grid):
     """Notification popup layout.
 
     :method __init__: None - The constructor for this class. 
     """
 
-    def __init__(self, notification: Notifd.Notification, 
-                 window: Optional[Astal.Window] = None) -> None:
+    def __init__(self, notification: Notifd.Notification,
+                 is_a_popup: bool = False) -> None:
         """Notification popup layout.
 
         :param notification: AstalNotifd.Notification - The notification object.
@@ -40,11 +43,10 @@ class PopupLayout(Gtk.Grid):
         super().__init__()
 
         self._notification = notification
-        self._window = window
 
         Astal.widget_set_class_names(self, ["popup-layout"])
 
-        self._create_layout(notification, window is None)
+        self._create_layout(notification, is_a_popup)
 
         Astal.widget_set_css(self, "margin: 6px 6px")
 
@@ -60,7 +62,7 @@ class PopupLayout(Gtk.Grid):
         callback = None
 
         if is_a_popup:
-            callback = lambda *_: self._window.set_visible(False)
+            callback = lambda *_: self.destroy()
         else:
             callback = self._dismiss_notification
 
@@ -142,52 +144,46 @@ class PopupLayout(Gtk.Grid):
         return box
 
 
-class Popup(Astal.Window):
-    """Notification popup.
+class NotificationList(Astal.Window):
+    """Notification list class.
 
     :method __init__: None - The constructor for this class. Takes a Gdk.Monitor
-    object as its first parameter. 
-    :method show_popup: None - Show the notification passed to its notification
-    parameter.
+    object as its first parameter.
+    :method show_popup: None - Show a notification popup.
     """
-    
     def __init__(self, monitor: Gdk.Monitor) -> None:
-        """Notification popup.
+        """Notification list constructor.
 
-        :param monitor: Gdk.Monitor - The target monitor.
+        :param monitor: Gdk.Monitor - The monitor where the notification popups
+        will be shown.
         """
-        super().__init__(
-            anchor=Astal.WindowAnchor.TOP | Astal.WindowAnchor.RIGHT,
-            layer=Astal.Layer.OVERLAY,
-            exclusivity=Astal.Exclusivity.EXCLUSIVE,
-            gdkmonitor=monitor,
-            visible=False
-        )
-
-        self._notification_contents = None
+        super().__init__(anchor=Astal.WindowAnchor.RIGHT |
+                                Astal.WindowAnchor.RIGHT |
+                                Astal.WindowAnchor.TOP,
+                         exclusivity=Astal.Exclusivity.EXCLUSIVE,
+                         gdkmonitor=monitor,
+                         visible=False)
+        self._monitor = monitor
+        self._list = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=15,
+                             hexpand=True)
+        scrolling_window = Gtk.ScrolledWindow(hexpand=True)
+        scrolling_window.set_min_content_height(800)
+        scrolling_window.set_min_content_width(600)
+        scrolling_window.add(self._list)
+        self.add(scrolling_window)
 
     def show_popup(self, notification: Notifd.Notification) -> None:
-        """Show a notification as a popup.
+        """Show a notification popup.
 
         :param notification: Notifd.Notification - An object representing a
         notification.
         """
-        if self._notification_contents is not None:
-            self._notification_contents.destroy()
+        popup = Popup(notification, True)
 
-        self._current_notification = notification
-        self._notification_contents = PopupLayout(notification, self)
-        notification.connect("invoked", self._hide_window)
-
-        if not self.get_visible():
-            self.set_visible(True)
-
-        self._timer = AstalIO.Time.timeout(NOTIFICATION_TIMEOUT,
-                                           self._hide_window)
-        self.add(self._notification_contents)
+        self._list.pack_start(popup, False, False, 0)
         self.show_all()
+        self.queue_draw()
 
-    def _hide_window(self, *_) -> None:
-        """Hide the popup."""
-        self.set_visible(False)
+    def hide_window(self) -> None:
+        self.close()
 

@@ -71,8 +71,10 @@ class NotificationList(Gtk.Grid):
         Astal.widget_set_class_names(scrolled_window,
                                      ["notification-list-contents"])
 
-        self._notifications_grid = Gtk.Box(spacing=2,
-                                           orientation=Gtk.Orientation.VERTICAL)
+        self._notifications_grid = Gtk.Box(
+            spacing=2,
+            orientation=Gtk.Orientation.VERTICAL
+        )
 
         for notification in notification_list:
             self._refresh_notification_list(None, notification.get_id(), False)
@@ -91,7 +93,7 @@ class NotificationList(Gtk.Grid):
                 pass
 
         notification = self._notifd_singleton.get_notification(id)
-        notification_contents = notification_popup.PopupLayout(notification)
+        notification_contents = notification_popup.Popup(notification)
 
         self._notifications_grid.pack_start(notification_contents, False, False,
                                             0)
