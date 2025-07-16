@@ -1,4 +1,4 @@
-@use "../common_styles";
+@use "../common";
 @use "sass:map";
 
 $base: #eff1f5;
@@ -53,9 +53,9 @@ $border: 1px solid map.get($overlays, 1);
   color: $text;
   font-size: 14px;
   margin: 0px 6px;
-  font-family: common_styles.$font;
+  font-family: common.$font;
   border: $border;
-  border-radius: common_styles.$element-border-radius;
+  border-radius: common.$element-border-radius;
   min-width: 75px;
   min-height: 23px;
 
@@ -83,7 +83,7 @@ $border: 1px solid map.get($overlays, 1);
     color: $base;
     font-size: 16px;
     padding: 2px;
-    border-radius: common_styles.$element-border-radius;
+    border-radius: common.$element-border-radius;
     border: $border;
 
     &:hover {

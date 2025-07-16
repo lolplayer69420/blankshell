@@ -61,12 +61,12 @@ class Workspaces(Gtk.Box):
         workspaces.sort(key=lambda workspace: workspace.get_id())
 
         for ws in workspaces:
-            self.add(self.button(ws))
+            self.add(self._button(ws))
 
-    def _button(self, workspace: AstalHyprland.Workspace):
+    def _button(self, workspace: Hyprland.Workspace):
         """Add a workspace button.
 
-        :param workspace: AstalHyprland.Workspace - An object representing a
+        :param workspace: Hyprland.Workspace - An object representing a
         workspace.
         """
         hypr = Hyprland.get_default()
@@ -112,8 +112,8 @@ class Time(Gtk.Box):
         self.date_interval = AstalIO.Time.interval(600000, self._sync_date)
         self.connect("destroy", self.hour_interval.cancel)
         self.connect("destroy", self.date_interval.cancel)
-        self.sync_date()
-        self.sync_hour()
+        self._sync_date()
+        self._sync_hour()
     
     def _sync_hour(self) -> None:
         """Sync hour."""

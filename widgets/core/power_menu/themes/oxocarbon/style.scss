@@ -1,5 +1,5 @@
-@use "../../../common/css_common/colors/_oxocarbon";
-@use "../../../common/css_common/_common_styles";
+@use "../../../common/scss_common/colors/_oxocarbon";
+@use "../../../common/scss_common/_common";
 @use "notifications";
 @use "sass:map";
 @use "music";
@@ -13,21 +13,21 @@
 
 .main-box {
   background-color: map.get(oxocarbon.$background-colors, "0");
-  border-radius: common_styles.$element-border-radius;
+  border-radius: common.$element-border-radius;
   margin: 10px 10px;
   padding: 15px;
 
-  @include common_styles.shadow();
+  @include common.shadow();
 }
 
 
 .top-box {
   background-color: map.get(oxocarbon.$background-colors, "1");
   padding: 12px 6px;
-  border-radius: common_styles.$element-border-radius;
+  border-radius: common.$element-border-radius;
   
   .username {
-    font-family: common_styles.$font;
+    font-family: common.$font;
     font-weight: 500;
     font-size: 20px;
     color: map.get(oxocarbon.$text, "normal");
@@ -46,9 +46,9 @@
   .shutdown-button {
     background-color: map.get(oxocarbon.$background-colors, "2");
     color: oxocarbon.$red;
-    font-family: common_styles.$icon-font;
+    font-family: common.$icon-font;
     font-size: 20px;
-    border-radius: common_styles.$element-border-radius;
+    border-radius: common.$element-border-radius;
     border-bottom: 0.4mm solid map.get(oxocarbon.$background-colors, "0");
     padding: 0px 8px;
 
@@ -61,10 +61,10 @@
   .logoff-button {
     background-color: map.get(oxocarbon.$background-colors, "2");
     color: oxocarbon.$blue;
-    font-family: common_styles.$icon-font;
+    font-family: common.$icon-font;
     font-size: 20px;
     margin: 0px 6px 0px 10px;
-    border-radius: common_styles.$element-border-radius;
+    border-radius: common.$element-border-radius;
     border-bottom: 0.4mm solid map.get(oxocarbon.$background-colors, "0");
     padding: 0px 8px;
 
@@ -81,7 +81,7 @@
 .slider-box {
   background-color: map.get(oxocarbon.$background-colors, "1");
   padding: 10px;
-  border-radius: common_styles.$element-border-radius;
+  border-radius: common.$element-border-radius;
   margin-bottom: 10px;
 
   icon {

@@ -1,5 +1,5 @@
-@use "../../../css_common/_common_styles.scss";
-@use "../../../css_common/colors/_oxocarbon.scss";
+@use "../../../scss_common/common";
+@use "../../../scss_common/colors/oxocarbon";
 @use "sass:map";
 
 * {
@@ -10,22 +10,22 @@
 .popup-layout {
   background-color: map.get(oxocarbon.$background-colors, "0");
   padding: 4px;
-  border-radius: common_styles.$element-border-radius;
+  border-radius: common.$element-border-radius;
 
-  @include common_styles.shadow();
+  @include common.shadow();
 
   .notification-image {
     min-width: 80px;
     min-height: 80px;
     margin: 6px;
-    border-radius: common_styles.$element-border-radius;
+    border-radius: common.$element-border-radius;
     background-position: center;
     background-size: contain;
     background-repeat: no-repeat;
   }
 
   .summary {
-    font-family: common_styles.$font;
+    font-family: common.$font;
     font-weight: 500;
     color: map.get(oxocarbon.$text, "normal");
     font-size: 16px;
@@ -38,7 +38,7 @@
 
   .actions {
     background-color: map.get(oxocarbon.$background-colors, "1");
-    border-radius: common_styles.$element-border-radius;
+    border-radius: common.$element-border-radius;
     padding: 4px;
   }
 }

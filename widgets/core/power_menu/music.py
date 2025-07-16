@@ -93,7 +93,6 @@ class TimeIndicator(Gtk.Box):
         self.pack_start(self._total_time, False, False, 0)
 
         def _refresh_widget_wrapper(*_) -> None:
-            # :skull:
             if self._player.get_playback_status() == Mpris.PlaybackStatus.PLAYING:
                 self._refresh_widget()
 
@@ -224,6 +223,7 @@ class MusicWidget(Gtk.Grid):
 
         previous_button = Gtk.Button("\ue045")
         next_button = Gtk.Button("\ue044")
+
         previous_button.connect("clicked", lambda *_: player.previous())
         next_button.connect("clicked", lambda *_: player.next())
 

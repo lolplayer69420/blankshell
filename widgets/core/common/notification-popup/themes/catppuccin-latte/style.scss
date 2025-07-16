@@ -1,5 +1,5 @@
-@use "../../../css_common/colors/catppuccin_latte";
-@use "../../../css_common/common_styles";
+@use "../../../scss_common/colors/catppuccin_latte";
+@use "../../../scss_common/common";
 @use "sass:map";
 
 
@@ -18,7 +18,7 @@
     min-width: 80px;
     min-height: 80px;
     margin: 6px;
-    border-radius: common_styles.$element-border-radius;
+    border-radius: common.$element-border-radius;
     background-position: center;
     background-size: contain;
     background-repeat: no-repeat;

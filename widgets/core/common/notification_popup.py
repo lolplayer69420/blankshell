@@ -52,6 +52,7 @@ class Popup(Gtk.Grid):
 
     def _create_layout(self, notification: Notifd.Notification,
                        is_a_popup: bool) -> None:
+        #TODO: Completar este docstring.
         """Create the popup layout.
 
         :param notification: Notifd.Notification - An object representing an
@@ -64,7 +65,7 @@ class Popup(Gtk.Grid):
         if is_a_popup:
             callback = lambda *_: self.destroy()
         else:
-            callback = self._dismiss_notification
+            callback = self.dismiss_notification
 
         top_bar = common.TopBar(notification.get_app_name().capitalize(),
                                 callback)
@@ -119,7 +120,7 @@ class Popup(Gtk.Grid):
                                 Gtk.PositionType.BOTTOM, 1, 4)
             Astal.widget_set_css(action_buttons, "margin: 0 0.4em 0.4em")
 
-    def _dismiss_notification(self, *_) -> None:
+    def dismiss_notification(self, *_) -> None:
         """Dismiss the notification."""
         self._notification.dismiss()
         self.destroy()
@@ -166,6 +167,7 @@ class NotificationList(Astal.Window):
         self._monitor = monitor
         self._list = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=15,
                              hexpand=True)
+        self._count = 0
         scrolling_window = Gtk.ScrolledWindow(hexpand=True)
         scrolling_window.set_min_content_height(800)
         scrolling_window.set_min_content_width(600)
@@ -180,10 +182,15 @@ class NotificationList(Astal.Window):
         """
         popup = Popup(notification, True)
 
+        popup.connect("destroy", self._destroy_handler)
+
         self._list.pack_start(popup, False, False, 0)
         self.show_all()
         self.queue_draw()
 
-    def hide_window(self) -> None:
-        self.close()
+    def _destroy_handler(self, *_) -> None:
+        if self._count - 1:
+            self._count -= 1
+        else:
+            self.set_visible(False)
 

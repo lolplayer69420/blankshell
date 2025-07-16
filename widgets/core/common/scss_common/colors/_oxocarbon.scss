@@ -1,4 +1,4 @@
-@use "../common_styles";
+@use "../common";
 @use "sass:string";
 @use "sass:map";
 
@@ -28,7 +28,7 @@ $cyan: #82cfff;
 
 .text-button {
   background-color: map.get($background-colors, "2");
-  border-radius: common_styles.$element_border_radius;
+  border-radius: common.$element_border_radius;
   border-bottom: 0.4mm solid map.get($background-colors, "0");
   color: map.get($text, "normal");
   padding: 6px 6px;
@@ -62,10 +62,10 @@ scale {
   min-height: 16px;
   background-color: map.get($background-colors, "1");
   padding: 4px;
-  border-radius: common_styles.$element_border_radius;
+  border-radius: common.$element_border_radius;
 
   .title {
-    font-family: common_styles.$font;
+    font-family: common.$font;
     font-weight: 500;
     font-size: 15px;
     color: map.get($text, "normal");

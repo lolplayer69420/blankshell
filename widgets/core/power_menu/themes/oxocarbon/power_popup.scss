@@ -1,23 +1,23 @@
-@use "../../../common/css_common/colors/oxocarbon";
-@use "../../../common/css_common/common_styles";
+@use "../../../common/scss_common/colors/oxocarbon";
+@use "../../../common/scss_common/common";
 @use "sass:map";
 
 
 .power-popup {
   padding: 5px;
   background-color: map.get(oxocarbon.$background-colors, "0");
-  border-radius: common_styles.$element-border-radius;
+  border-radius: common.$element-border-radius;
 
-  @include common_styles.shadow();
+  @include common.shadow();
 
   .icons {
-    font-family: common_styles.$icon-font;
+    font-family: common.$icon-font;
     padding: 10px;
-    border-radius: common_styles.$element-border-radius;
+    border-radius: common.$element-border-radius;
   }
 
   .power-buttons {
-    border-radius: common_styles.$element-border-radius;
+    border-radius: common.$element-border-radius;
     padding: 10px;
 
     &:hover {
@@ -41,7 +41,7 @@
     margin: 20px 0px 0px 0px;
     background-color: map.get(oxocarbon.$background-colors, "1");
     padding: 4px;
-    border-radius: common_styles.$element-border-radius;
+    border-radius: common.$element-border-radius;
   }
 }
 

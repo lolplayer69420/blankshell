@@ -1,5 +1,5 @@
-@use "../../../common/css_common/common_styles";
-@use "../../../common/css_common/colors/catppuccin_latte";
+@use "../../../common/scss_common/common";
+@use "../../../common/scss_common/colors/catppuccin_latte";
 @use "sass:map";
 
 
@@ -19,13 +19,13 @@
     margin-left: 2px;
 
     .hour {
-      font-family: common_styles.$font;
+      font-family: common.$font;
       font-size: 17px;
       font-weight: 500;
     }
 
     .date {
-      font-family: common_styles.$font;
+      font-family: common.$font;
       font-size: 13px;
     }
   }
@@ -63,19 +63,19 @@
 
   .quick-menu-button {
     border: catppuccin_latte.$border;
-    border-radius: common_styles.$element-border-radius;
+    border-radius: common.$element-border-radius;
     margin: 0.5em 0.5em 0.5em 0;
     background-image: linear-gradient(180deg, catppuccin_latte.$maroon 20%,
                                       catppuccin_latte.$red 60%);
 
     .power-icon {
-      font-family: common_styles.$icon-font;
+      font-family: common.$icon-font;
       color: catppuccin_latte.$base;
       font-size: 17px;
     }
     
     .notification-icon {
-      font-family: common_styles.$icon-font;
+      font-family: common.$icon-font;
       color: catppuccin_latte.$base;
       font-size: 17px;
     }

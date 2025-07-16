@@ -1,5 +1,5 @@
-@use "../../../common/css_common/colors/catppuccin_latte";
-@use "../../../common/css_common/common_styles";
+@use "../../../common/scss_common/colors/catppuccin_latte";
+@use "../../../common/scss_common/common";
 @use "notifications";
 @use "sass:map";
 @use "power_popup";
@@ -12,13 +12,13 @@
 
 .main-box {
   background-color: catppuccin_latte.$crust;
-  border-radius: common_styles.$element-border-radius;
+  border-radius: common.$element-border-radius;
   border: 1px solid map.get(catppuccin_latte.$overlays, 1);  
 
   margin: 10px 10px;
   padding: 15px;
 
-  @include common_styles.shadow();
+  @include common.shadow();
 }
 
 
@@ -28,8 +28,8 @@
   margin: -16px -15px -6px -15px;
   padding: 12px 6px;
   
-  border-radius: common_styles.$element-border-radius 
-                 common_styles.$element-border-radius 0px 0px;
+  border-radius: common.$element-border-radius 
+                 common.$element-border-radius 0px 0px;
   border-bottom: catppuccin_latte.$border;
 
   .username {
@@ -51,11 +51,11 @@
 
   .shutdown-button {
     color: unset;
-    font-family: common_styles.$icon-font;
+    font-family: common.$icon-font;
     border: catppuccin_latte.$border;
     font-size: 20px;
     color: catppuccin_latte.$base;
-    border-radius: common_styles.$element-border-radius;
+    border-radius: common.$element-border-radius;
     background-image: linear-gradient(180deg, catppuccin_latte.$maroon 20%,
                                       catppuccin_latte.$red 60%);
     padding: 0px 10px;
@@ -67,11 +67,11 @@
 
   .logoff-button {
     color: unset;
-    font-family: common_styles.$icon-font;
+    font-family: common.$icon-font;
     border: catppuccin_latte.$border;
     font-size: 20px;
     color: catppuccin_latte.$base;
-    border-radius: common_styles.$element-border-radius;
+    border-radius: common.$element-border-radius;
     background-image: linear-gradient(180deg, catppuccin_latte.$sky 20%,
                                       catppuccin_latte.$blue 60%);
     padding: 0px 9px;

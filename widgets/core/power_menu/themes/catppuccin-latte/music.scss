@@ -1,5 +1,5 @@
-@use "../../../common/css_common/colors/catppuccin_latte";
-@use "../../../common/css_common/common_styles";
+@use "../../../common/scss_common/colors/catppuccin_latte";
+@use "../../../common/scss_common/common";
 @use "sass:map";
 
 
@@ -20,7 +20,7 @@
       min-width: 100px;
       min-height: 100px;
       background-size: contain;
-      border-radius: common_styles.$element-border-radius;
+      border-radius: common.$element-border-radius;
       background-position: center;
       background-repeat: no-repeat;
       border: 1px solid catppuccin_latte.$text;
@@ -31,15 +31,15 @@
     background-image: map.get(catppuccin_latte.$bg-gradients, "white");    
     border-top: 1px solid map.get(catppuccin_latte.$overlays, 1);
     border-radius: 0px 0px 
-                    common_styles.$element-border-radius 
-                    common_styles.$element-border-radius;
+                    common.$element-border-radius 
+                    common.$element-border-radius;
     padding: 0px 8px 4px 8px;
   }
 
   .playback-control-buttons, .player-select-buttons {
-    font-family: common_styles.$icon-font;
+    font-family: common.$icon-font;
     font-size: 25px;
-    border-radius: common_styles.$element-border-radius;
+    border-radius: common.$element-border-radius;
     background-image: map.get(catppuccin_latte.$bg-gradients, "white");
     border: 1px solid map.get(catppuccin_latte.$overlays, 1);
 

@@ -1,18 +1,18 @@
-@use "../../../common/css_common/colors/_oxocarbon";
-@use "../../../common/css_common/_common_styles";
+@use "../../../common/scss_common/colors/oxocarbon";
+@use "../../../common/scss_common/common";
 @use "sass:map";
 
 
 .music-controls {
   padding: 10px;
   background-color: map.get(oxocarbon.$background-colors, "1");
-  border-radius: common_styles.$element-border-radius;
+  border-radius: common.$element-border-radius;
 
   .song-cover {
     min-width: 100px;
     min-height: 100px;
     background-size: contain;
-    border-radius: common_styles.$element-border-radius;
+    border-radius: common.$element-border-radius;
     background-position: center;
     background-repeat: no-repeat;
   }
@@ -30,9 +30,9 @@
   }
 
   .playback-control-buttons, .player-select-buttons {
-    font-family: common_styles.$icon-font;
+    font-family: common.$icon-font;
     font-size: 25px;
-    border-radius: common_styles.$element-border-radius;
+    border-radius: common.$element-border-radius;
     background-color: map.get(oxocarbon.$background-colors, "2");
     border-bottom: 0.4mm solid map.get(oxocarbon.$background-colors, "0");
 
@@ -47,13 +47,13 @@
 
 
   .title {
-    font-family: common_styles.$font;
+    font-family: common.$font;
     font-weight: 500;
     margin-bottom: 10px;
   }
 
   .artist {
-    font-family: common_styles.$font;
+    font-family: common.$font;
     color: map.get(oxocarbon.$text, "disabled")
   }
 }

@@ -8,7 +8,6 @@ if [ -z "$1" ]; then
 fi
 
 for instance in "$instances"; do
-  echo $instance
   astal -i "$instance" "switch-theme:$1"
 done
 

@@ -1,5 +1,5 @@
-@use "../../../common/css_common/colors/catppuccin_latte";
-@use "../../../common/css_common/common_styles";
+@use "../../../common/scss_common/colors/catppuccin_latte";
+@use "../../../common/scss_common/common";
 @use "../../../common/notification-popup/themes/catppuccin-latte/style.scss";
 @use "sass:map";
 
@@ -31,13 +31,13 @@
 
     .dnd-switch {
       margin: 2mm 6px;
-      border-radius: common_styles.$element-border-radius;     
+      border-radius: common.$element-border-radius;     
       border: 1px solid map.get(catppuccin_latte.$overlays, 1);
 
       * {
         min-height: 4px;
         color: transparent;
-        border-radius: common_styles.$element-border-radius;
+        border-radius: common.$element-border-radius;
       }
 
       & {
@@ -62,4 +62,12 @@
   background-color: catppuccin_latte.$base;
   border-radius: 0px 0px 6px 6px;
   min-height: 7cm;
+
+  .no-notifications-msg {
+    font-family: common.$font;
+  }
+
+  .no-notifications-icon {
+    font-family: common.$icon-font;
+  }
 }

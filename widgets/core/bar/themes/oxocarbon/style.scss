@@ -1,5 +1,5 @@
-@use "../../../common/css_common/colors/_oxocarbon.scss";
-@use "../../../common/css_common/_common_styles.scss";
+@use "../../../common/scss_common/colors/oxocarbon.scss";
+@use "../../../common/scss_common/common";
 @use "sass:map";
 
 
@@ -61,16 +61,16 @@
   .quick-menu-button {
     background-color: map.get(oxocarbon.$background-colors, "1");
     margin: 0.5em 0.5em 0.5em 0;
-    border-radius: common_styles.$element-border-radius;
+    border-radius: common.$element-border-radius;
 
     .power-icon {
-      font-family: common_styles.$icon-font;
+      font-family: common.$icon-font;
       font-size: 17px;
       color: oxocarbon.$red;
     }
 
     .notification-icon {
-      font-family: common_styles.$icon-font;
+      font-family: common.$icon-font;
       font-size: 17px;
       color: oxocarbon.$pink;
     }

@@ -1,5 +1,5 @@
-@use "../../../common/css_common/common_styles";
-@use "../../../common/css_common/colors/oxocarbon";
+@use "../../../common/scss_common/common";
+@use "../../../common/scss_common/colors/oxocarbon";
 @use "sass:map";
 
 
@@ -10,16 +10,16 @@
 
 .app-launcher {
   background-color: map.get(oxocarbon.$background-colors, "0");
-  border-radius: common_styles.$element-border-radius;
-  @include common_styles.shadow();
+  border-radius: common.$element-border-radius;
+  @include common.shadow();
   margin: 30px 10px 10cm 10px;
 
   .input-box {
     background-color: map.get(oxocarbon.$background-colors, "1");
     padding: 10px;
     margin: 10px 5px 10px 7px;
-    border-radius: common_styles.$element-border-radius;
-    font-family: common_styles.$font;
+    border-radius: common.$element-border-radius;
+    font-family: common.$font;
     font-size: 16px;
     font-weight: 500;
   }
@@ -27,12 +27,12 @@
   .app-list {
     min-height: 10cm;
     margin: 5px 5px 5px 0px;
-    border-radius: common_styles.$element-border-radius;
+    border-radius: common.$element-border-radius;
 
     .app-button {
       margin-left: 8px;
       padding: 6px;
-      border-radius: common_styles.$element-border-radius;
+      border-radius: common.$element-border-radius;
       background-color: map.get(oxocarbon.$background-colors, "1");
 
       &:hover, &:focus {
