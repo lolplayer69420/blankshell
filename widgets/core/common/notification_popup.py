@@ -186,11 +186,15 @@ class NotificationList(Astal.Window):
 
         self._list.pack_start(popup, False, False, 0)
         self.show_all()
-        self.queue_draw()
+
+        self._count += 1
 
     def _destroy_handler(self, *_) -> None:
-        if self._count - 1:
-            self._count -= 1
-        else:
+        self._count -= 1
+        
+        if not self._count:
             self.set_visible(False)
+
+    def hide_window(self) -> None:
+        self.set_visible(False)
 
