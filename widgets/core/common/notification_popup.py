@@ -23,7 +23,7 @@ from gi.repository import (
 
 import subprocess
 
-NOTIFICATION_TIMEOUT = 7000
+NOTIFICATION_TIMEOUT = 10000
 
 
 class Popup(Gtk.Grid):
@@ -197,4 +197,5 @@ class NotificationList(Astal.Window):
 
     def hide_window(self) -> None:
         self.set_visible(False)
+        self._list.foreach(lambda popup: popup.destroy())
 
