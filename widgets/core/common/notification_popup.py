@@ -24,7 +24,6 @@ from gi.repository import (
 import subprocess
 
 NOTIFICATION_TIMEOUT = 7000
-MAX_NOTIFICATIONS_ON_SCREEN = 6
 
 
 class Popup(Gtk.Grid):
@@ -173,6 +172,7 @@ class NotificationList(Astal.Window):
         scrolling_window.set_min_content_width(600)
         scrolling_window.add(self._list)
         self.add(scrolling_window)
+        AstalIO.Time.interval(NOTIFICATION_TIMEOUT, self.hide_window)
 
     def show_popup(self, notification: Notifd.Notification) -> None:
         """Show a notification popup.
