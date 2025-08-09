@@ -1,5 +1,5 @@
-@use "../../../common/scss_common/common";
 @use "../../../common/scss_common/colors/catppuccin_latte";
+@use "../../../common/scss_common/common";
 @use "sass:map";
 
 
@@ -10,46 +10,44 @@
 
 
 .bar {
-  background-image: map.get(catppuccin_latte.$bg-gradients, "white");
-  border-bottom: catppuccin_latte.$border;
+  background-color: catppuccin_latte.$base;
   padding: 4px;
 
   .time {
-    padding: 4px;
+    padding: 4px 4px;
     margin-left: 2px;
 
     .hour {
-      font-family: common.$font;
+      font-family: Rubik;
+      font-weight: 400;
       font-size: 17px;
-      font-weight: 500;
     }
 
     .date {
-      font-family: common.$font;
+      font-family: Rubik;
+      font-weight: 400;
       font-size: 13px;
+      color: map.get(catppuccin_latte.$subtext, 0);
     }
   }
 
   .workspaces {
     padding: 8px;
     font-size: 0px;
-
+      
     .button {
-      margin: 10px 2px;
+      margin: 12px 2px;
       padding: 0px 32px;
-      border: 1px solid map.get(catppuccin_latte.$overlays, 2);
-      background-image: linear-gradient(180deg,
-                                        map.get(catppuccin_latte.$overlays, 1),
-                                        map.get(catppuccin_latte.$surfaces, 2));
+      background-color: map.get(catppuccin_latte.$surfaces, 0);
+      border-radius: 1px;
     }
 
     .focused {
-      margin: 10px 2px;
+      font-size: 0;
+      background-color: catppuccin_latte.$blue;
+      margin: 12px 2px;
       padding: 0px 64px;
-      border: 1px solid catppuccin_latte.$blue;
-      background-image: linear-gradient(180deg,
-                                        catppuccin_latte.$sky,
-                                        catppuccin_latte.$blue);
+      border-radius: 1px;
     }
   }
 
@@ -62,26 +60,25 @@
   }
 
   .quick-menu-button {
-    border: catppuccin_latte.$border;
-    border-radius: common.$element-border-radius;
+    background-color: map.get(catppuccin_latte.$surfaces, 0);
     margin: 0.5em 0.5em 0.5em 0;
-    background-image: linear-gradient(180deg, catppuccin_latte.$maroon 20%,
-                                      catppuccin_latte.$red 60%);
+    border-radius: common.$element-border-radius;
+    border-bottom: 0.6mm solid map.get(catppuccin_latte.$surfaces, 2);
 
     .power-icon {
       font-family: common.$icon-font;
-      color: catppuccin_latte.$base;
       font-size: 17px;
+      color: catppuccin_latte.$red;
     }
-    
+
     .notification-icon {
       font-family: common.$icon-font;
-      color: catppuccin_latte.$base;
       font-size: 17px;
+      color: catppuccin_latte.$peach;
     }
 
     &:hover {
-      box-shadow: inset 0px -2px 4px 1px rgba(239, 241, 245, 0.2);
+      background-color: map.get(catppuccin_latte.$surfaces, 2);
     }
   }
 }
