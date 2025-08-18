@@ -60,10 +60,11 @@
   }
 
   .quick-menu-button {
-    background-color: map.get(catppuccin_latte.$surfaces, 0);
+    background-color: catppuccin_latte.$base;
+    border: 0.2mm solid map.get(catppuccin_latte.$surfaces, 1);
     margin: 0.5em 0.5em 0.5em 0;
     border-radius: common.$element-border-radius;
-    border-bottom: 0.6mm solid map.get(catppuccin_latte.$surfaces, 2);
+    border-bottom: 0.6mm solid map.get(catppuccin_latte.$surfaces, 1);
 
     .power-icon {
       font-family: common.$icon-font;
@@ -77,8 +78,16 @@
       color: catppuccin_latte.$peach;
     }
 
+
     &:hover {
-      background-color: map.get(catppuccin_latte.$surfaces, 2);
+      border: 0.2mm solid catppuccin_latte.$yellow;
+      border-bottom: 0.6mm solid catppuccin_latte.$yellow;
+    }
+
+    &:active {
+      border: 0.2mm solid catppuccin_latte.$blue;
+      border-bottom: 0.6mm solid catppuccin_latte.$blue;
+      background-color: map.get(catppuccin_latte.$surfaces, 0);
     }
   }
 }

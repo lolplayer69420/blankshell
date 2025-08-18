@@ -1,1 +1,71 @@
+@use "../../../common/scss_common/colors/catppuccin_latte";
+@use "../../../common/scss_common/common";
+@use "sass:map";
+
+
+.music-controls {
+  padding: 10px;
+  color: catppuccin_latte.$text;
+  background-color: catppuccin_latte.$base;
+  border-radius: common.$element-border-radius;
+  border: 0.2mm solid map.get(catppuccin_latte.$surfaces, 1);
+  border-bottom: 0.6mm solid map.get(catppuccin_latte.$surfaces, 1);
+
+  .song-cover {
+    min-width: 100px;
+    min-height: 100px;
+    background-size: contain;
+    border-radius: common.$element-border-radius;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  .time-indicator {
+    .slider {
+      trough {
+        min-width: 30em;
+      }
+    }
+
+    .time-labels {
+      font-family: SpaceMono Nerd Font;
+    }
+  }
+
+  .playback-control-buttons, .player-select-buttons {
+    font-family: common.$icon-font;
+    font-size: 25px;
+    border-radius: common.$element-border-radius;
+    background-color: catppuccin_latte.$base;
+    border: 0.2mm solid map.get(catppuccin_latte.$surfaces, 1);
+    border-bottom: 0.6mm solid map.get(catppuccin_latte.$surfaces, 1);
+
+    &:hover {
+      border: 0.2mm solid catppuccin_latte.$yellow;
+      border-bottom: 0.6mm solid catppuccin_latte.$yellow;
+    }
+
+    &:active {
+      border: 0.2mm solid catppuccin_latte.$blue;
+      border-bottom: 0.6mm solid catppuccin_latte.$blue;
+      background-color: map.get(catppuccin_latte.$surfaces, 0);
+    }
+
+    &:disabled {
+      color: map.get(catppuccin_latte.$overlays, 0);
+    }    
+  }
+
+
+  .title {
+    font-family: common.$font;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .artist {
+    font-family: common.$font;
+    color: map.get(catppuccin_latte.$subtext, 0);
+  }
+}
 

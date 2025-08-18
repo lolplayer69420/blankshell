@@ -1,1 +1,102 @@
+@use "../../../common/scss_common/colors/catppuccin_latte";
+@use "../../../common/scss_common/common";
+@use "sass:map";
+@use "music";
+@use "power_popup";
+@use "notifications";
+
+
+* {
+  all: unset;
+}
+
+
+.main-box {
+  color: catppuccin_latte.$text;
+  background-color: catppuccin_latte.$base;
+  border-radius: common.$element-border-radius;
+  margin: 10px 10px;
+  padding: 15px;
+
+  @include common.shadow();
+}
+
+
+.top-box {
+  color: catppuccin_latte.$text;
+  background-color: catppuccin_latte.$base;
+  padding: 12px 6px;
+  border-radius: common.$element-border-radius;
+  border-radius: common.$element-border-radius;
+  border: 0.2mm solid map.get(catppuccin_latte.$surfaces, 1);
+  border-bottom: 0.6mm solid map.get(catppuccin_latte.$surfaces, 1);
+ 
+  .username {
+    font-family: common.$font;
+    font-weight: 500;
+    font-size: 20px;
+    color: catppuccin_latte.$text;
+    margin-left: 6px;
+  }
+
+  .profile-picture {
+    min-width: 45px;
+    min-height: 45px;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 100%;
+  }
+
+  .shutdown-button {
+    background-color: catppuccin_latte.$base;
+    color: catppuccin_latte.$red;
+    font-family: common.$icon-font;
+    font-size: 20px;
+    border-radius: common.$element-border-radius;
+    border: 0.2mm solid map.get(catppuccin_latte.$surfaces, 1);
+    border-bottom: 0.6mm solid map.get(catppuccin_latte.$surfaces, 1);
+    padding: 0px 8px;
+
+    &:hover, &:checked {
+      background-color: catppuccin_latte.$red;
+      color: catppuccin_latte.$base;
+      border-bottom: none;
+    }
+  }
+
+  .logoff-button {
+    background-color: catppuccin_latte.$base;
+    color: catppuccin_latte.$blue;
+    font-family: common.$icon-font;
+    font-size: 20px;
+    margin: 0px 6px 0px 10px;
+    border: 0.2mm solid map.get(catppuccin_latte.$surfaces, 1);
+    border-bottom: 0.6mm solid map.get(catppuccin_latte.$surfaces, 1);
+    border-radius: common.$element-border-radius;
+    padding: 0px 8px;
+
+    &:hover, &:checked {
+      background-color: catppuccin_latte.$blue;
+      color: catppuccin_latte.$base;
+      border-bottom: none;
+    }
+  }
+}
+
+
+.slider-box {
+  color: catppuccin_latte.$text;
+  padding: 10px;
+  border-radius: common.$element-border-radius;
+  margin-bottom: 10px;
+  border: 0.2mm solid map.get(catppuccin_latte.$surfaces, 1);
+  border-bottom: 0.6mm solid map.get(catppuccin_latte.$surfaces, 1);
+ 
+  icon {
+    margin-right: 16px;
+    font-size: 16px;
+  }
+}
+
 

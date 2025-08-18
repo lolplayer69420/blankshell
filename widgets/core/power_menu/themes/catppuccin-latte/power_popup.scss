@@ -1,1 +1,54 @@
+@use "../../../common/scss_common/colors/catppuccin_latte";
+@use "../../../common/scss_common/common";
+@use "sass:map";
+
+
+.power-popup {
+  padding: 5px;
+  color: catppuccin_latte.$text;
+  background-color: catppuccin_latte.$base;
+  border-radius: common.$element-border-radius;
+  border: 0.4mm solid map.get(catppuccin_latte.$surfaces, 1);
+
+  @include common.shadow();
+
+  .icons {
+    font-family: common.$icon-font;
+    color: catppuccin_latte.$base;
+    padding: 10px;
+    border-radius: common.$element-border-radius;
+  }
+
+  .power-buttons {
+    background-color: catppuccin_latte.$base;
+    border-radius: common.$element_border_radius;
+    border: 0.2mm solid map.get(catppuccin_latte.$surfaces, 1);
+    border-bottom: 0.6mm solid map.get(catppuccin_latte.$surfaces, 1);
+    color: catppuccin_latte.$text;
+    padding: 6px 6px;
+
+    &:hover, &:active {
+      background-color: map.get(catppuccin_latte.$surfaces, 1);
+    } 
+  }
+
+  .shutdown-icon {
+    background-color: catppuccin_latte.$red;
+  }
+
+  .restart-icon {
+    background-color: catppuccin_latte.$green;
+  }
+
+  .suspend-icon {
+    background-color: catppuccin_latte.$blue;
+  }
+
+  .power-popup-footer {
+    margin: 20px 0px 0px 0px;
+    background-color: catppuccin_latte.$base;
+    padding: 4px;
+    border-radius: common.$element-border-radius;
+  }
+}
 

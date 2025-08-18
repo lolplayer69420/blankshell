@@ -1,1 +1,46 @@
+@use "../../../scss_common/colors/catppuccin_latte";
+@use "../../../scss_common/common";
+@use "sass:map";
+
+
+* {
+  all: unset;
+}
+
+
+.popup-layout {
+  background-color: catppuccin_latte.$base;
+  color: catppuccin_latte.$text;
+  padding: 4px;
+  border-radius: common.$element-border-radius;
+  border: 0.2mm solid map.get(catppuccin_latte.$surfaces, 1);
+
+  @include common.shadow();
+
+  .notification-image {
+    min-width: 80px;
+    min-height: 80px;
+    margin: 6px;
+    border-radius: common.$element-border-radius;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+  }
+
+  .summary {
+    font-family: common.$font;
+    font-weight: 500;
+    font-size: 16px;
+    margin: 0px 6px;
+  }
+
+  .body {
+    margin: 6px;
+  }
+
+  .actions {
+    border-radius: common.$element-border-radius;
+    padding: 4px;
+  }
+}
 
