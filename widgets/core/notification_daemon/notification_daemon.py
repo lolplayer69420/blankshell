@@ -76,7 +76,8 @@ class Daemon(Astal.Application):
                     return None
 
                 theme_path = str(THEMES_FOLDER / split_msg[1] / "style.scss")
-                self._apply_scss(theme_path, True)
+                self._apply_scss(theme_path)
+                AstalIO.write_sock(connection, "ok")
             case _:
                 AstalIO.write_sock(connection, f"invalid option: {msg}")
 
