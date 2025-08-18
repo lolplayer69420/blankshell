@@ -27,9 +27,17 @@
     color: catppuccin_latte.$text;
     padding: 6px 6px;
 
-    &:hover, &:active {
-      background-color: map.get(catppuccin_latte.$surfaces, 1);
-    } 
+    &:hover {
+      border: 0.2mm solid catppuccin_latte.$yellow;
+      border-bottom: 0.6mm solid catppuccin_latte.$yellow;
+    }
+
+    &:active {
+      border: 0.2mm solid catppuccin_latte.$blue;
+      border-bottom: 0.6mm solid catppuccin_latte.$blue;
+      background-color: map.get(catppuccin_latte.$surfaces, 0);
+    }
+
   }
 
   .shutdown-icon {
