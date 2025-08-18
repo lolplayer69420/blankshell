@@ -86,14 +86,14 @@ class Daemon(Astal.Application):
 
         if not Path(CURRENT_THEME_FILE_PATH).is_file():
             self._apply_scss(
-                self._root / "themes" / DEFAULT_THEME / "style.scss"
+                THEMES_FOLDER / DEFAULT_THEME / "style.scss"
             )
         else:
             with open(CURRENT_THEME_FILE_PATH, "r",
                       encoding="utf-8") as current_theme_file:
                 current_theme = current_theme_file.readline().strip("\n")
                 self._apply_scss(
-                    self._root / "themes" / current_theme / "style.scss"
+                    THEMES_FOLDER / current_theme / "style.scss"
                 )
 
     def _show_window(self, _, id: int, replaced: bool) -> None:
