@@ -39,13 +39,16 @@ from pathlib import Path
 from os import environ
 
 SYNC = GObject.BindingFlags.SYNC_CREATE
+CLOSE_SESSION_SCRIPT_PATH = str(
+    Path(__file__).parent.resolve() / "close_session"
+)
 
 profile_image_path = str(Path(environ["HOME"]) / ".profile_img")
 
 
 def logoff(_) -> None:
     """Close the current session."""
-    subprocess.run(["hyprctl", "dispatch", "exit"])
+    subprocess.run([CLOSE_SESSION_SCRIPT_PATH, "hyprctl dispatch exit"])
 
 
 def close_widget() -> None:

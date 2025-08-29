@@ -18,6 +18,11 @@ import subprocess
 from enum import IntEnum
 
 
+CLOSE_SESSION_SCRIPT_PATH = str(
+    Path(__file__).parent.resolve() / "close_session"
+)
+
+
 def _clear_all_notifications() -> None:
     """Clear all notifications before closing the session."""
     notifd_singleton = Notifd.Notifd.get_default()
@@ -25,17 +30,17 @@ def _clear_all_notifications() -> None:
     for notification in notifd_singleton.get_notifications():
         notification.dismiss()
 
-
+#TODO: Arreglar esto
 def shutdown_system(_) -> None:
     """Shutdown the system."""
     _clear_all_notifications()
-    subprocess.run(["systemctl", "poweroff"])
+    subprocess.run([CLOSE_SESSION_SCRIPT_PATH, "shutdown now"])
 
 
 def reboot_system(_) -> None:
     """Reboot the system."""
     _clear_all_notifications()
-    subprocess.run(["systemctl", "reboot"])
+    subprocess.run([CLOSE_SESSION_SCRIPT_PATH, "reboot"])
 
 
 def suspend_system(_) -> None:

@@ -17,6 +17,7 @@ echo "include $1.conf" > "$HOME/.config/kitty/theme.conf"
 echo "include $1" > "$HOME/.config/zathura/theme"
 kitten @ load-config "$HOME/.config/kitty/kitty.conf"
 swww img "$HOME/.config/hypr/$1-wp.jpg"
+python set_gtk_theme.py $1
 
 echo "$1" > "/tmp/current_theme"
 
