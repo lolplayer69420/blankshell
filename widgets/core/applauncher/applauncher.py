@@ -5,6 +5,7 @@ import sys
 sys.path.append("..")
 
 from .. import app
+from os import chdir, environ
 from pathlib import Path
 from typing import Optional
 
@@ -71,6 +72,7 @@ class AppButton(Gtk.Button):
 
     def _launch_application(self, _, app: AstalApps.Application) -> None:
         """Launch the selected application."""
+        chdir(environ["HOME"])
         app.launch()
         exit()
 
