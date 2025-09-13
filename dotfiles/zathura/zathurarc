@@ -1,0 +1,10 @@
+set window-title-basename "true"
+set selection-clipboard "clipboard"
+
+# Dracula color theme for Zathura
+include theme
+#
+# Startup options
+#
+set adjust-open width
+set recolor true
