@@ -1,0 +1,4 @@
+#!/bin/bash
+pwd > /tmp/log.txt 
+echo "source=$DEFAULT_THEME.conf" > "$HOME/.config/hypr/hyprland_theme.conf"
+

@@ -1,73 +1,62 @@
-@use "../../../common/css_common/colors/catppuccin_latte";
-@use "../../../common/css_common/common_styles";
+@use "../../../common/scss_common/colors/catppuccin_latte";
+@use "../../../common/scss_common/common";
 @use "sass:map";
 
 
-* {
-  all: unset;
-}
-
-
-@include catppuccin_latte.regular-button(
-  ".text-button", "white", common_styles.$font, catppuccin_latte.$text, 6px
-);
-
-
 .power-popup {
-  background-color: catppuccin_latte.$crust;
+  padding: 5px;
   color: catppuccin_latte.$text;
-  border-radius: common_styles.$element-border-radius;
-  border: 1px solid map.get(catppuccin_latte.$overlays, 1);
-  @include common_styles.shadow();
- 
-  .power-popup-header {
-    border-radius: common_styles.$element-border-radius 
-                   common_styles.$element-border-radius 0px 0px;
-    border-bottom: 1px solid map.get(catppuccin_latte.$overlays, 1);
-    background-image: map.get(catppuccin_latte.$bg-gradients, "white");
-    font-weight: 500;
-    padding: 10px;
-  }
-  
-  .power-buttons {
-    border-radius: common_styles.$element-border-radius;
-    padding: 10px;
-    background-image: map.get(catppuccin_latte.$bg-gradients, "white");
-    border: 1px solid map.get(catppuccin_latte.$overlays, 1);
+  background-color: catppuccin_latte.$base;
+  border-radius: common.$element-border-radius;
+  border: 0.4mm solid map.get(catppuccin_latte.$surfaces, 1);
 
-    &:hover {
-      box-shadow: inset 0px -2px 8px 8px rgba(239, 241, 245, 0.2);
-    }
-  }
+  @include common.shadow();
 
   .icons {
-    font-family: common_styles.$icon-font;
+    font-family: common.$icon-font;
+    color: catppuccin_latte.$base;
     padding: 10px;
-    border-radius: 9px;
+    border-radius: common.$element-border-radius;
+  }
+
+  .power-buttons {
+    background-color: catppuccin_latte.$base;
+    border-radius: common.$element_border_radius;
+    border: 0.2mm solid map.get(catppuccin_latte.$surfaces, 1);
+    border-bottom: 0.6mm solid map.get(catppuccin_latte.$surfaces, 1);
+    color: catppuccin_latte.$text;
+    padding: 6px 6px;
+
+    &:hover {
+      border: 0.2mm solid catppuccin_latte.$yellow;
+      border-bottom: 0.6mm solid catppuccin_latte.$yellow;
+    }
+
+    &:active {
+      border: 0.2mm solid catppuccin_latte.$blue;
+      border-bottom: 0.6mm solid catppuccin_latte.$blue;
+      background-color: map.get(catppuccin_latte.$surfaces, 0);
+    }
+
   }
 
   .shutdown-icon {
-    background-image: map.get(catppuccin_latte.$bg-gradients, "red");
-    color: catppuccin_latte.$base;
+    background-color: catppuccin_latte.$red;
   }
 
   .restart-icon {
-    background-image: map.get(catppuccin_latte.$bg-gradients, "green");
-    color: catppuccin_latte.$base;
+    background-color: catppuccin_latte.$green;
   }
 
   .suspend-icon {
-    background-image: map.get(catppuccin_latte.$bg-gradients, "blue");
-    color: catppuccin_latte.$base;
+    background-color: catppuccin_latte.$blue;
   }
 
   .power-popup-footer {
-    border-radius: 0px 0px 
-                    common_styles.$element-border-radius 
-                    common_styles.$element-border-radius;
-    background-image: map.get(catppuccin_latte.$bg-gradients, "white");
-    border-top: 1px solid map.get(catppuccin_latte.$overlays, 1);
-    padding: 8px;
+    margin: 20px 0px 0px 0px;
+    background-color: catppuccin_latte.$base;
+    padding: 4px;
+    border-radius: common.$element-border-radius;
   }
 }
 

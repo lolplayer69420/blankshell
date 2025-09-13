@@ -1,9 +1,10 @@
-@use "../../../common/css_common/colors/catppuccin_latte";
-@use "../../../common/css_common/common_styles";
-@use "notifications";
+@use "../../../common/scss_common/colors/catppuccin_latte";
+@use "../../../common/scss_common/common";
 @use "sass:map";
-@use "power_popup";
 @use "music";
+@use "power_popup";
+@use "notifications";
+
 
 * {
   all: unset;
@@ -11,31 +12,31 @@
 
 
 .main-box {
-  background-color: catppuccin_latte.$crust;
-  border-radius: common_styles.$element-border-radius;
-  border: 1px solid map.get(catppuccin_latte.$overlays, 1);  
-
+  color: catppuccin_latte.$text;
+  background-color: catppuccin_latte.$base;
+  border-radius: common.$element-border-radius;
   margin: 10px 10px;
   padding: 15px;
 
-  @include common_styles.shadow();
+  @include common.shadow();
 }
 
 
 .top-box {
-  background-image: map.get(catppuccin_latte.$bg-gradients, "white");
-
-  margin: -16px -15px -6px -15px;
+  color: catppuccin_latte.$text;
+  background-color: catppuccin_latte.$base;
   padding: 12px 6px;
-  
-  border-radius: common_styles.$element-border-radius 
-                 common_styles.$element-border-radius 0px 0px;
-  border-bottom: catppuccin_latte.$border;
-
+  border-radius: common.$element-border-radius;
+  border-radius: common.$element-border-radius;
+  border: 0.2mm solid map.get(catppuccin_latte.$surfaces, 1);
+  border-bottom: 0.6mm solid map.get(catppuccin_latte.$surfaces, 1);
+ 
   .username {
+    font-family: common.$font;
+    font-weight: 500;
     font-size: 20px;
     color: catppuccin_latte.$text;
-    margin: 0px 10em 0px 5px;
+    margin-left: 6px;
   }
 
   .profile-picture {
@@ -44,56 +45,58 @@
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    border: 0.4mm solid rgba(76, 79, 105, 0.4);
-    border-radius: 10%;
-    margin: 0px 6px;
+    border-radius: 100%;
   }
 
   .shutdown-button {
-    color: unset;
-    font-family: common_styles.$icon-font;
-    border: catppuccin_latte.$border;
+    background-color: catppuccin_latte.$base;
+    color: catppuccin_latte.$red;
+    font-family: common.$icon-font;
     font-size: 20px;
-    color: catppuccin_latte.$base;
-    border-radius: common_styles.$element-border-radius;
-    background-image: linear-gradient(180deg, catppuccin_latte.$maroon 20%,
-                                      catppuccin_latte.$red 60%);
-    padding: 0px 10px;
+    border-radius: common.$element-border-radius;
+    border: 0.2mm solid map.get(catppuccin_latte.$surfaces, 1);
+    border-bottom: 0.6mm solid map.get(catppuccin_latte.$surfaces, 1);
+    padding: 0px 8px;
 
-    &:hover {
-      box-shadow: inset 0px -2px 4px 1px rgba(239, 241, 245, 0.2);
+    &:hover, &:checked {
+      background-color: catppuccin_latte.$red;
+      color: catppuccin_latte.$base;
+      border-bottom: none;
     }
   }
 
   .logoff-button {
-    color: unset;
-    font-family: common_styles.$icon-font;
-    border: catppuccin_latte.$border;
+    background-color: catppuccin_latte.$base;
+    color: catppuccin_latte.$blue;
+    font-family: common.$icon-font;
     font-size: 20px;
-    color: catppuccin_latte.$base;
-    border-radius: common_styles.$element-border-radius;
-    background-image: linear-gradient(180deg, catppuccin_latte.$sky 20%,
-                                      catppuccin_latte.$blue 60%);
-    padding: 0px 9px;
-    margin: 0px 6px;
+    margin: 0px 6px 0px 10px;
+    border: 0.2mm solid map.get(catppuccin_latte.$surfaces, 1);
+    border-bottom: 0.6mm solid map.get(catppuccin_latte.$surfaces, 1);
+    border-radius: common.$element-border-radius;
+    padding: 0px 8px;
 
-    &:hover {
-      box-shadow: inset 0px -2px 4px 1px rgba(239, 241, 245, 0.2);
+    &:hover, &:checked {
+      background-color: catppuccin_latte.$blue;
+      color: catppuccin_latte.$base;
+      border-bottom: none;
     }
   }
 }
 
 
 .slider-box {
-  background-color: catppuccin_latte.$base;
   color: catppuccin_latte.$text;
-  padding: 14px;
-  border: 1px solid map.get(catppuccin_latte.$overlays, 1);
-  border-radius: 6px;
+  padding: 10px;
+  border-radius: common.$element-border-radius;
   margin-bottom: 10px;
-
-  .icon {
-    margin: 0px 12px 0px 0px;
+  border: 0.2mm solid map.get(catppuccin_latte.$surfaces, 1);
+  border-bottom: 0.6mm solid map.get(catppuccin_latte.$surfaces, 1);
+ 
+  icon {
+    margin-right: 16px;
+    font-size: 16px;
   }
 }
+
 

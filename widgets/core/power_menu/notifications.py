@@ -10,13 +10,15 @@ AstalNotifd as Notifd,
     Gtk
 )
 
-from ..notification_daemon import popup
-
+from ..common import notification_popup
 
 class NotificationList(Gtk.Grid):
-    """Notification list widget."""
+    """Notification list widget class.
+
+    :method __init__: None - The constructor for this class.
+    """
     def __init__(self) -> None:
-        """Notification list widget."""
+        """Notification list widget constructor."""
         super().__init__()
 
         Astal.widget_set_class_names(self, ["notification-list"])
@@ -59,7 +61,6 @@ class NotificationList(Gtk.Grid):
         
         Astal.widget_set_class_names(title, ["title"])
         Astal.widget_set_class_names(dnd_switch, ["dnd-switch"])
-        Astal.widget_set_class_names(clear_button, ["clear-all-button"])
         Astal.widget_set_class_names(header_box, ["notification-list-header"])
 
         self.attach(header_box, 0, 0, 1, 1)
@@ -70,8 +71,10 @@ class NotificationList(Gtk.Grid):
         Astal.widget_set_class_names(scrolled_window,
                                      ["notification-list-contents"])
 
-        self._notifications_grid = Gtk.Box(spacing=2,
-                                           orientation=Gtk.Orientation.VERTICAL)
+        self._notifications_grid = Gtk.Box(
+            spacing=2,
+            orientation=Gtk.Orientation.VERTICAL
+        )
 
         for notification in notification_list:
             self._refresh_notification_list(None, notification.get_id(), False)
@@ -90,7 +93,7 @@ class NotificationList(Gtk.Grid):
                 pass
 
         notification = self._notifd_singleton.get_notification(id)
-        notification_contents = popup.PopupLayout(notification, False)
+        notification_contents = notification_popup.Popup(notification)
 
         self._notifications_grid.pack_start(notification_contents, False, False,
                                             0)

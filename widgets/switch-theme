@@ -7,13 +7,19 @@ if [ -z "$1" ]; then
   exit 1
 fi
 
-for instance in "$instances"; do
-  echo $instance
+for instance in "${instances[@]}"; do
   astal -i "$instance" "switch-theme:$1"
 done
 
 echo "source = $1.conf" > "$HOME/.config/hypr/hyprland_theme.conf"
-swww img "$HOME/.config/hypr/$1-wp.jpg"
+echo "include $1.conf" > "$HOME/.config/kitty/theme.conf"
+echo "include $1" > "$HOME/.config/zathura/theme"
+kitten @ load-config "$HOME/.config/kitty/kitty.conf"
 
-echo "$1" >> "/tmp/current_theme"
+# TODO: Cambiar esta transicion.
+swww img "$HOME/.config/hypr/$1-wp.jpg" --transition-type wipe\
+  --transition-angle 90 --transition-step 100
+python set_gtk_theme.py $1
+
+echo "$1" > "/tmp/current_theme"
 

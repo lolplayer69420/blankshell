@@ -1,59 +1,25 @@
-@use "../../../common/css_common/colors/catppuccin_latte";
-@use "../../../common/css_common/common_styles";
+@use "../../../common/scss_common/colors/catppuccin_latte";
+@use "../../../common/scss_common/common";
 @use "sass:map";
 
 
 .music-controls {
-  background-color: catppuccin_latte.$base;
-  border: 1px solid map.get(catppuccin_latte.$overlays, 1);
+  padding: 10px;
   color: catppuccin_latte.$text;
-  border-radius: 6px;
+  background-color: catppuccin_latte.$base;
+  border-radius: common.$element-border-radius;
+  border: 0.2mm solid map.get(catppuccin_latte.$surfaces, 1);
+  border-bottom: 0.6mm solid map.get(catppuccin_latte.$surfaces, 1);
 
-  .song-info {
-    padding: 10px;
-
-    .song-cover {
-      min-width: 100px;
-      min-height: 100px;
-      background-size: contain;
-      border-radius: common_styles.$element-border-radius;
-      background-position: center;
-      background-repeat: no-repeat;
-      border: 1px solid catppuccin_latte.$text;
-    }
+  .song-cover {
+    min-width: 100px;
+    min-height: 100px;
+    background-size: contain;
+    border-radius: common.$element-border-radius;
+    background-position: center;
+    background-repeat: no-repeat;
   }
 
-  .control-box {
-    background-image: map.get(catppuccin_latte.$bg-gradients, "white");    
-    border-top: 1px solid map.get(catppuccin_latte.$overlays, 1);
-    border-radius: 0px 0px 
-                    common_styles.$element-border-radius 
-                    common_styles.$element-border-radius;
-    padding: 0px 8px 4px 8px;
-  }
-
-  .playback-control-buttons, .player-select-buttons {
-    font-family: common_styles.$icon-font;
-    font-size: 25px;
-    border-radius: common_styles.$element-border-radius;
-    background-image: map.get(catppuccin_latte.$bg-gradients, "white");
-    border: 1px solid map.get(catppuccin_latte.$overlays, 1);
-
-    &:hover {
-      box-shadow: inset 0px -2px 4px 2px rgba(239, 241, 245, 0.2);
-      border: 0.07em solid catppuccin_latte.$yellow;
-    }
-
-    &:active {
-      box-shadow: inset 0px -2px 4px 2px rgba(239, 241, 245, 0.2);
-      border: 0.07em solid catppuccin_latte.$green;
-    }
-
-    &:disabled {
-      color: map.get(catppuccin_latte.$surfaces, 1);
-    }
-  }
-  
   .time-indicator {
     .slider {
       trough {
@@ -64,6 +30,42 @@
     .time-labels {
       font-family: SpaceMono Nerd Font;
     }
+  }
+
+  .playback-control-buttons, .player-select-buttons {
+    font-family: common.$icon-font;
+    font-size: 25px;
+    border-radius: common.$element-border-radius;
+    background-color: catppuccin_latte.$base;
+    border: 0.2mm solid map.get(catppuccin_latte.$surfaces, 1);
+    border-bottom: 0.6mm solid map.get(catppuccin_latte.$surfaces, 1);
+
+    &:hover {
+      border: 0.2mm solid catppuccin_latte.$yellow;
+      border-bottom: 0.6mm solid catppuccin_latte.$yellow;
+    }
+
+    &:active {
+      border: 0.2mm solid catppuccin_latte.$blue;
+      border-bottom: 0.6mm solid catppuccin_latte.$blue;
+      background-color: map.get(catppuccin_latte.$surfaces, 0);
+    }
+
+    &:disabled {
+      color: map.get(catppuccin_latte.$overlays, 0);
+    }    
+  }
+
+
+  .title {
+    font-family: common.$font;
+    font-weight: 500;
+    margin-bottom: 10px;
+  }
+
+  .artist {
+    font-family: common.$font;
+    color: map.get(catppuccin_latte.$subtext, 0);
   }
 }
 

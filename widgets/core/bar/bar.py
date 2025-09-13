@@ -38,17 +38,21 @@ def exec_command(_, command: list[str]) -> None:
 
 
 class Workspaces(Gtk.Box):
-    """Workspaces widget."""
+    """Workspaces widget class.
+
+    :method __init__: None - The constructor for this class.
+    """
     def __init__(self) -> None:
+        """Workspaces widget constructor."""
         super().__init__()
         Astal.widget_set_class_names(self, ["workspaces"])
         hypr = Hyprland.get_default()
-        hypr.connect("notify::workspaces", self.sync)
-        hypr.connect("notify::focused-workspace", self.sync)
-        self.sync()
+        hypr.connect("notify::workspaces", self._sync)
+        hypr.connect("notify::focused-workspace", self._sync)
+        self._sync()
 
-    def sync(self, *_):
-        """Sync widget."""
+    def _sync(self, *_):
+        """Sync widget with Hyprland."""
         hypr = Hyprland.get_default()
         for child in self.get_children():
             child.destroy()
@@ -57,10 +61,14 @@ class Workspaces(Gtk.Box):
         workspaces.sort(key=lambda workspace: workspace.get_id())
 
         for ws in workspaces:
-            self.add(self.button(ws))
+            self.add(self._button(ws))
 
-    def button(self, workspace):
-        """Add button."""
+    def _button(self, workspace: Hyprland.Workspace):
+        """Add a workspace button.
+
+        :param workspace: Hyprland.Workspace - An object representing a
+        workspace.
+        """
         hypr = Hyprland.get_default()
         button = Gtk.Button(visible=True)
         button.add(Gtk.Label(visible=True, label=""))
@@ -75,9 +83,20 @@ class Workspaces(Gtk.Box):
 
 
 class Time(Gtk.Box):
-    """Time widget."""
-    def __init__(self, hour_format="%I:%M %p",
-                 date_format="%A, %d de %B del %Y") -> None:
+    """Time widget class.
+
+    :method __init__: The constructor for this class. Allows to set the hour and
+    date format.
+    """
+    def __init__(self, hour_format: Optional[str] = "%I:%M %p",
+                 date_format: Optional[str] = "%A, %d %B, %Y") -> None:
+        """Time widget constructor.
+
+        :param hour_format: Optional[str] - Sets the format used to display
+        the hour. The default format is '%I:%M %p'.
+        :param date_format: Optional[str] - Sets the format used to display
+        the date. The default format is '%A, %d %B, %Y.'
+        """
         super().__init__(orientation=Gtk.Orientation.VERTICAL,
                          halign=Gtk.Align.CENTER)
         Astal.widget_set_class_names(self, ["time"])
@@ -85,31 +104,35 @@ class Time(Gtk.Box):
         self.date_format = date_format
         self.hour_label = Gtk.Label(halign=Gtk.Align.START)
         self.date_label = Gtk.Label()
-        self.hour_interval = AstalIO.Time.interval(1000, self.sync_hour)
+        self.hour_interval = AstalIO.Time.interval(1000, self._sync_hour)
         self.add(self.hour_label)
         self.add(self.date_label)
         Astal.widget_set_class_names(self.hour_label, ["hour"])
         Astal.widget_set_class_names(self.date_label, ["date"])
-        self.date_interval = AstalIO.Time.interval(600000, self.sync_date)
+        self.date_interval = AstalIO.Time.interval(600000, self._sync_date)
         self.connect("destroy", self.hour_interval.cancel)
         self.connect("destroy", self.date_interval.cancel)
-        self.sync_date()
-        self.sync_hour()
+        self._sync_date()
+        self._sync_hour()
     
-    def sync_hour(self) -> None:
+    def _sync_hour(self) -> None:
         """Sync hour."""
         self.hour_label.set_text(GLib.DateTime.new_now_local().format(
             self.hour_format
         ))
 
-    def sync_date(self) -> None:
+    def _sync_date(self) -> None:
+        """Sync date."""
         self.date_label.set_text(GLib.DateTime.new_now_local().format(
             self.date_format
         ).capitalize())
 
 
 class Left(Gtk.Box):
-    """Left side widgets."""
+    """Left side box class.
+
+    :method __init__: None - The constructor for this class.
+    """
     def __init__(self) -> None:
         """Left box constructor."""
         super().__init__(hexpand=True, halign=Gtk.Align.START)
@@ -117,7 +140,10 @@ class Left(Gtk.Box):
 
 
 class Center(Gtk.Box):
-    """Central widget."""
+    """Central box class.
+
+    :method __init__: None - The constructor for this class.
+    """
     def __init__(self) -> None:
         """Central widget constructor."""
         super().__init__()
@@ -125,9 +151,12 @@ class Center(Gtk.Box):
 
 
 class QuickMenuButton(Gtk.Button):
-    """Notification button class."""
+    """Quick menu button class.
+
+    :method __init__: None - The constructor for this class.
+    """
     def __init__(self) -> None:
-        """Notification button contructor."""
+        """Quick menu button contructor."""
         super().__init__()
         Astal.widget_set_class_names(self, ["quick-menu-button"])
         self.connect("clicked", exec_command, POWER_MENU)
@@ -149,7 +178,7 @@ class QuickMenuButton(Gtk.Button):
         self.set_property("child", icon_box)
 
     def sync(self, *_) -> None:
-        """Sync widget."""
+        """Sync widget with the notifications."""
         if self._notifd_singleton.get_notifications():
             self._notification_icon.set_label("\ue7f7")
         else:
@@ -160,7 +189,10 @@ class QuickMenuButton(Gtk.Button):
 
 
 class Volume(Gtk.Box):
-    """Volume indicator widget."""
+    """Volume indicator widget class.
+
+    :method __init__: None - The constructor for this class.
+    """
     def __init__(self, volume_command: list[str]) -> None:
         """Volume indicator constructor."""
         super().__init__()
@@ -178,9 +210,12 @@ class Volume(Gtk.Box):
 
 
 class NetworkStatus(Astal.Icon):
-    """Network status widget."""
+    """Network status widget class.
+
+    :method __init__: None - The constructor for this class.
+    """
     def __init__(self) -> None:
-        """Network status widget constructor"""
+        """Network status widget constructor."""
         super().__init__()
         Astal.widget_set_class_names(self, ["network"])
         network = Network.get_default()
@@ -200,7 +235,10 @@ class NetworkStatus(Astal.Icon):
 
 
 class Right(Gtk.Box):
-    """Right widget."""
+    """Right box class.
+
+    :method __init__: None - The constructor for this class.
+    """
     def __init__(self) -> None:
         """Right widget constructor."""
         super().__init__(hexpand=True, halign=Gtk.Align.END)
@@ -211,9 +249,13 @@ class Right(Gtk.Box):
 
 
 class Widget(Astal.Window):
-    """Bar window."""
+    """Main bar class.
+
+    :method __init__: None - The constructor for this class. Takes a Gdk.Monitor
+    object as a parameter.
+    """
     def __init__(self, monitor: Gdk.Monitor) -> None:
-        """Bar window constructor.
+        """Main bar constructor.
 
         :param monitor: Gdk.Monitor - The target monitor.
         """

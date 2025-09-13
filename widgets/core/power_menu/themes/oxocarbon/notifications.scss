@@ -1,5 +1,5 @@
-@use "../../../common/css_common/_common_styles.scss";
-@use "../../../common/css_common/colors/_oxocarbon.scss";
+@use "../../../common/scss_common/_common.scss";
+@use "../../../common/scss_common/colors/_oxocarbon.scss";
 @use "../../../common/notification-popup/themes/oxocarbon/style.scss";
 @use "sass:map";
 
@@ -7,26 +7,27 @@
 .notification-list-header {
   background-color: map.get(oxocarbon.$background-colors, "1");
   padding: 8px;
-  border-radius: common_styles.$element-border-radius;
+  border-radius: common.$element-border-radius;
 
-  @include oxocarbon.title(".title", 15px, ());
-  @include oxocarbon.regular-button(".clear-all-button", 15px, "2",
-                                    oxocarbon.$blue, 
-                                    map.get(oxocarbon.$text, "normal"),
-                                    ("padding": "6px"));
+  .title {
+    font-family: common.$font;;
+    font-weight: 500;
+    color: map.get(oxocarbon.$text, "normal");
+    font-size: 16px;
+  }
 
   .dnd-switch {
     & {
       background-color: oxocarbon.$green;
       min-width: 2cm;
       margin: 0.2em 0;
-      border-radius: common_styles.$element-border-radius;
+      border-radius: common.$element-border-radius;
     }
 
     * {
       min-height: 4px;
       color: transparent;
-      border-radius: common_styles.$element-border-radius;
+      border-radius: common.$element-border-radius;
     }
 
     slider {
@@ -50,11 +51,11 @@
   }
 
   .no-notifications-icon {
-    font-family: common_styles.$icon-font;
+    font-family: common.$icon-font;
   }
 
   .no-notifications-label {
-    font-family: common_styles.$font;
+    font-family: common.$font;
   }
 }
 

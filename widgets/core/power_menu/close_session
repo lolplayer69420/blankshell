@@ -1,0 +1,8 @@
+#!/bin/bash
+
+echo "source = $DEFAULT_THEME.conf" > "$HOME/.config/hypr/hyprland_theme.conf"
+echo "include $DEFAULT_THEME.conf" > "$HOME/.config/kitty/theme.conf"
+echo "include $DEFAULT_THEME" > "$HOME/.config/zathura/theme"
+gsettings set org.gnome.desktop.interface gtk-theme $DEFAULT_THEME
+
+bash -c "$1"

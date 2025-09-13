@@ -1,0 +1,86 @@
+@use "../common";
+@use "sass:string";
+@use "sass:map";
+
+$background-colors: (
+  "0": #161616,
+  "1": #262626,
+  "2": #393939,
+  "3": #525252,
+);
+
+$text: (
+  "normal": #ffffff,
+  "darker": #dde1e6,
+  "disabled": #525252
+);
+
+$aquamarine-dark: #08bdba;
+$aquamarine-light: #3ddbd9;
+$blue-light: #78a9ff; 
+$red: #ee5396;
+$blue: #33b1ff;
+$pink: #ff7eb6;
+$green: #42be65;
+$purple: #be95ff;
+$cyan: #82cfff;
+
+
+.text-button {
+  background-color: map.get($background-colors, "2");
+  border-radius: common.$element_border_radius;
+  border-bottom: 0.4mm solid map.get($background-colors, "0");
+  color: map.get($text, "normal");
+  padding: 6px 6px;
+
+  &:hover, &:active {
+    background-color: map.get($background-colors, "3");
+  }
+
+  &:disabled {
+    color: map.get($text, "disabled");
+  }
+}
+
+
+scale {
+  * {
+    min-height: 3px;
+  }
+
+  trough {
+  background-color: map.get($background-colors, "2");
+  }
+
+  highlight {
+    background-color: $red;
+  }
+}
+
+
+.top-bar {
+  min-height: 16px;
+  background-color: map.get($background-colors, "1");
+  padding: 4px;
+  border-radius: common.$element_border_radius;
+
+  .title {
+    font-family: common.$font;
+    font-weight: 500;
+    font-size: 15px;
+    color: map.get($text, "normal");
+  }
+
+  .close-button {
+    background-color: map.get($background-colors, "2");
+    color: $red;
+    margin-left: 1.7cm;
+    padding: 2px;
+
+    &:hover, &:active {
+      background-color: $red;
+      color: map.get($background-colors, "2");
+    }
+  }
+}
+

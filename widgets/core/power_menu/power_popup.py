@@ -1,5 +1,4 @@
 """Power popup."""
-# TODO: Añadir todos los docstrings
 
 import sys
 sys.path.append("..")
@@ -13,9 +12,15 @@ from gi.repository import (
 )
 
 from pathlib import Path
-from  .. import app
+from .. import app
+from ..common import common
 import subprocess
 from enum import IntEnum
+
+
+CLOSE_SESSION_SCRIPT_PATH = str(
+    Path(__file__).parent.resolve() / "close_session"
+)
 
 
 def _clear_all_notifications() -> None:
@@ -25,17 +30,17 @@ def _clear_all_notifications() -> None:
     for notification in notifd_singleton.get_notifications():
         notification.dismiss()
 
-
+#TODO: Arreglar esto
 def shutdown_system(_) -> None:
     """Shutdown the system."""
     _clear_all_notifications()
-    subprocess.run(["systemctl", "poweroff"])
+    subprocess.run([CLOSE_SESSION_SCRIPT_PATH, "shutdown now"])
 
 
 def reboot_system(_) -> None:
     """Reboot the system."""
     _clear_all_notifications()
-    subprocess.run(["systemctl", "reboot"])
+    subprocess.run([CLOSE_SESSION_SCRIPT_PATH, "reboot"])
 
 
 def suspend_system(_) -> None:
@@ -44,6 +49,7 @@ def suspend_system(_) -> None:
 
 
 class Buttons(Gtk.Box):
+    """Button box."""
     def __init__(self) -> None:
         super().__init__(orientation=Gtk.Orientation.HORIZONTAL,
                          spacing=0)
@@ -118,7 +124,12 @@ class Buttons(Gtk.Box):
 
 
 class PowerPopup(Astal.Window):
+    """Power popup window class.
+
+    :method __init__: None - The constructor for this class.
+    """
     def __init__(self) -> None:
+        """Power popup window constructor."""
         super().__init__(
             exclusivity=Astal.Exclusivity.EXCLUSIVE,
             keymode=Astal.Keymode.EXCLUSIVE
@@ -126,21 +137,16 @@ class PowerPopup(Astal.Window):
 
         buttons = Buttons()
 
-        header = Gtk.Box(spacing=50)
+        top_bar = common.TopBar("Turn off computer")
         footer = Gtk.Box(spacing=50)
-
-        title = Gtk.Label(f"Turn off computer")
-        Astal.widget_set_class_names(title, ["title"])
 
         cancel_button = Gtk.Button("Cancel", halign=Gtk.Align.END)
         cancel_button.connect("clicked", lambda *_: self.set_visible(False))
 
-        header.pack_start(title, False, False, 0)
-
         footer.pack_end(cancel_button, False, False, 0)
 
         layout = Astal.CenterBox(
-            start_widget=header,
+            start_widget=top_bar,
             center_widget=buttons,
             end_widget=footer,
             vertical=True
@@ -148,7 +154,6 @@ class PowerPopup(Astal.Window):
 
         Astal.widget_set_css(layout, "margin: 30px")
         Astal.widget_set_class_names(layout, ["power-popup"])
-        Astal.widget_set_class_names(header, ["power-popup-header"])
         Astal.widget_set_class_names(footer, ["power-popup-footer"])
 
         self.add(layout)

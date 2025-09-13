@@ -1,3 +1,5 @@
+#TODO: ubir.
+
 """Notification popup."""
 from __future__ import annotations
 
@@ -5,6 +7,7 @@ import sys
 sys.path.append("..")
 
 from .. import app
+from . import common
 from typing import Optional
 from pathlib import Path
 
@@ -20,46 +23,52 @@ from gi.repository import (
 
 import subprocess
 
-NOTIFICATION_TIMEOUT = 7000
+NOTIFICATION_TIMEOUT = 10000
 
 
-class PopupLayout(Gtk.Grid):
-    """Notification popup layout."""
+class Popup(Gtk.Grid):
+    """Notification popup layout.
 
-    def __init__(self, notification: Notifd.Notification, is_a_popup: bool,
-                 window: Optional[Astal.Window] = None,
-                 monitor_width: Optional[int] = None) -> None:
+    :method __init__: None - The constructor for this class. 
+    """
+
+    def __init__(self, notification: Notifd.Notification,
+                 is_a_popup: bool = False) -> None:
         """Notification popup layout.
 
-        :param window: Astal.Window - The parent window.
-        :param monitor_width: int - The monitor width in px.
         :param notification: AstalNotifd.Notification - The notification object.
+        :param window: Optional[Astal.Window] - The parent window, if there is one.
         """
         super().__init__()
 
-        Astal.widget_set_class_names(self, ["popup-layout"])
-
-        self._window = window
         self._notification = notification
-        self._close_button = Gtk.Button(label="", halign=Gtk.Align.END)
 
-        if is_a_popup:
-            self._close_button.connect("clicked", 
-                                       lambda *_: window._hide_window())
-        else:
-            self._notification.connect("invoked", lambda *_: self.destroy())
-            self._close_button.connect("clicked", self.dismiss_notification)
+        Astal.widget_set_class_names(self, ["popup-layout"])
 
         self._create_layout(notification, is_a_popup)
 
-        if is_a_popup:
-            margin = (monitor_width // 2) - 270
-            Astal.widget_set_css(self, f"margin: 18px {margin}px")
-        else:
-            Astal.widget_set_css(self, "margin: 6px 6px")
+        Astal.widget_set_css(self, "margin: 6px 6px")
 
     def _create_layout(self, notification: Notifd.Notification,
                        is_a_popup: bool) -> None:
+        #TODO: Completar este docstring.
+        """Create the popup layout.
+
+        :param notification: Notifd.Notification - An object representing an
+        incoming notification.
+        :param is_a_popup: bool - Indicates if the widget is a desktop popup or
+        a popup being shown in the quick menu.
+        """
+        callback = None
+
+        if is_a_popup:
+            callback = lambda *_: self.destroy()
+        else:
+            callback = self.dismiss_notification
+
+        top_bar = common.TopBar(notification.get_app_name().capitalize(),
+                                callback)
+
         summary = notification.get_summary()
         body = notification.get_body()
         image_url = notification.get_image()
@@ -68,14 +77,13 @@ class PopupLayout(Gtk.Grid):
             image_url = str(Path(__file__).parent.parent.resolve() / "common"
                             / "warning.png")
 
-        title = Gtk.Label(label=notification.get_app_name().capitalize(),
-                          halign=Gtk.Align.START)
-
         image = Gtk.Box()
-        summary_label = Gtk.Label(label=summary, halign=Gtk.Align.START)
-        body_label = Gtk.Label(label=body, wrap=True,
+        summary_label = Gtk.Label(label=summary, halign=Gtk.Align.START,
+                                  xalign=0)
+        body_label = Gtk.Label(label=body, wrap=True, use_markup=True,
                                wrap_mode=Pango.WrapMode.WORD,
-                               max_width_chars=40, halign=Gtk.Align.START)
+                               max_width_chars=40, halign=Gtk.Align.START,
+                               xalign=0)
         urgency_label = Gtk.Label()
 
         if notification.get_urgency() == Notifd.Urgency.CRITICAL:
@@ -83,12 +91,6 @@ class PopupLayout(Gtk.Grid):
             Astal.widget_set_css(urgency_label, "margin-left: 30em")
             urgency_label.set_label("CRITICAL")
         
-        title_width = title.get_allocation().width
-        top_grid = Gtk.Box(hexpand=True, orientation=Gtk.Orientation.HORIZONTAL,
-                           spacing=400)
-        top_grid.pack_start(title, False, False, 0)
-        top_grid.pack_end(self._close_button, False, False, 0)
-
         content_grid = Gtk.Grid()
         text_grid = Gtk.Grid(halign=Gtk.Align.START)
         
@@ -99,20 +101,17 @@ class PopupLayout(Gtk.Grid):
         content_grid.attach_next_to(text_grid, image, Gtk.PositionType.RIGHT,
                                     4, 2)
 
-        action_buttons = self.get_actions()
+        action_buttons = self._get_actions()
 
         Astal.widget_set_css(text_grid, "margin: 12px 0 0 15px")
         Astal.widget_set_css(image, f"background-image: url('{image_url}')")
-        Astal.widget_set_class_names(top_grid, ["popup-top"])
         Astal.widget_set_class_names(content_grid, ["content"])
         Astal.widget_set_class_names(image, ["notification-image"])
         Astal.widget_set_class_names(summary_label, ["summary"])
         Astal.widget_set_class_names(body_label, ["body"])
-        Astal.widget_set_class_names(self._close_button, ["close-button"])
-        Astal.widget_set_class_names(title, ["title"])
 
-        self.attach(top_grid, 0, 0, 1, 8)
-        self.attach_next_to(content_grid, top_grid, Gtk.PositionType.BOTTOM,
+        self.attach(top_bar, 0, 0, 1, 8)
+        self.attach_next_to(content_grid, top_bar, Gtk.PositionType.BOTTOM,
                             2, 4)
 
         if action_buttons is not None:
@@ -121,15 +120,17 @@ class PopupLayout(Gtk.Grid):
             Astal.widget_set_css(action_buttons, "margin: 0 0.4em 0.4em")
 
     def dismiss_notification(self, *_) -> None:
+        """Dismiss the notification."""
         self._notification.dismiss()
         self.destroy()
     
-    def get_actions(self) -> Optional[Gtk.Grid]:
+    def _get_actions(self) -> Optional[Gtk.Grid]:
+        """Get the actions available for the current notification."""
         if not self._notification.get_actions():
             return None
 
         box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL,
-                      spacing=8)
+                      spacing=8, hexpand=True)
         Astal.widget_set_class_names(box, ["actions"])
 
         def do_invocation(id: int) -> None:
@@ -138,20 +139,23 @@ class PopupLayout(Gtk.Grid):
         for action in self._notification.get_actions():
             button = Gtk.Button(label=action.label)
             button.connect("clicked", lambda *_: do_invocation(action.id))
-            Astal.widget_set_class_names(button, ["action-button"])
             box.pack_end(button, False, False, 0)
 
         return box
 
 
-class Popup(Astal.Window):
-    """Notification popup."""
-    
-    def __init__(self, monitor: Gdk.Monitor) -> None:
-        """Notification popup.
+class NotificationList(Astal.Window):
+    """Notification list class.
 
-        :param notification: AstalNotifd.Notification - The notification object.
-        :param monitor: Gdk.Monitor - The target monitor.
+    :method __init__: None - The constructor for this class. Takes a Gdk.Monitor
+    object as its first parameter.
+    :method show_popup: None - Show a notification popup.
+    """
+    def __init__(self, monitor: Gdk.Monitor) -> None:
+        """Notification list constructor.
+
+        :param monitor: Gdk.Monitor - The monitor where the notification popups
+        will be shown.
         """
         super().__init__(anchor=Astal.WindowAnchor.RIGHT |
                                 Astal.WindowAnchor.RIGHT |
@@ -159,28 +163,39 @@ class Popup(Astal.Window):
                          exclusivity=Astal.Exclusivity.EXCLUSIVE,
                          gdkmonitor=monitor,
                          visible=False)
-
-        self._monitor_width = monitor.get_geometry().width
-        self._notification_contents = None
+        self._monitor = monitor
+        self._list = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=15,
+                             hexpand=True)
+        self._count = 0
+        scrolling_window = Gtk.ScrolledWindow(hexpand=True)
+        scrolling_window.set_min_content_height(800)
+        scrolling_window.set_min_content_width(600)
+        scrolling_window.add(self._list)
+        self.add(scrolling_window)
+        AstalIO.Time.interval(NOTIFICATION_TIMEOUT, self.hide_window)
 
     def show_popup(self, notification: Notifd.Notification) -> None:
-        if self._notification_contents is not None:
-            self._notification_contents.destroy()
+        """Show a notification popup.
 
-        self._current_notification = notification
-        self._notification_contents = PopupLayout(notification, True, self,
-                                                  self._monitor_width)
-        notification.connect("invoked", self._hide_window)
+        :param notification: Notifd.Notification - An object representing a
+        notification.
+        """
+        popup = Popup(notification, True)
 
-        if not self.get_visible():
-            self.set_visible(True)
+        popup.connect("destroy", self._destroy_handler)
 
-        self._timer = AstalIO.Time.timeout(NOTIFICATION_TIMEOUT,
-                                           self._hide_window)
-        self.add(self._notification_contents)
+        self._list.pack_start(popup, False, False, 0)
         self.show_all()
 
-    def _hide_window(self, *_) -> None:
-        """resolved signal handler."""
+        self._count += 1
+
+    def _destroy_handler(self, *_) -> None:
+        self._count -= 1
+        
+        if not self._count:
+            self.set_visible(False)
+
+    def hide_window(self) -> None:
         self.set_visible(False)
+        self._list.foreach(lambda popup: popup.destroy())
 

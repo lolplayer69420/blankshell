@@ -9,5 +9,9 @@ if ! which python; then
   exit 1
 fi
 
+if ! [ -s "$HOME/.config/kitty/theme.conf" ]; then
+  echo "$DEFAULT_THEME" > "$HOME/.config/kitty/theme.conf"
+fi
+
 python -c "from core.$widget import $widget; $widget.main()"
 

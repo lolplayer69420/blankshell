@@ -1,70 +1,70 @@
-@use "../../../common/css_common/colors/catppuccin_latte";
-@use "../../../common/css_common/common_styles";
-@use "../../../common/notification-popup/themes/catppuccin-latte/style.scss";
+@use "../../../common/scss_common/colors/catppuccin_latte";
+@use "../../../common/scss_common/common";
+@use "../../../common/notification-popup/themes/catppuccin-latte/style";
 @use "sass:map";
 
 
-* {
-  all: unset;
-}
+.notification-list-header {
+  background-color: catppuccin_latte.$base;
+  padding: 8px;
+  border-radius: common.$element-border-radius;
+  border-radius: common.$element_border_radius common.$element_border_radius 0 0;
+  border: 0.2mm solid map.get(catppuccin_latte.$surfaces, 1);
+  border-bottom: 0.6mm solid map.get(catppuccin_latte.$surfaces, 1);
+  margin: -5px -16.4cm 4px -2px;
 
+  .title {
+    font-family: common.$font;
+    font-weight: 500;
+    color: catppuccin_latte.$text;
+    font-size: 16px;
+  }
 
-.notification-list {
-  border-radius: 6px;
-  border: 1px solid map.get(catppuccin_latte.$overlays, 1);
-  color: catppuccin_latte.$text;
-
-  .notification-list-header {
-    background-image: map.get(catppuccin_latte.$bg-gradients, "white");
-    border-bottom: 1px solid map.get(catppuccin_latte.$overlays, 1);
-    border-radius: 6px 6px 0px 0px;
-    min-width: 16.56cm;
-
-    .title {
-      margin-left: 6px;
-    }  
-
-    @include catppuccin_latte.regular-button(
-      ".clear-all-button", "white", common_styles.$font, 
-      catppuccin_latte.$text, 4px
-    );
-    
-    .clear-all-button {
-      margin: 2mm 0px 2mm 0.6cm; 
-      font-size: 14px;
+  .dnd-switch {
+    & {
+      background-image: linear-gradient(to right, catppuccin_latte.$teal,
+                                        catppuccin_latte.$green);
+      min-width: 2cm;
+      border-radius: common.$element-border-radius;
     }
 
-    .dnd-switch {
-      margin: 2mm 0px;
-      border-radius: common_styles.$element-border-radius;     
-      border: 1px solid map.get(catppuccin_latte.$overlays, 1);
+    * {
+      min-height: 6px;
+      color: transparent;
+      border-radius: common.$element-border-radius;
+    }
 
-      * {
-        min-height: 4px;
-        color: transparent;
-        border-radius: common_styles.$element-border-radius;
-      }
+    slider {
+      min-width: 4px;
+      background-color: catppuccin_latte.$base;
+      border: 0.2mm solid map.get(catppuccin_latte.$surfaces, 1);
+      border-bottom: 0.6mm solid map.get(catppuccin_latte.$surfaces, 1);
+      margin: 0.3em;
+    }
 
-      & {
-        background-image: map.get(catppuccin_latte.$bg-gradients, "blue");
-      }
-
-      slider {
-        background-image: map.get(catppuccin_latte.$bg-gradients, "white");
-        border: 1px solid map.get(catppuccin_latte.$overlays, 1);
-        margin: 0.7mm 1px;
-      }
-
-      &:checked {
-        background-image: map.get(catppuccin_latte.$bg-gradients, "red");
-      }
+    &:checked {
+      background-image: linear-gradient(to left, catppuccin_latte.$red,
+                                        catppuccin_latte.$pink);
     }
   }
 }
 
 
 .notification-list-contents {
-  background-color: catppuccin_latte.$base;
-  border-radius: 0px 0px 6px 6px;
-  min-height: 7cm;
+  min-height: 330px;
+  border: 0.2mm solid map.get(catppuccin_latte.$surfaces, 1);
+  margin: -5px -1px 0px -2px;
+
+  .no-notifications-msg {
+    color: map.get(catppuccin_latte.$surfaces, 1);
+  }
+
+  .no-notifications-icon {
+    font-family: common.$icon-font;
+  }
+
+  .no-notifications-label {
+    font-family: common.$font;
+  }
 }
+

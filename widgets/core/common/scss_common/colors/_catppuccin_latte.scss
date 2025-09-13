@@ -1,0 +1,125 @@
+@use "../common";
+@use "sass:map";
+
+$base: #eff1f5;
+$mantle: #e6e9ef;
+$crust: #dce0e8;
+
+$surfaces: (
+  0: #ccd0da,
+  1: #bcc0cc,
+  2: #acb0be
+);
+
+$overlays: (
+  0: #9ca0b0,
+  1: #8c8fa1,
+  2: #7c7f93
+);
+
+$subtext: (
+  0: #6c6f85,
+  1: #5c5f77
+);
+
+$text: #4c4f69;
+$lavender: #7287fd;
+$blue: #1e66f5;
+$sapphire: #209fb5;
+$sky: #04a5e5;
+$teal: #179299;
+$green: #40a02b;
+$yellow: #df8e1d;
+$peach: #fe640b;
+$maroon: #e64553;
+$red: #d20f39;
+$mauve: #8839ef;
+$pink: #ea76cb;
+$flamingo: #dd7878;
+$rosewater: #dc8a78;
+$border: 1px solid map.get($overlays, 1); 
+
+
+.text-button {
+  background-color: $base;
+  border-radius: common.$element_border_radius;
+  border: 0.2mm solid map.get($surfaces, 1);
+  border-bottom: 0.6mm solid map.get($surfaces, 1);
+  color: $text;
+  padding: 6px 6px;
+
+  &:hover {
+    border: 0.2mm solid $yellow;
+    border-bottom: 0.6mm solid $yellow;
+  } 
+
+  &:active {
+    border: 0.2mm solid $blue;
+    border-bottom: 0.6mm solid $blue;
+    background-color: map.get($surfaces, 0);
+  }
+
+  &:disabled {
+    color: map.get($subtext, 0); 
+  }
+}
+
+
+.top-bar {
+  min-height: 16px;
+  background-color: $base;
+  padding: 4px;
+  border-radius: common.$element_border_radius common.$element_border_radius 0 0;
+  border: 0.2mm solid map.get($surfaces, 1);
+  border-bottom: 0.6mm solid map.get($surfaces, 1);
+  margin: -5px -5px 4px -5px;
+ 
+  .title {
+    font-family: common.$font;
+    font-weight: 500;
+    font-size: 15px;
+    color: $text;
+  }
+
+  .close-button {
+    background-color: $base;
+    color: $red;
+    margin-left: 1.7cm;
+    border-radius: common.$element_border_radius;
+    padding: 2px;
+    border: 0.2mm solid map.get($surfaces, 1);
+    border-bottom: 0.6mm solid map.get($surfaces, 1);
+
+    &:hover, &:active {
+      background-color: $red;
+      color: $base;
+      border: 0.2mm solid $red;
+      border-bottom: 0.6mm solid $red;
+    }
+  }
+}
+
+
+scale {
+  * {
+    min-height: 3px;
+  }
+
+  trough {
+    background-color: map.get($surfaces, 2);
+  }
+
+  slider {
+    background-color: $base;
+    border: 0.2mm solid map.get($surfaces, 1);
+    margin: -0.6em 1em -0.6em 0;
+    min-width: 5mm;
+    border-radius: common.$element-border-radius;
+    border-bottom: 0.6mm solid map.get($surfaces, 1);
+  }
+
+  highlight {
+    background-image: linear-gradient(to right, $sky, $lavender, $pink);
+  }
+}
+
